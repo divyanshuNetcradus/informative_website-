@@ -1,0 +1,59 @@
+import type { Metadata } from "next";
+import { MotionWrapper } from "@/components/animations/MotionWrapper";
+import { Shield, Cpu, Lock } from "lucide-react";
+
+export const metadata: Metadata = {
+  title: "About Us",
+  description: "Learn more about Netcradus and our product-first approach to cybersecurity engineering.",
+};
+
+const pillars = [
+  {
+    icon: Shield,
+    title: "Product-First Engineering",
+    description: "We engineer autonomous software solutions designed to proactively defend critical digital infrastructure.",
+  },
+  {
+    icon: Cpu,
+    title: "Technological Precision",
+    description: "Built on modern architectures with deep kernel telemetry, sub-millisecond heuristics, and zero trust protocols.",
+  },
+  {
+    icon: Lock,
+    title: "Enterprise Resilience",
+    description: "Delivering sovereign, dependable defense systems tailored for high-consequence enterprise environments.",
+  },
+];
+
+export default function AboutPage() {
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 space-y-12">
+      <header className="space-y-4">
+        <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight">About Netcradus</h1>
+        <p className="text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl">
+          Netcradus is a product-first cybersecurity and technology engineering company dedicated to advancing modern digital defense.
+        </p>
+      </header>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {pillars.map((pillar, idx) => {
+          const Icon = pillar.icon;
+          return (
+            <MotionWrapper
+              key={idx}
+              variant="slideUp"
+              delay={idx * 0.1}
+              className="p-6 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 space-y-3"
+            >
+              <div className="w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900/50 text-blue-600 dark:text-blue-400 flex items-center justify-center">
+                <Icon className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-bold">{pillar.title}</h3>
+              <p className="text-sm text-zinc-600 dark:text-zinc-400">{pillar.description}</p>
+            </MotionWrapper>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
