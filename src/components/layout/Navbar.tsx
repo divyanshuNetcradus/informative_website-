@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Menu, X, Shield } from "lucide-react";
+import { Menu, X, ArrowRight } from "lucide-react";
+import { BrandLogo } from "@/components/common/BrandLogo";
+import { Button } from "@/components/common/Button";
 
 const navigationItems = [
   { name: "Products", href: "/products" },
@@ -17,44 +19,42 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-zinc-200 dark:border-zinc-800 bg-white/80 dark:bg-zinc-950/80 backdrop-blur-md">
+    <header className="sticky top-0 z-50 w-full border-b border-[#E3E7EC] bg-white/90 backdrop-blur-md transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
-          {/* Brand Logo */}
-          <Link href="/" className="flex items-center gap-2 font-bold text-lg text-zinc-900 dark:text-zinc-50">
-            <Shield className="w-6 h-6 text-blue-600 dark:text-blue-500" />
-            <span>Netcradus</span>
-          </Link>
+          {/* Official Brand Logo on Integrated Dark Charcoal Panel */}
+          <div className="flex-shrink-0 flex items-center">
+            <BrandLogo variant="panel" size="md" />
+          </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-7">
             {navigationItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white transition-colors"
+                className="text-sm font-medium text-[#626A75] hover:text-[#17191D] transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[2px] after:bg-[#FF7700] after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-200"
               >
                 {item.name}
               </Link>
             ))}
           </nav>
 
-          {/* Desktop CTA */}
+          {/* Desktop Action CTA */}
           <div className="hidden md:flex items-center gap-3">
-            <Link
-              href="/contact"
-              className="inline-flex items-center justify-center rounded-lg px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700 transition-colors"
-            >
-              Contact Us
+            <Link href="/contact">
+              <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
+                Get in Touch
+              </Button>
             </Link>
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile Menu Toggle */}
           <div className="flex md:hidden">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-md text-zinc-600 dark:text-zinc-300 hover:text-zinc-900 dark:hover:text-white"
+              className="p-2 rounded-lg text-[#626A75] hover:text-[#17191D] hover:bg-[#F7F8FA] focus:outline-none focus:ring-2 focus:ring-[#FF7700]"
               aria-label="Toggle Navigation Menu"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -65,24 +65,32 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-b border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950 px-4 pt-2 pb-6 space-y-3">
-          {navigationItems.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              onClick={() => setMobileMenuOpen(false)}
-              className="block text-base font-medium text-zinc-700 dark:text-zinc-300 py-2 hover:text-zinc-900 dark:hover:text-white"
-            >
-              {item.name}
-            </Link>
-          ))}
+        <div className="md:hidden border-b border-[#E3E7EC] bg-white px-4 pt-3 pb-6 space-y-3 shadow-lg">
+          <div className="pb-3 border-b border-[#E3E7EC] flex items-center justify-between">
+            <BrandLogo variant="panel" size="sm" />
+            <span className="text-xs font-mono text-[#89919B]">CYBERSECURITY</span>
+          </div>
+          <div className="space-y-1">
+            {navigationItems.map((item) => (
+              <Link
+                key={item.name}
+                href={item.href}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block text-base font-medium text-[#17191D] py-2 px-2 rounded-md hover:bg-[#F7F8FA] transition-colors"
+              >
+                {item.name}
+              </Link>
+            ))}
+          </div>
           <div className="pt-2">
             <Link
               href="/contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="block w-full text-center rounded-lg px-4 py-2 text-sm font-medium bg-blue-600 text-white hover:bg-blue-700"
+              className="block w-full"
             >
-              Contact Us
+              <Button variant="primary" size="md" className="w-full justify-center">
+                Get in Touch
+              </Button>
             </Link>
           </div>
         </div>

@@ -1,13 +1,13 @@
 "use client";
 
-import { motion, HTMLMotionProps } from "motion/react";
+import { motion, type HTMLMotionProps } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 import React from "react";
 
 interface AnimatedButtonProps extends HTMLMotionProps<"button"> {
   children: React.ReactNode;
-  variant?: "primary" | "secondary" | "outline" | "ghost";
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "dark";
 }
 
 export function AnimatedButton({
@@ -19,17 +19,23 @@ export function AnimatedButton({
   const shouldReduceMotion = useReducedMotion();
 
   const variantStyles = {
-    primary: "bg-blue-600 text-white hover:bg-blue-700 shadow-sm",
-    secondary: "bg-zinc-800 text-white hover:bg-zinc-700",
-    outline: "border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800",
-    ghost: "text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800",
+    primary:
+      "bg-[#FF7700] text-white hover:bg-[#E96800] shadow-sm font-semibold border border-transparent",
+    secondary:
+      "bg-white text-[#17191D] border border-[#E3E7EC] hover:bg-[#F7F8FA] font-medium shadow-xs",
+    outline:
+      "border border-[#E3E7EC] text-[#17191D] hover:bg-[#F7F8FA] font-medium",
+    ghost:
+      "text-[#626A75] hover:text-[#17191D] hover:bg-[#EEF1F4] font-medium",
+    dark:
+      "bg-[#111318] text-white border border-[#232833] hover:bg-[#1B2027] font-medium shadow-sm",
   };
 
   if (shouldReduceMotion) {
     return (
       <button
         className={cn(
-          "inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm transition-colors disabled:opacity-50",
+          "inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm transition-colors disabled:opacity-50 select-none cursor-pointer",
           variantStyles[variant],
           className
         )}
@@ -42,11 +48,11 @@ export function AnimatedButton({
 
   return (
     <motion.button
-      whileHover={{ scale: 1.02 }}
-      whileTap={{ scale: 0.98 }}
-      transition={{ duration: 0.15, ease: "easeOut" }}
+      whileHover={{ scale: 1.015 }}
+      whileTap={{ scale: 0.985 }}
+      transition={{ duration: 0.12, ease: "easeOut" }}
       className={cn(
-        "inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm transition-colors disabled:opacity-50 select-none",
+        "inline-flex items-center justify-center font-medium rounded-lg px-4 py-2 text-sm transition-colors disabled:opacity-50 select-none cursor-pointer",
         variantStyles[variant],
         className
       )}

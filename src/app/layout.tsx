@@ -20,8 +20,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
-      <body className="min-h-screen flex flex-col bg-background text-foreground antialiased selection:bg-blue-600 selection:text-white">
+    <html lang="en">
+      <body className="min-h-screen flex flex-col bg-white text-[#17191D] antialiased selection:bg-[#FF7700] selection:text-white">
         <SmoothScroll>
           <Navbar />
           <main className="flex-1">{children}</main>

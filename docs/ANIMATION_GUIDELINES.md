@@ -1,20 +1,18 @@
 # Netcradus Platform: Animation & Motion Architecture
 
-## 1. Motion Design Philosophy
+## 1. Motion Design Philosophy for Premium Light Interfaces
 
-In an enterprise-grade cybersecurity platform, animation is not visual entertainment—it is an **informational tool that clarifies complex architectures, directs attention, and communicates state**.
+In an enterprise cybersecurity and technology platform, motion is an **architectural instrument of precision**. On a clean light canvas, excessive or uncontrolled animations appear unrefined.
 
-Every animation must adhere to three foundational tenets:
+The Netcradus motion philosophy adheres to three strict tenets:
 
-1. **Restraint & Purpose**: If an animation does not explain a state change, clarify system architecture, or reward an intentional user interaction, it is eliminated.
-2. **Deterministic Physics**: Motion uses physically grounded easing curves (`easeOut` deceleration curves for entrances; rapid `easeIn` curves for exits). Never use bouncy, cartoonish physics.
-3. **Zero Layout Shift & Jitter**: Animations operate exclusively on GPU-composited properties: `transform` (`translate3d`, `scale`) and `opacity`. Never animate `width`, `height`, `margin`, `padding`, or `top/left`.
+1. **Restraint & Editorial Subtlety**: Animations emphasize information hierarchy, transition states, and user intent. Flashy, bounce-heavy, or continuous distracting animations are prohibited.
+2. **Deterministic Physics**: State entrances utilize crisp deceleration curves (`cubic-bezier(0.21, 0.47, 0.32, 0.98)`). Hover interactions trigger instant micro-feedback (`0.12s` to `0.15s`).
+3. **GPU-Composited Transforms**: Motion is strictly constrained to `transform` and `opacity`. Never animate layout-triggering properties (`width`, `height`, `margin`, `padding`).
 
 ---
 
 ## 2. Technology Division of Labor
-
-To maintain maximum runtime performance without code bloat, we strictly delineate animation responsibilities between Motion and GSAP:
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────┐
@@ -36,9 +34,8 @@ To maintain maximum runtime performance without code bloat, we strictly delineat
 
 To achieve the fluid, editorial feel characteristic of world-class technology flagships, Lenis smooth scrolling is integrated and synchronized with the GSAP ticker.
 
-### Synchronization Pattern
+### Synchronization Pattern (`src/components/animations/SmoothScroll.tsx`)
 ```typescript
-// SmoothScroll.tsx
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -46,7 +43,7 @@ import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
+export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   const lenisRef = useRef<Lenis | null>(null);
 
   useEffect(() => {
@@ -72,15 +69,15 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
     lenis.on("scroll", ScrollTrigger.update);
 
     // Drive Lenis via GSAP's optimized ticker (prevents frame drops)
-    const tickerCallback = (time: number) => {
+    const updateTicker = (time: number) => {
       lenis.raf(time * 1000);
     };
 
-    gsap.ticker.add(tickerCallback);
+    gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
     return () => {
-      gsap.ticker.remove(tickerCallback);
+      gsap.ticker.remove(updateTicker);
       lenis.destroy();
       lenisRef.current = null;
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
@@ -93,30 +90,19 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
 
 ---
 
-## 4. Accessibility & Reduced Motion Protocol
+## 4. Accessibility & Reduced-Motion Protocol
 
-Every interactive and animated component must support users who experience vestibular disorders or who have enabled OS-level reduced motion preferences (`prefers-reduced-motion: reduce`).
+Every animated element strictly honors the user's OS-level accessibility setting (`prefers-reduced-motion: reduce`).
 
-### Mandatory Implementation Rules
-1. **Fallback to Instant States**: When reduced motion is detected, duration is collapsed to `0s` or converted to an instantaneous opacity cross-fade.
-2. **ScrollTrigger Disable**: Parallax and scale triggers must be killed or disabled on reduced-motion viewports.
-3. **Use the Dedicated Hook**: Utilize the centralized `useReducedMotion()` hook to control component logic conditionally.
+The system uses React 19's `useSyncExternalStore` pattern inside `src/hooks/useReducedMotion.ts`:
+- Eliminates hydration mismatches between server and client.
+- Completely prevents React Compiler cascading re-render warnings.
+- Automatically falls back to instantaneous static states when reduced motion is requested.
 
 ---
 
-## 5. Memory Management & Lifecycle Cleanup
+## 5. Lifecycle Standards & Memory Leak Prevention
 
-Memory leaks caused by uncollected event listeners and orphaned requestAnimationFrame loops degrade browser performance over time. The following lifecycle standards are strictly enforced:
-
-1. **Explicit ScrollTrigger Killing**: Every custom GSAP timeline or ScrollTrigger must be created within a React `useEffect` or `useGSAP` hook and explicitly killed in the return cleanup function:
-   ```typescript
-   useEffect(() => {
-     const ctx = gsap.context(() => {
-       // all GSAP animations scoped here
-     }, containerRef);
-
-     return () => ctx.revert(); // Automatically reverts all animations and kills triggers!
-   }, []);
-   ```
-2. **No Persistent Off-Screen Rendering**: Particle loops or telemetry canvases must pause execution when scrolled outside the viewport using the `IntersectionObserver` API.
-3. **Mobile Throttling**: On mobile devices (`window.innerWidth < 768`), complex parallax transforms and particle simulations are automatically disabled to conserve battery and GPU cycles.
+1. **Explicit ScrollTrigger Cleanup**: Every custom GSAP timeline or ScrollTrigger must be created within a React `useEffect` or `useGSAP` hook and explicitly killed in the return cleanup function via `ctx.revert()`.
+2. **Off-Screen Pause**: Telemetry loops or particle canvases must pause execution when scrolled outside the viewport using `IntersectionObserver`.
+3. **Mobile Optimization**: On viewports under 768px, high-overhead parallax transforms are automatically disabled to protect battery life and 60fps responsiveness.

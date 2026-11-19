@@ -1,61 +1,105 @@
-# Netcradus Platform: Component Architecture & Guidelines
+# Netcradus Component Architecture & Guidelines
 
-## 1. Component Categorization Matrix
+## 1. Component Taxonomy & Directory Map
 
-All frontend components are organized into explicit architectural categories to enforce separation of concerns, high reusability, and clean dependency graphs:
+All frontend components are structured into modular categories ensuring strict separation of concerns, high reusability, and clean dependency boundaries:
 
-| Directory | Scope & Responsibility | Typical Boundary | Example Components |
-| :--- | :--- | :--- | :--- |
-| `components/layout/` | Structural page scaffolding, headers, footers, responsive container wrappers. | Server (with isolated Client interactive leaves). | `Header.tsx`, `Footer.tsx`, `PageContainer.tsx`, `StickyNavContainer.tsx` |
-| `components/navigation/` | Primary navigation links, dropdown menus, mobile navigation drawer, table of contents. | Client (requires disclosure state, keyboard focus traps). | `Navbar.tsx`, `MegaMenu.tsx`, `MobileDrawer.tsx`, `Breadcrumb.tsx` |
-| `components/common/` | Reusable design system primitives (buttons, badges, inputs, dialogs, cards). | Mixed (Buttons & Inputs often Client; Badges & Cards Server). | `Button.tsx`, `Badge.tsx`, `Card.tsx`, `Modal.tsx`, `Tooltip.tsx` |
-| `components/sections/` | Pre-composed marketing and informative sections composed of primitives. | Server Component by default. | `HeroSection.tsx`, `EcosystemOverview.tsx`, `SecurityIntelligence.tsx`, `CtaSection.tsx` |
-| `components/products/` | Interactive product displays, telemetry terminals, architecture explorers, spec matrices. | Client leaves embedded in Server sections. | `ProductCard.tsx`, `ProductTerminal.tsx`, `ArchitectureExplorer.tsx`, `FeatureMatrix.tsx` |
-| `components/animations/` | Reusable motion wrappers, reveal components, smooth scroll providers. | Client Component. | `MotionWrapper.tsx`, `TextReveal.tsx`, `StaggerCards.tsx`, `SmoothScroll.tsx` |
-| `components/forms/` | User input collection, validation feedback, async submission handling. | Client Component. | `ContactForm.tsx`, `DemoRequestForm.tsx`, `NewsletterForm.tsx` |
-
----
-
-## 2. Server vs Client Component Checklist
-
-Before creating or editing any component, run through this architectural checklist:
-
-- [ ] Does this component need state (`useState`, `useReducer`)?
-  - *If NO*: Keep as Server Component.
-  - *If YES*: Add `"use client"` directive at line 1.
-- [ ] Does this component listen to DOM events (`onClick`, `onKeyDown`, `onSubmit`)?
-  - *If NO*: Keep as Server Component.
-  - *If YES*: Add `"use client"`.
-- [ ] Does this component access browser-only globals (`window`, `document`, `navigator`)?
-  - *If NO*: Keep as Server Component.
-  - *If YES*: Add `"use client"`.
-- [ ] Can this component be refactored into a static Server container wrapping a small interactive Client leaf?
-  - *Golden Rule*: Always prefer passing Server Component children into Client providers via the `children` prop.
-
----
-
-## 3. TypeScript & Interface Standards
-
-1. **Explicit Interface Declarations**: Every component must declare an explicit `interface` matching its name (e.g. `interface ButtonProps`). Never use anonymous inline object types for props.
-2. **HTML Attribute Inheritance**: When authoring primitive wrappers, extend standard React HTML element attributes:
-   ```typescript
-   export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-     variant?: "primary" | "secondary" | "outline" | "ghost";
-     size?: "sm" | "md" | "lg";
-     isLoading?: boolean;
-   }
-   ```
-3. **No `any` Types**: Prohibit `any`. Use `unknown`, generic parameters, or discriminate unions.
+```
+src/components/
+├── common/                # Reusable design system primitives
+│   ├── BrandLogo.tsx      # Official trademark logo with light/dark surface adapter
+│   ├── Button.tsx         # Primary (Orange), Secondary, Outline, Ghost, Dark buttons
+│   ├── Badge.tsx          # Status, telemetry, and category badges with micro-dots
+│   ├── Card.tsx           # Standard, secondary, and dark container cards
+│   ├── Input.tsx          # Accessible form input with label and validation state
+│   ├── SectionHeading.tsx # Section header with kicker, title, and description
+│   └── index.ts           # Barrel export
+│
+├── layout/                # Structural layout elements
+│   ├── Navbar.tsx         # Light navigation with dark brand logo panel & CTA
+│   └── Footer.tsx         # High-contrast charcoal footer with full site index
+│
+├── animations/            # Motion and GSAP animation primitives
+│   ├── ButtonInteraction.tsx # Interactive button with Motion micro-physics
+│   ├── SmoothScroll.tsx      # Lenis inertia scroll synchronized with GSAP ticker
+│   ├── MotionWrapper.tsx     # Declarative fade, slide, and scale wrapper
+│   ├── StaggerCards.tsx      # Staggered container and item revealers
+│   ├── TextReveal.tsx        # Word-by-word staggered typography revealer
+│   ├── ParallaxImage.tsx     # GSAP ScrollTrigger controlled image parallax
+│   └── index.ts              # Animation exports
+│
+└── forms/                 # Form components with embedded Zod validation
+    ├── ContactForm.tsx    # Technical inquiry form with Zod schema validation
+    └── NewsletterForm.tsx # Subscription form with inline feedback
+```
 
 ---
 
-## 4. Accessibility (a11y) & WCAG Compliance Standards
+## 2. Core Shared Components Specification
 
-- **Semantic Landmark Tags**: Use `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, and `<footer>` rather than generic `<div>` soup.
-- **Focus Indicators**: Every interactive control must display a visible, high-contrast focus ring (`focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2`).
-- **Screen Reader Support**:
-  - Non-text controls (e.g. icon buttons) must include `aria-label` or visually hidden screen reader text (`<span className="sr-only">Close</span>`).
-  - Decorative elements and background SVGs must include `aria-hidden="true"`.
-- **Keyboard Navigation**:
-  - Modals and drawers must trap focus while open and restore focus to the trigger on close.
-  - Dropdowns must open and navigate on `Enter`, `Space`, `ArrowUp`, and `ArrowDown` keys, and close on `Escape`.
+### 2.1 BrandLogo (`src/components/common/BrandLogo.tsx`)
+```typescript
+interface BrandLogoProps {
+  variant?: "panel" | "bare"; // "panel" renders charcoal badge; "bare" renders plain image
+  size?: "sm" | "md" | "lg";   // sm: 120px, md: 152px, lg: 200px
+  className?: string;
+  asLink?: boolean;           // Wraps in Next.js Link to "/" (default: true)
+}
+```
+- **Rule**: Must always reference `/brand/netcradus-logo.png`.
+- **Panel Mode**: Used on light backgrounds to ensure white `NETCR` text is 100% visible inside a sleek `#111318` charcoal capsule.
+
+### 2.2 Button (`src/components/common/Button.tsx`)
+```typescript
+interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  variant?: "primary" | "secondary" | "outline" | "ghost" | "dark";
+  size?: "sm" | "md" | "lg";
+  isLoading?: boolean;
+  leftIcon?: React.ReactNode;
+  rightIcon?: React.ReactNode;
+}
+```
+- **Primary**: Brand Orange (`#FF7700`) with white text and hover state (`#E96800`).
+- **Secondary**: Crisp white surface with subtle border (`#E3E7EC`).
+- **Dark**: Deep charcoal surface (`#111318`) with white text.
+
+### 2.3 Badge (`src/components/common/Badge.tsx`)
+```typescript
+interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+  variant?: "default" | "brand" | "success" | "warning" | "error" | "dark";
+  size?: "sm" | "md";
+  dot?: boolean; // Renders 6px status micro-dot
+}
+```
+- Formatted in `font-mono uppercase text-xs` for technical credibility.
+
+### 2.4 Card (`src/components/common/Card.tsx`)
+```typescript
+interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+  variant?: "default" | "secondary" | "dark";
+  interactive?: boolean; // Enables hover elevation and border transition
+}
+```
+- Includes compound helper exports: `CardHeader`, `CardTitle`, `CardDescription`, `CardContent`, `CardFooter`.
+
+---
+
+## 3. Server Component vs Client Component Boundaries
+
+To maintain minimal JavaScript bundle footprints and instant First Contentful Paint:
+
+1. **Server Components by Default**:
+   - `Card.tsx`, `Badge.tsx`, `SectionHeading.tsx`, `BrandLogo.tsx` (when static), `Footer.tsx`.
+   - Never mark these as `"use client"`.
+2. **Client Components at Interactive Leaves**:
+   - `Button.tsx` (event handling), `Navbar.tsx` (mobile toggle state), `Input.tsx` (ref forwarding), `ContactForm.tsx` (form submission), animation wrappers (`MotionWrapper.tsx`, `SmoothScroll.tsx`).
+
+---
+
+## 4. Accessibility (a11y) & WCAG 2.2 Standards
+
+- **Color Contrast**: All primary text (`#17191D`) on white (`#FFFFFF`) achieves a contrast ratio of `14.8:1` (exceeding WCAG AAA `7:1`).
+- **Focus Indicators**: Every interactive control features high-contrast visible focus rings:
+  `focus-visible:ring-2 focus-visible:ring-[#FF7700] focus-visible:ring-offset-2`.
+- **Keyboard Navigation**: Navbar mobile drawers and dropdowns support full keyboard focus traps and close on `Escape`.
+- **Non-Text Content**: The official logo image includes descriptive alt text (`alt="Netcradus"`), and decorative icons use `aria-hidden="true"`.

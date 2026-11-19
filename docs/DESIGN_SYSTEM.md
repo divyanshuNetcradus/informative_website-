@@ -1,103 +1,111 @@
-# Netcradus Design System Specification
+# Netcradus Design System Specification: Premium Light Edition
 
-## 1. Design Token Architecture
+## 1. Design Token Architecture (Tailwind CSS v4 & CSS Variables)
 
-The design system operates on strict tokenized primitives mapped through CSS custom properties and Tailwind utility classes.
+The Netcradus Design System is engineered on strict semantic tokens configured in `src/app/globals.css`.
 
-### 1.1 Color Tokens (Semantic Mapping)
+### 1.1 Centralized Palette Tokens
 
 ```css
-:root {
-  /* Canvas & Surfaces */
-  --surface-canvas: #090D16;
-  --surface-panel: #0F172A;
-  --surface-panel-elevated: #151F32;
-  --surface-overlay: rgba(9, 13, 22, 0.85);
-
-  /* Borders & Dividers */
-  --border-subtle: #1E293B;
-  --border-muted: #334155;
-  --border-focused: #3B82F6;
-
-  /* Typography / Content */
-  --text-primary: #F8FAFC;
-  --text-secondary: #94A3B8;
-  --text-tertiary: #64748B;
-  --text-accent: #38BDF8;
-
-  /* Interactive States */
-  --action-primary: #2563EB;
-  --action-primary-hover: #1D4ED8;
-  --action-secondary: #1E293B;
-  --action-secondary-hover: #334155;
-
-  /* Status Indicators */
-  --status-healthy: #10B981;
-  --status-warning: #F59E0B;
-  --status-critical: #EF4444;
-  --status-info: #0EA5E9;
+@theme {
+  --color-background: #ffffff;
+  --color-background-secondary: #f7f8fa;
+  --color-background-tertiary: #eef1f4;
+  --color-foreground: #17191d;
+  --color-foreground-secondary: #626a75;
+  --color-foreground-muted: #89919b;
+  --color-brand-orange: #ff7700;
+  --color-brand-orange-hover: #e96800;
+  --color-brand-dark: #111318;
+  --color-brand-dark-elevated: #1b2027;
+  --color-border: #e3e7ec;
+  --color-border-dark: #232833;
+  --color-status-success: #059669;
+  --color-status-warning: #d97706;
+  --color-status-error: #dc2626;
 }
 ```
 
 ---
 
-## 2. Typography Scale & Fluid Type Rules
+## 2. Typography Scale & Hierarchy
 
-All typography utilizes modular scaling calibrated for high-density enterprise interfaces and expansive editorial presentations.
+All typography utilizes high-clarity grotesque sans-serif fonts paired with tabular monospace for telemetry and specifications.
 
-| Scale Token | Class Equivalent | Desktop Size / Leading | Mobile Size / Leading | Tracking | Weight |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `display-2xl` | `text-6xl sm:text-7xl` | 72px / 1.05 | 44px / 1.15 | -0.04em | 800 (Extrabold) |
-| `display-xl` | `text-4xl sm:text-5xl` | 48px / 1.10 | 36px / 1.20 | -0.03em | 700 (Bold) |
-| `heading-lg` | `text-2xl sm:text-3xl` | 30px / 1.25 | 24px / 1.30 | -0.02em | 600 (Semibold) |
-| `heading-md` | `text-xl sm:text-2xl` | 24px / 1.30 | 20px / 1.35 | -0.01em | 600 (Semibold) |
-| `heading-sm` | `text-lg` | 18px / 1.40 | 18px / 1.40 | 0.00em | 600 (Semibold) |
-| `body-lg` | `text-base sm:text-lg` | 18px / 1.60 | 16px / 1.60 | +0.005em | 400 (Regular) |
-| `body-md` | `text-sm sm:text-base` | 15px / 1.55 | 14px / 1.55 | +0.01em | 400 (Regular) |
-| `body-sm` | `text-xs sm:text-sm` | 13px / 1.50 | 12px / 1.50 | +0.015em | 400 (Regular) |
-| `mono-code` | `font-mono text-xs sm:text-sm` | 13px / 1.50 | 12px / 1.50 | 0.00em | 400/500 |
+| Token | Class Equivalent | Desktop Size / Leading | Mobile Size / Leading | Tracking | Weight | Usage |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `display-2xl` | `text-5xl sm:text-7xl` | 72px / 1.05 | 44px / 1.15 | `-0.035em` | 800 (Extrabold) | Hero headline impact |
+| `display-xl` | `text-4xl sm:text-5xl` | 48px / 1.10 | 36px / 1.20 | `-0.03em` | 700 (Bold) | Major section titles |
+| `heading-lg` | `text-2xl sm:text-3xl` | 30px / 1.25 | 24px / 1.30 | `-0.02em` | 600 (Semibold) | Feature titles |
+| `heading-md` | `text-xl sm:text-2xl` | 24px / 1.30 | 20px / 1.35 | `-0.01em` | 600 (Semibold) | Product cards |
+| `heading-sm` | `text-lg` | 18px / 1.40 | 18px / 1.40 | `0.00em` | 600 (Semibold) | Sub-components |
+| `body-lg` | `text-base sm:text-lg` | 18px / 1.60 | 16px / 1.60 | `+0.005em` | 400 (Regular) | Introductory copy |
+| `body-md` | `text-sm sm:text-base` | 15px / 1.55 | 14px / 1.55 | `+0.01em` | 400 (Regular) | Body paragraphs |
+| `body-sm` | `text-xs sm:text-sm` | 13px / 1.50 | 12px / 1.50 | `+0.015em` | 400 (Regular) | Captions, metadata |
+| `mono-code` | `font-mono text-xs sm:text-sm` | 13px / 1.50 | 12px / 1.50 | `0.00em` | 500 (Medium) | Hashes, endpoints, tags |
 
 ---
 
-## 3. Spatial & Grid System
+## 3. Spatial & Layout Tokens
 
-- **Baseline Unit**: 4px (`0.25rem`).
+- **Grid Unit**: 4px base (`0.25rem`).
 - **Container Max-Widths**:
-  - `container-narrow`: `768px` (Technical whitepapers, article body, policy legal text).
-  - `container-standard`: `1152px` (Product deep-dives, feature breakdowns, team specs).
-  - `container-wide`: `1344px` (Hero dashboard compositions, telemetry showcases, grid listings).
-  - `container-fluid`: `100%` with `px-4 sm:px-6 lg:px-12` guttering.
-- **Section Rhythm**: Vertical padding follows an intentional cadence:
-  - Standard Sections: `py-16 md:py-24` (64px mobile / 96px desktop).
-  - Monumental / Hero Sections: `pt-24 pb-20 md:pt-36 md:pb-28`.
+  - `container-narrow`: `768px` (Whitepapers, policy documents, single column text).
+  - `container-standard`: `1152px` (Product deep-dives, forms, standard listings).
+  - `container-wide`: `1280px` (Max-width 7xl container for navbar, hero, and main grids).
+- **Vertical Spacing Cadence**:
+  - Section standard: `py-16 md:py-24` (64px mobile / 96px desktop).
+  - Hero monumental: `pt-20 pb-16 md:pt-32 md:pb-24`.
+  - Component gaps: `gap-6` (24px) for cards; `gap-4` (16px) for form fields.
 
 ---
 
-## 4. UI Components Specifications
+## 4. UI Component Specifications
 
-### 4.1 Buttons & Action Controls
-- **Primary Action**: Solid background (`#2563EB`), high-contrast text (`#FFFFFF`), subtle inset ring border, micro-scale hover (`scale(1.01)`), 150ms ease-out.
-- **Secondary Action**: Bordered panel (`bg-surface-panel`, `border-border-subtle`), text `#F8FAFC`, hover background `#1E293B`.
-- **Ghost / Link Action**: No border, tabular tracking, inline arrow with `group-hover:translate-x-1` translation.
-- **Keyboard Focus Ring**: 2px outline offset by 2px with high-contrast electric cobalt `#3B82F6` (WCAG 2.2 AA compliant).
+### 4.1 Official Brand Logo (`BrandLogo`)
+- **Panel Variant (Light Backgrounds)**:
+  - Charcoal capsule: `bg-[#111318] border border-[#232833] rounded-lg shadow-sm`.
+  - Padding: `px-3 py-1.5`.
+  - Content: `/brand/netcradus-logo.png` preserving native `8.017 : 1` aspect ratio.
+  - Ensures 100% readability of white `NETCR` and orange `ADUS` text.
+- **Bare Variant (Dark Backgrounds)**:
+  - Renders image directly without boundary box on dark surfaces (e.g. `#111318` footer).
 
-### 4.2 Enterprise Cards & Architectural Containers
-- **Border Treatment**: 1px crisp borders using `border-slate-800` or `border-zinc-800`. No heavy drop shadows.
-- **Surface Elevation**: Layered through subtle tint shifting (`#0F172A` vs `#151F32`), not exaggerated ambient blur.
-- **Hover State**: Border transition from subtle to medium intensity (`border-slate-700` or subtle cyan highlight `border-cyan-500/30`), subtle upward translation (`-2px`).
+### 4.2 Button System (`Button`)
+- **Primary**: `bg-[#FF7700] text-white hover:bg-[#E96800] active:bg-[#D55F00] font-semibold shadow-sm`.
+- **Secondary**: `bg-white text-[#17191D] border border-[#E3E7EC] hover:bg-[#F7F8FA] hover:border-[#D1D7E0] font-medium`.
+- **Outline**: `bg-transparent text-[#17191D] border border-[#E3E7EC] hover:bg-[#F7F8FA] font-medium`.
+- **Ghost**: `bg-transparent text-[#626A75] hover:text-[#17191D] hover:bg-[#EEF1F4] font-medium`.
+- **Dark**: `bg-[#111318] text-white border border-[#232833] hover:bg-[#1B2027] font-medium shadow-sm`.
+- **Focus Ring**: `focus-visible:ring-2 focus-visible:ring-[#FF7700] focus-visible:ring-offset-2 focus-visible:ring-offset-white`.
 
-### 4.3 Technical Badges & Status Pills
-- **Telemetry Indicators**: Monospace or uppercase micro-font (`text-[11px] font-mono tracking-wider`), accompanied by a pulsating or solid status dot (`w-1.5 h-1.5 rounded-full`).
-- **Variants**:
-  - `Healthy / Active`: `bg-emerald-950/50 text-emerald-400 border-emerald-800/40`
-  - `Analyzing / Elevated`: `bg-amber-950/50 text-amber-400 border-amber-800/40`
-  - `Critical / Alert`: `bg-red-950/50 text-red-400 border-red-800/40`
-  - `Neutral / Version`: `bg-slate-900 text-slate-300 border-slate-700`
+### 4.3 Badge System (`Badge`)
+- **Default**: `bg-[#EEF1F4] text-[#17191D] border-[#E3E7EC]`.
+- **Brand**: `bg-[#FFF3E8] text-[#C95500] border-[#FFD0A8]`.
+- **Success**: `bg-[#ECFDF5] text-[#065F46] border-[#A7F3D0]`.
+- **Warning**: `bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]`.
+- **Error**: `bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]`.
+- **Dark**: `bg-[#111318] text-white border-[#232833]`.
+- **Telemetry Dot**: Optional 6px micro-dot reflecting status color.
+
+### 4.4 Card Architecture (`Card`)
+- **Default**: Crisp white `bg-white border-[#E3E7EC] text-[#17191D] rounded-2xl p-6`.
+- **Secondary**: Subtle gray `bg-[#F7F8FA] border-[#E3E7EC] text-[#17191D] rounded-2xl p-6`.
+- **Dark**: Deliberate contrast `bg-[#111318] border-[#232833] text-white rounded-2xl p-6`.
+- **Interactive**: `hover:border-[#C8D1DC] hover:shadow-md cursor-pointer transition-all duration-200`.
+
+### 4.5 Form Inputs (`Input`)
+- Background: `#FFFFFF`.
+- Border: `1px solid #E3E7EC`.
+- Typography: `text-[#17191D] placeholder:text-[#89919B] text-sm`.
+- Focus State: `focus:ring-2 focus:ring-[#FF7700]/20 focus:border-[#FF7700]`.
+- Error State: `border-[#DC2626] focus:ring-[#DC2626]/20 focus:border-[#DC2626]`.
 
 ---
 
-## 5. Technical Diagramming & Telemetry Design
+## 5. Technical Precision Graphics & Patterns
 
-- **Vector Aesthetics**: Use geometric vector lines (1px or 1.5px stroke width), technical crosshairs, coordinate markers, and dashed reference grids.
-- **Node Connections**: Diagrams representing distributed security nodes or zero trust gateways must show clear flow direction (arrows, pulse particles).
-- **Data Tables**: Tabular figures must use tabular monospace numbers (`font-mono font-variant-numeric: tabular-nums`) to prevent jitter during live updates.
+- **Subtle Light Tech Grid (`.tech-grid-pattern`)**:
+  - 32px × 32px geometric grid with faint `rgba(227, 231, 236, 0.6)` line strokes.
+- **Dark Telemetry Grid (`.tech-grid-dark`)**:
+  - 32px × 32px grid on `#111318` surfaces with faint `rgba(35, 40, 51, 0.8)` lines.

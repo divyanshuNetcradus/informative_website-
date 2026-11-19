@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { newsletterFormSchema, NewsletterFormData } from "@/lib/validations/newsletter";
+import { newsletterFormSchema, type NewsletterFormData } from "@/lib/validations/newsletter";
 import { AnimatedButton } from "@/components/animations/ButtonInteraction";
 import { CheckCircle2, AlertCircle, Loader2 } from "lucide-react";
 
@@ -48,9 +48,9 @@ export function NewsletterForm() {
   return (
     <div className="w-full max-w-md">
       {status === "success" ? (
-        <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 flex items-center gap-2 text-sm">
-          <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
-          <span>Thanks for subscribing to our newsletter!</span>
+        <div className="p-3 rounded-lg bg-[#ECFDF5] border border-[#A7F3D0] text-[#065F46] flex items-center gap-2 text-sm">
+          <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-[#059669]" />
+          <span>Subscribed. Thank you for subscribing to updates.</span>
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
@@ -58,17 +58,17 @@ export function NewsletterForm() {
             <input
               type="email"
               {...register("email")}
-              placeholder="Enter your email address"
-              className="flex-1 px-3 py-2 text-sm rounded-lg border border-zinc-300 dark:border-zinc-700 bg-background focus:outline-none focus:ring-2 focus:ring-blue-500"
+              placeholder="Enter your corporate email"
+              className="flex-1 px-3.5 py-2 text-sm rounded-lg border border-[#E3E7EC] bg-white text-[#17191D] placeholder:text-[#89919B] focus:outline-none focus:ring-2 focus:ring-[#FF7700]/20 focus:border-[#FF7700] disabled:bg-[#F7F8FA] transition-colors"
               disabled={status === "loading"}
             />
-            <AnimatedButton type="submit" disabled={status === "loading"}>
+            <AnimatedButton type="submit" variant="primary" disabled={status === "loading"}>
               {status === "loading" ? <Loader2 className="w-4 h-4 animate-spin" /> : "Subscribe"}
             </AnimatedButton>
           </div>
-          {errors.email && <p className="text-xs text-red-500">{errors.email.message}</p>}
+          {errors.email && <p className="text-xs text-[#DC2626] font-medium">{errors.email.message}</p>}
           {status === "error" && (
-            <div className="flex items-center gap-1.5 text-xs text-red-500">
+            <div className="flex items-center gap-1.5 text-xs text-[#DC2626]">
               <AlertCircle className="w-3.5 h-3.5" />
               <span>{errorMessage}</span>
             </div>
