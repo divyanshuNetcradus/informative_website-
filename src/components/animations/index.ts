@@ -1,6 +1,12 @@
-export { default as SmoothScroll } from "./SmoothScroll";
+export { default as SmoothScroll, useLenis } from "./SmoothScroll";
 export { MotionWrapper } from "./MotionWrapper";
 export { TextReveal } from "./TextReveal";
+export { HeadingReveal } from "./HeadingReveal";
+export { SectionReveal } from "./SectionReveal";
 export { StaggerContainer, StaggerItem } from "./StaggerCards";
 export { ParallaxImage } from "./ParallaxImage";
+export { ImageReveal } from "./ImageReveal";
 export { AnimatedButton } from "./ButtonInteraction";
+export { CustomCursor } from "./CustomCursor";
+export { TiltCard } from "./TiltCard";
+export { ScrollStory } from "./ScrollStory";
