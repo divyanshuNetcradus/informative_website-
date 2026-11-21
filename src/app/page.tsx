@@ -44,39 +44,43 @@ export default function HomePage() {
   return (
     <div className="flex flex-col gap-24 pb-24">
       {/* Hero Section */}
-      <section className="relative pt-20 md:pt-32 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <div className="text-center max-w-3xl mx-auto space-y-6">
-          <MotionWrapper variant="fade" delay={0.1}>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-blue-50 text-blue-700 dark:bg-blue-950/60 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
-              <Sparkles className="w-3.5 h-3.5" /> Next.js + Tailwind + Motion + GSAP
-            </span>
-          </MotionWrapper>
+      <section className="relative isolate flex min-h-[600px] w-full items-center overflow-hidden bg-black px-4 py-20 sm:px-6 md:min-h-[680px] md:py-28 lg:px-8">
 
-          <h1 className="text-4xl sm:text-6xl font-extrabold tracking-tight text-zinc-900 dark:text-zinc-50">
-            <TextReveal text="Crafting High Performance Web Experiences" />
-          </h1>
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/25 via-black/35 to-black/70" />
+        <div className="relative z-10 mx-auto w-full max-w-7xl">
+          <div className="mx-auto max-w-3xl space-y-6 text-center">
+            <MotionWrapper variant="fade" delay={0.1}>
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/35 px-3 py-1 text-xs font-medium text-cyan-100 backdrop-blur-sm">
+                <Sparkles className="w-3.5 h-3.5" /> Next.js + Tailwind + Motion + GSAP
+              </span>
+            </MotionWrapper>
 
-          <MotionWrapper variant="slideUp" delay={0.3}>
-            <p className="text-lg sm:text-xl text-zinc-600 dark:text-zinc-400">
-              A modern, production-grade frontend architecture with responsive design,
-              buttery-smooth scrolling, accessible animations, and type-safe forms.
-            </p>
-          </MotionWrapper>
+            <h1 className="text-4xl font-extrabold tracking-tight text-white drop-shadow-[0_2px_24px_rgba(0,0,0,0.8)] sm:text-6xl">
+              <TextReveal text="Crafting High Performance Web Experiences" />
+            </h1>
 
-          <MotionWrapper variant="slideUp" delay={0.45}>
-            <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-              <Link href="/services">
-                <AnimatedButton variant="primary" className="gap-2 px-6 py-3 text-base">
-                  Explore Services <ArrowRight className="w-4 h-4" />
-                </AnimatedButton>
-              </Link>
-              <Link href="/contact">
-                <AnimatedButton variant="outline" className="px-6 py-3 text-base">
-                  Contact Us
-                </AnimatedButton>
-              </Link>
-            </div>
-          </MotionWrapper>
+            <MotionWrapper variant="slideUp" delay={0.3}>
+              <p className="text-lg text-white/85 drop-shadow-md sm:text-xl">
+                A modern, production-grade frontend architecture with responsive design,
+                buttery-smooth scrolling, accessible animations, and type-safe forms.
+              </p>
+            </MotionWrapper>
+
+            <MotionWrapper variant="slideUp" delay={0.45}>
+              <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+                <Link href="/services">
+                  <AnimatedButton variant="primary" className="gap-2 px-6 py-3 text-base">
+                    Explore Services <ArrowRight className="w-4 h-4" />
+                  </AnimatedButton>
+                </Link>
+                <Link href="/contact">
+                  <AnimatedButton variant="outline" className="px-6 py-3 text-base">
+                    Contact Us
+                  </AnimatedButton>
+                </Link>
+              </div>
+            </MotionWrapper>
+          </div>
         </div>
       </section>
 

@@ -9,10 +9,8 @@ import { Button } from "@/components/common/Button";
 const navigationItems = [
   { name: "Products", href: "/products" },
   { name: "Solutions", href: "/solutions" },
-  { name: "Services", href: "/services" },
-  { name: "Industries", href: "/industries" },
-  { name: "Resources", href: "/resources" },
   { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export function Navbar() {
