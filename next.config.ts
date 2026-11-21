@@ -13,6 +13,17 @@ const nextConfig: NextConfig = {
     workerThreads: false,
     staticGenerationMaxConcurrency: 1,
   },
+  async rewrites() {
+    return [
+      { source: "/white-papers", destination: "/resources/whitepapers" },
+      { source: "/case-studies", destination: "/resources/case-studies" },
+      { source: "/threat-report", destination: "/blog" },
+      { source: "/compliance-guides", destination: "/resources" },
+      { source: "/partners", destination: "/contact" },
+      { source: "/cookies", destination: "/privacy-policy" },
+      { source: "/sitemap", destination: "/sitemap.xml" },
+    ];
+  },
 };
 
 export default nextConfig;
