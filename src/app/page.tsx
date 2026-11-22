@@ -5,6 +5,7 @@ import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerCa
 import { TiltCard } from "@/components/animations/TiltCard";
 import { ScrollStory } from "@/components/animations/ScrollStory";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
+import { GlobalThreatIntelligence } from "@/components/sections/GlobalThreatIntelligence";
 import {
   Sparkles,
   Zap,
@@ -114,6 +115,9 @@ export default function HomePage() {
           <NewsletterForm />
         </SectionReveal>
       </section>
+
+      {/* Global Threat Intelligence - Real-Time Autonomous Threat Monitoring */}
+      <GlobalThreatIntelligence />
     </div>
   );
 }
