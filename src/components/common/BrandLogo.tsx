@@ -3,14 +3,14 @@ import Link from "next/link";
 import { cn } from "@/lib/utils";
 
 interface BrandLogoProps {
-  variant?: "panel" | "bare";
-  size?: "sm" | "md" | "lg";
+  variant?: "panel" | "bare" | "dark";
+  size?: "sm" | "md" | "lg" | "navbar";
   className?: string;
   asLink?: boolean;
 }
 
 export function BrandLogo({
-  variant = "panel",
+  variant = "dark",
   size = "md",
   className,
   asLink = true,
@@ -24,8 +24,8 @@ export function BrandLogo({
       panelClass: "px-2.5 py-1.5 rounded-md",
     },
     md: {
-      width: 152,
-      height: 19,
+      width: 160,
+      height: 20,
       imgClass: "h-5 w-auto",
       panelClass: "px-3 py-1.5 rounded-lg",
     },
@@ -35,9 +35,19 @@ export function BrandLogo({
       imgClass: "h-6.5 w-auto",
       panelClass: "px-4 py-2.5 rounded-xl",
     },
+    navbar: {
+      width: 200,
+      height: 25,
+      imgClass: "w-[185px] sm:w-[200px] h-auto object-contain",
+      panelClass: "",
+    },
   };
 
-  const currentSize = sizeConfig[size];
+  const currentSize = sizeConfig[size] || sizeConfig.md;
+  const isDarkVariant = variant === "dark";
+  const logoSrc = isDarkVariant
+    ? "/brand/netcradus-logo-dark.png"
+    : "/brand/netcradus-logo.png";
 
   const logoContent = (
     <div
@@ -50,7 +60,7 @@ export function BrandLogo({
       )}
     >
       <Image
-        src="/brand/netcradus-logo.png"
+        src={logoSrc}
         alt="Netcradus"
         width={currentSize.width}
         height={currentSize.height}

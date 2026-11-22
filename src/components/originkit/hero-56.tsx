@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { XylophoneHelix } from "./ui/hero-56/xylophone-helix";
 import "./hero-56.css";
 
@@ -11,8 +11,6 @@ interface Hero56Props {
   serifPrefix?: string;
   serifAccent?: string;
   description?: string;
-  tagline?: string;
-  badgeText?: string;
   primaryCtaText?: string;
   primaryCtaHref?: string;
   secondaryCtaText?: string;
@@ -25,9 +23,7 @@ export function Hero56({
   serifPrefix = "for the ",
   serifAccent = "AI Era",
   description = "Stay Ahead of Threats — Real-Time, Every Time, with Netcradus.",
-  tagline = "Don't Just Defend. Evolve with ACIS.",
-  badgeText,
-  primaryCtaText = "Explore ACIS",
+  primaryCtaText = "EXPLORE ACIS",
   primaryCtaHref = "/products/acis",
   secondaryCtaText = "Discover Netcradus",
   secondaryCtaHref = "/about",
@@ -52,26 +48,28 @@ export function Hero56({
           }}
         />
 
-        {/* Eyebrow Status Badge */}
-        {badgeText && (
-          <div className="hero__badge-container">
-            <div className="hero__badge">
-              <span className="hero__badge-dot" aria-hidden="true" />
-              <ShieldCheck className="w-3.5 h-3.5 text-[#ff7700]" />
-              <span>{badgeText}</span>
-            </div>
-          </div>
-        )}
+        {/* Subtle center radial gradient mask to ensure pristine readability over the 3D helix */}
+        <div className="hero__backdrop-wash" aria-hidden="true" />
 
-        {/* Aside: Description, Tagline & Action CTAs */}
-        <div className="hero__aside">
-          {tagline && (
-            <div className="hero__tagline-pill">
-              <span className="hero__tagline-sparkle" aria-hidden="true">✦</span>
-              <span className="hero__tagline-text">&ldquo;{tagline.replace(/^["“”]|["“”]$/g, "")}&rdquo;</span>
-            </div>
+        {/* Center-Aligned Cohesive Hero Content Composition */}
+        <div className="hero__container">
+          {/* 1. Main Signature Headline */}
+          <h1 className="hero__title">
+            <span className="hero__title-primary">{titleLine1}</span>
+            <span className="hero__serif">
+              {serifPrefix}
+              <em>{serifAccent}</em>
+            </span>
+          </h1>
+
+          {/* 2. Supporting Text Directly Below Headline */}
+          {description && (
+            <p className="hero__sub">
+              {description}
+            </p>
           )}
-          <p className="hero__sub">{description}</p>
+
+          {/* 3. Action CTA Buttons Group */}
           <div className="hero__cta-group">
             <Link href={primaryCtaHref} className="hero__cta group" aria-label={primaryCtaText}>
               <span>{primaryCtaText}</span>
@@ -80,31 +78,6 @@ export function Hero56({
             <Link href={secondaryCtaHref} className="hero__cta--secondary" aria-label={secondaryCtaText}>
               <span>{secondaryCtaText}</span>
             </Link>
-          </div>
-        </div>
-
-        {/* Signature Main Typography: Cybersecurity for the AI Era */}
-        <h1 className="hero__title">
-          {titleLine1}
-          <span className="hero__serif">
-            {serifPrefix}
-            <em>{serifAccent}</em>
-          </span>
-        </h1>
-
-        {/* Telemetry Trust Indicators */}
-        <div className="hero__telemetry" aria-hidden="true">
-          <div className="hero__telemetry-item">
-            <span className="hero__telemetry-val">99.98%</span>
-            <span className="hero__telemetry-lbl">Threat Interception</span>
-          </div>
-          <div className="hero__telemetry-item">
-            <span className="hero__telemetry-val">&lt; 1.2ms</span>
-            <span className="hero__telemetry-lbl">Autonomous Latency</span>
-          </div>
-          <div className="hero__telemetry-item">
-            <span className="hero__telemetry-val">Zero Trust</span>
-            <span className="hero__telemetry-lbl">Architecture</span>
           </div>
         </div>
       </section>

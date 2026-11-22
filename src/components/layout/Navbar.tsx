@@ -24,29 +24,29 @@ export function Navbar() {
       initial={shouldReduceMotion ? false : { y: -8, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-      className="sticky top-0 z-50 w-full border-b border-[#E3E7EC] bg-white/90 backdrop-blur-md transition-colors"
+      className="sticky top-0 z-50 w-full border-b border-[#E3E7EC] bg-white/95 backdrop-blur-md transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          {/* Official Brand Logo on Integrated Dark Charcoal Panel */}
+        <div className="flex items-center justify-between h-20">
+          {/* Official Brand Logo with Transparent Background (No black box) */}
           <div className="flex-shrink-0 flex items-center">
-            <BrandLogo variant="panel" size="md" />
+            <BrandLogo variant="dark" size="navbar" />
           </div>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-7">
+          {/* Desktop Navigation Links */}
+          <nav className="hidden md:flex items-center gap-8">
             {navigationItems.map((item) => (
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-[#626A75] hover:text-[#17191D] transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[2px] after:bg-[#FF7700] after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-200"
+                className="text-[15px] font-medium text-[#4B5563] hover:text-[#0F172A] transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[2px] after:bg-[#FF7700] after:absolute after:bottom-0 after:left-0 after:transition-all after:duration-200"
               >
                 {item.name}
               </Link>
             ))}
           </nav>
 
-          {/* Desktop Action CTA */}
+          {/* Desktop Action CTA Button */}
           <div className="hidden md:flex items-center gap-3">
             <Link href="/contact">
               <Button variant="primary" size="sm" rightIcon={<ArrowRight className="w-3.5 h-3.5" />}>
@@ -55,7 +55,7 @@ export function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Menu Toggle */}
+          {/* Mobile Menu Toggle Button */}
           <div className="flex md:hidden">
             <button
               type="button"
@@ -81,7 +81,7 @@ export function Navbar() {
             className="overflow-hidden md:hidden border-b border-[#E3E7EC] bg-white px-4 pt-3 pb-6 space-y-3 shadow-lg"
           >
             <div className="pb-3 border-b border-[#E3E7EC] flex items-center justify-between">
-              <BrandLogo variant="panel" size="sm" />
+              <BrandLogo variant="dark" size="md" />
               <span className="text-xs font-mono text-[#89919B]">CYBERSECURITY</span>
             </div>
             <div className="space-y-1">
