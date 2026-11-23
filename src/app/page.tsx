@@ -1,4 +1,5 @@
 import { Hero56 } from "@/components/originkit/hero-56";
+import AboutVideoSection from "@/components/ui/about";
 import { SectionReveal } from "@/components/animations/SectionReveal";
 import { HeadingReveal } from "@/components/animations/HeadingReveal";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerCards";
@@ -46,6 +47,7 @@ export default function HomePage() {
     <div className="flex flex-col gap-24 pb-24">
       {/* Hero Section - OriginKit Hero-56 with WebGL 3D Orange Metallic Helix */}
       <Hero56
+        className="hero-56--home"
         titleLine1="Cybersecurity"
         serifPrefix="for the "
         serifAccent="AI Era"
@@ -55,6 +57,9 @@ export default function HomePage() {
         secondaryCtaText="Discover Netcradus"
         secondaryCtaHref="/about"
       />
+
+      {/* About Section - Editorial Dark Atmosphere 2-Column Section */}
+      <AboutVideoSection />
 
       {/* Features Grid - GSAP Scroll-Triggered Section with Interactive 3D Tilt Cards */}
       <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
