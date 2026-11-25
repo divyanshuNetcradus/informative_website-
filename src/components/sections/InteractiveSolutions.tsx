@@ -1,0 +1,583 @@
+"use client";
+
+import React, { useState, useRef, useEffect } from "react";
+import Link from "next/link";
+import { motion, AnimatePresence } from "motion/react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { registerGsapPlugins } from "@/lib/animations";
+import { gsap } from "gsap";
+import { cn } from "@/lib/utils";
+import {
+  Shield,
+  Server,
+  Brain,
+  Lock,
+  ArrowRight,
+  ArrowUpRight,
+  Activity,
+  CheckCircle2,
+  ChevronRight,
+  Radio,
+  Layers,
+  Sparkles,
+} from "lucide-react";
+
+interface SolutionItem {
+  name: string;
+  slug: string;
+  shortDesc: string;
+}
+
+interface SolutionCategory {
+  id: string;
+  number: string;
+  title: string;
+  headlineWord1: string;
+  headlineWord2: string;
+  subtitle: string;
+  description: string;
+  icon: React.ComponentType<{ className?: string }>;
+  solutions: SolutionItem[];
+  lifecycleStage: string;
+  metric: string;
+}
+
+const CATEGORIES: SolutionCategory[] = [
+  {
+    id: "core-defence",
+    number: "01",
+    title: "CORE DEFENCE",
+    headlineWord1: "CORE",
+    headlineWord2: "DEFENCE",
+    subtitle: "Real-Time Protection & 24/7 Threat Response",
+    description:
+      "Proactive enterprise defence, round-the-clock security operations, and real-time threat intelligence engineered to neutralise attacks before impact.",
+    icon: Shield,
+    lifecycleStage: "THREAT IDENTIFICATION",
+    metric: "99.9% Autonomous Mitigation",
+    solutions: [
+      {
+        name: "Cybersecurity",
+        slug: "cybersecurity",
+        shortDesc: "End-to-end protective architecture across endpoints and enterprise vectors.",
+      },
+      {
+        name: "Managed SOC",
+        slug: "managed-soc",
+        shortDesc: "Continuous 24/7 security monitoring, triage, and rapid incident response.",
+      },
+    ],
+  },
+  {
+    id: "infrastructure",
+    number: "02",
+    title: "INFRASTRUCTURE",
+    headlineWord1: "INFRA",
+    headlineWord2: "STRUCTURE",
+    subtitle: "Zero-Trust Perimeter & Cloud Workload Security",
+    description:
+      "Resilient network micro-segmentation, multi-cloud workload protection, and unified zero-trust architecture built for distributed environments.",
+    icon: Server,
+    lifecycleStage: "PERIMETER RESILIENCE",
+    metric: "< 15min Multi-Cloud MTTD",
+    solutions: [
+      {
+        name: "Network Security",
+        slug: "network-security",
+        shortDesc: "Next-gen firewalling, encrypted mesh routing, and traffic inspection.",
+      },
+      {
+        name: "Cloud Security",
+        slug: "cloud-security",
+        shortDesc: "CSPM, workload posture protection, and container runtime defence.",
+      },
+    ],
+  },
+  {
+    id: "intelligent-security",
+    number: "03",
+    title: "INTELLIGENT SECURITY",
+    headlineWord1: "INTELLIGENT",
+    headlineWord2: "SECURITY",
+    subtitle: "AI-Driven Telemetry & Identity Verification",
+    description:
+      "Adaptive behavioral machine learning models, identity governance, and continuous risk-based authentication that halts lateral movements.",
+    icon: Brain,
+    lifecycleStage: "BEHAVIORAL CORRELATION",
+    metric: "Sub-Second Anomaly Isolation",
+    solutions: [
+      {
+        name: "AI Security",
+        slug: "ai-security",
+        shortDesc: "Autonomous machine learning models defending against zero-day exploits.",
+      },
+      {
+        name: "Identity & Access Management",
+        slug: "identity-access-management",
+        shortDesc: "Adaptive zero-trust IAM, privileged access management, and SSO governance.",
+      },
+    ],
+  },
+  {
+    id: "enterprise-protection",
+    number: "04",
+    title: "ENTERPRISE PROTECTION",
+    headlineWord1: "ENTERPRISE",
+    headlineWord2: "PROTECTION",
+    subtitle: "Offensive Testing & Posture Hardening",
+    description:
+      "Elite adversarial red teaming, continuous penetration testing, and strategic compliance assurance tailored for mission-critical operations.",
+    icon: Lock,
+    lifecycleStage: "CONTINUOUS HARDENING",
+    metric: "Zero Undetected Exploits",
+    solutions: [
+      {
+        name: "Enterprise Security",
+        slug: "enterprise-security",
+        shortDesc: "Comprehensive governance, risk management, and regulatory compliance.",
+      },
+      {
+        name: "VAPT Services",
+        slug: "vapt-services",
+        shortDesc: "Rigorous vulnerability assessment and offensive adversary simulation.",
+      },
+    ],
+  },
+];
+
+// Telemetry workflow stages inspired by the concentric circles reference
+const WORKFLOW_STAGES = [
+  "TELEMETRY INGESTION",
+  "THREAT IDENTIFICATION",
+  "BEHAVIORAL CORRELATION",
+  "AUTONOMOUS CONTAINMENT",
+  "ENTERPRISE RESILIENCE",
+];
+
+export function InteractiveSolutions() {
+  const [activeId, setActiveId] = useState<string>("core-defence");
+  const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const headingRef = useRef<HTMLDivElement>(null);
+
+  const activeCategory =
+    CATEGORIES.find((cat) => cat.id === activeId) || CATEGORIES[0];
+  const activeIndex = CATEGORIES.findIndex((cat) => cat.id === activeId);
+
+  // GSAP ScrollTrigger heading line reveal
+  useEffect(() => {
+    if (prefersReducedMotion || !headingRef.current) return;
+    registerGsapPlugins();
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        headingRef.current,
+        { opacity: 0, y: 28 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: headingRef.current,
+            start: "top 85%",
+            once: true,
+          },
+        }
+      );
+    }, headingRef.current);
+
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
+
+  return (
+    <section
+      ref={sectionRef}
+      id="solutions-accordion"
+      aria-label="Netcradus Interactive Solutions"
+      className="relative w-full bg-[#F5F3EE] text-[#242424] py-20 sm:py-28 lg:py-36 overflow-hidden border-t border-b border-[#D9D9D9]"
+    >
+      {/* Editorial Grid Texture Overlay */}
+      <div
+        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, #D9D9D9 1px, transparent 1px), linear-gradient(to bottom, #D9D9D9 1px, transparent 1px)",
+          backgroundSize: "48px 48px",
+        }}
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* ── 1. Section Header ── */}
+        <div ref={headingRef} className="mb-14 sm:mb-20 max-w-3xl">
+          {/* Small Section Label */}
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#F47B20]/10 border border-[#F47B20]/30 text-[#F47B20] text-xs font-semibold tracking-[0.2em] uppercase mb-4">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#F47B20]" />
+            <span>OUR SOLUTIONS</span>
+          </div>
+
+          {/* Main Heading */}
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-[#242424] leading-[1.08]">
+            Security Without Boundaries.
+            <br />
+            <span className="text-[#343434]">Solutions Without Compromise.</span>
+          </h2>
+
+          {/* Orange Accent Bar */}
+          <div className="mt-5 h-[2px] w-20 bg-[#F47B20]" />
+
+          {/* Supporting Description */}
+          <p className="mt-5 text-base sm:text-lg text-[#626A75] leading-relaxed font-normal">
+            A connected portfolio of cybersecurity capabilities, designed to protect every layer of your digital enterprise.
+          </p>
+        </div>
+
+        {/* ── 2. Interactive Solutions Accordion Composition (Desktop) ── */}
+        <div className="hidden lg:flex items-stretch gap-4 h-[620px] w-full">
+          {/* Left Column: Oversized Vertical Typography Panel */}
+          <div className="w-16 rounded-2xl bg-white border border-[#D9D9D9] flex flex-col justify-between items-center py-8 shadow-sm select-none">
+            {/* Top Indicator */}
+            <div className="flex flex-col items-center gap-1.5">
+              <span className="h-2 w-2 rounded-full bg-[#F47B20]" />
+              <span className="font-mono text-[9px] font-bold text-[#89919B] tracking-wider">
+                04
+              </span>
+            </div>
+
+            {/* Oversized Vertical Typography "SOLUTIONS" */}
+            <div className="[writing-mode:vertical-rl] rotate-180 flex items-center justify-center">
+              <span className="font-black text-2xl tracking-[0.28em] text-[#242424]/20 uppercase">
+                SOLUTIONS
+              </span>
+            </div>
+
+            {/* Bottom Coordinate Marker */}
+            <div className="flex flex-col items-center gap-1 text-[9px] font-mono text-[#89919B]">
+              <span>SEC</span>
+              <span className="text-[#F47B20] font-bold">V4</span>
+            </div>
+          </div>
+
+          {/* Center Column: Four Horizontal Expandable Accordion Panels */}
+          <div className="flex-1 flex items-stretch gap-3">
+            {CATEGORIES.map((category) => {
+              const isExpanded = category.id === activeId;
+              const Icon = category.icon;
+
+              return (
+                <div
+                  key={category.id}
+                  onClick={() => setActiveId(category.id)}
+                  className={cn(
+                    "relative rounded-2xl transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] cursor-pointer overflow-hidden flex flex-col justify-between border select-none",
+                    isExpanded
+                      ? "flex-[3.5] bg-[#F47B20] border-[#F47B20] shadow-xl text-white p-8 lg:p-10 cursor-default"
+                      : "flex-1 bg-white border-[#D9D9D9] hover:border-[#F47B20]/60 hover:bg-[#FAF9F6] text-[#242424] p-6 items-center"
+                  )}
+                >
+                  {isExpanded ? (
+                    /* ── Expanded Card Content (Netcradus Orange) ── */
+                    <motion.div
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      transition={{ duration: 0.4 }}
+                      className="h-full flex flex-col justify-between w-full"
+                    >
+                      {/* Top Row: Category Number & Top Tag */}
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-2">
+                          <span className="h-2 w-2 rounded-full bg-white" />
+                          <span className="font-mono text-xs font-bold tracking-widest text-white/90">
+                            {category.number} &bull; CATEGORY
+                          </span>
+                        </div>
+                        <div className="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-sm flex items-center justify-center text-white border border-white/20">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                      </div>
+
+                      {/* Middle: Oversized Editorial Typography (Inspired by Reference) */}
+                      <div className="my-auto py-6">
+                        <div className="space-y-0.5 mb-4">
+                          <h3 className="text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-[0.95]">
+                            {category.headlineWord1}
+                          </h3>
+                          <h3 className="text-4xl lg:text-5xl font-black text-white/90 uppercase tracking-tight leading-[0.95]">
+                            {category.headlineWord2}
+                          </h3>
+                        </div>
+
+                        <p className="text-sm lg:text-base text-white/90 leading-relaxed font-normal max-w-md">
+                          {category.description}
+                        </p>
+
+                        {/* Associated Solutions Pills */}
+                        <div className="mt-6 flex flex-wrap gap-2.5">
+                          {category.solutions.map((sol) => (
+                            <Link
+                              key={sol.slug}
+                              href={`/solutions/${sol.slug}`}
+                              onClick={(e) => e.stopPropagation()}
+                              className="group/pill inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white text-[#242424] text-xs font-semibold shadow-sm hover:bg-[#F5F3EE] transition-all hover:scale-[1.02] active:scale-[0.98]"
+                            >
+                              <span>{sol.name}</span>
+                              <ArrowUpRight className="w-3.5 h-3.5 text-[#F47B20] group-hover/pill:translate-x-0.5 group-hover/pill:-translate-y-0.5 transition-transform" />
+                            </Link>
+                          ))}
+                        </div>
+                      </div>
+
+                      {/* Bottom Bar: Operational Metric */}
+                      <div className="pt-4 border-t border-white/20 flex items-center justify-between text-xs font-mono text-white/80">
+                        <span className="flex items-center gap-2">
+                          <Activity className="w-3.5 h-3.5 text-white" />
+                          <span>{category.metric}</span>
+                        </span>
+                        <span className="font-semibold tracking-wider uppercase text-white text-[10px]">
+                          ACTIVE LAYER
+                        </span>
+                      </div>
+                    </motion.div>
+                  ) : (
+                    /* ── Collapsed Vertical Panel ── */
+                    <div className="h-full flex flex-col justify-between items-center w-full py-2">
+                      {/* Top Number */}
+                      <span className="font-mono text-xs font-bold text-[#89919B] tracking-wider">
+                        {category.number}
+                      </span>
+
+                      {/* Centered Vertical Typography */}
+                      <div className="[writing-mode:vertical-rl] rotate-180 flex items-center justify-center my-auto">
+                        <span className="font-bold text-sm tracking-[0.2em] text-[#242424] uppercase group-hover:text-[#F47B20] transition-colors">
+                          {category.title}
+                        </span>
+                      </div>
+
+                      {/* Bottom Icon */}
+                      <div className="w-8 h-8 rounded-lg bg-[#F5F3EE] border border-[#D9D9D9] flex items-center justify-center text-[#626A75]">
+                        <Icon className="w-4 h-4" />
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Right Column: Dedicated Information Panel (Inspired by 3rd panel of reference) */}
+          <div className="w-80 lg:w-96 rounded-2xl bg-white border border-[#D9D9D9] p-6 lg:p-7 flex flex-col justify-between shadow-sm">
+            {/* Top Info Header */}
+            <div>
+              <div className="flex items-center justify-between pb-3 border-b border-[#D9D9D9] mb-5">
+                <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#F47B20]">
+                  <span className="h-2 w-2 rounded-full bg-[#F47B20] animate-pulse" />
+                  {activeCategory.number} / ARCHITECTURE
+                </span>
+                <span className="text-[10px] font-mono text-[#89919B] uppercase">
+                  UNIFIED SUITE
+                </span>
+              </div>
+
+              {/* Dynamic Category Title */}
+              <h3 className="text-xl font-bold text-[#242424] mb-2">
+                {activeCategory.title}
+              </h3>
+
+              <p className="text-xs text-[#626A75] leading-relaxed mb-5">
+                {activeCategory.subtitle}
+              </p>
+
+              {/* Associated Solutions List */}
+              <div className="space-y-2 mb-6">
+                <span className="block text-[10px] font-mono font-semibold text-[#89919B] uppercase tracking-wider mb-2">
+                  ASSOCIATED CAPABILITIES:
+                </span>
+                {activeCategory.solutions.map((sol) => (
+                  <Link
+                    key={sol.slug}
+                    href={`/solutions/${sol.slug}`}
+                    className="block p-3 rounded-xl bg-[#F5F3EE] border border-[#E3E1DA] hover:border-[#F47B20]/50 hover:bg-[#FAF9F6] transition-all group"
+                  >
+                    <div className="flex items-center justify-between mb-1">
+                      <span className="text-xs font-semibold text-[#242424] group-hover:text-[#F47B20] transition-colors">
+                        {sol.name}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[#89919B] group-hover:text-[#F47B20] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                    </div>
+                    <p className="text-[11px] text-[#626A75] leading-tight line-clamp-1">
+                      {sol.shortDesc}
+                    </p>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Concentric Telemetry Circles / Dot Matrix (Direct Reference Feature) */}
+            <div className="my-auto py-2">
+              <div className="relative w-full h-32 rounded-xl bg-[#242424] p-3 overflow-hidden flex items-center justify-between">
+                {/* Visual Dotted Circles Matrix */}
+                <div className="relative w-28 h-28 flex items-center justify-center">
+                  {/* Concentric Dotted Rings */}
+                  <div className="absolute inset-0 rounded-full border border-dashed border-[#D9D9D9]/20" />
+                  <div className="absolute inset-2.5 rounded-full border border-dashed border-[#D9D9D9]/30" />
+                  <div className="absolute inset-5 rounded-full border border-dashed border-[#D9D9D9]/40" />
+                  <div className="absolute inset-7 rounded-full border border-dashed border-[#F47B20]/60 animate-pulse" />
+                  {/* Center Dot */}
+                  <div className="h-3 w-3 rounded-full bg-[#F47B20] shadow-[0_0_10px_#F47B20]" />
+                </div>
+
+                {/* Vertical Workflow Steps */}
+                <div className="flex flex-col justify-between h-full py-1 text-right">
+                  {WORKFLOW_STAGES.map((stage, i) => {
+                    const isCurrent = i === activeIndex;
+                    return (
+                      <span
+                        key={stage}
+                        className={cn(
+                          "text-[9px] font-mono tracking-wider transition-colors duration-200",
+                          isCurrent
+                            ? "text-[#F47B20] font-bold"
+                            : "text-[#89919B]"
+                        )}
+                      >
+                        {stage}
+                      </span>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+
+            {/* Explore Solutions Action Link */}
+            <div className="mt-4 pt-4 border-t border-[#D9D9D9]">
+              <Link
+                href="/solutions"
+                className="w-full inline-flex items-center justify-between px-5 py-3 rounded-xl bg-[#242424] text-white hover:bg-[#F47B20] transition-colors text-xs font-semibold shadow-sm group"
+              >
+                <span>Explore All Solutions</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* ── 3. Responsive Accordion (Mobile & Tablet) ── */}
+        <div className="lg:hidden flex flex-col gap-4 w-full">
+          {CATEGORIES.map((category) => {
+            const isExpanded = category.id === activeId;
+            const Icon = category.icon;
+
+            return (
+              <div
+                key={category.id}
+                onClick={() => setActiveId(category.id)}
+                className={cn(
+                  "rounded-2xl border transition-all duration-300 overflow-hidden cursor-pointer",
+                  isExpanded
+                    ? "bg-[#F47B20] border-[#F47B20] text-white shadow-lg p-6"
+                    : "bg-white border-[#D9D9D9] hover:border-[#F47B20]/50 p-5 text-[#242424]"
+                )}
+              >
+                {/* Header Row */}
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-3">
+                    <span
+                      className={cn(
+                        "font-mono text-xs font-bold",
+                        isExpanded ? "text-white/80" : "text-[#89919B]"
+                      )}
+                    >
+                      {category.number}
+                    </span>
+                    <h3
+                      className={cn(
+                        "text-base sm:text-lg font-bold uppercase tracking-tight",
+                        isExpanded ? "text-white" : "text-[#242424]"
+                      )}
+                    >
+                      {category.title}
+                    </h3>
+                  </div>
+
+                  <div
+                    className={cn(
+                      "w-8 h-8 rounded-lg flex items-center justify-center transition-colors",
+                      isExpanded
+                        ? "bg-white/20 text-white"
+                        : "bg-[#F5F3EE] text-[#626A75]"
+                    )}
+                  >
+                    <Icon className="w-4 h-4" />
+                  </div>
+                </div>
+
+                {/* Expanded Content on Mobile */}
+                <AnimatePresence>
+                  {isExpanded && (
+                    <motion.div
+                      initial={{ opacity: 0, height: 0 }}
+                      animate={{ opacity: 1, height: "auto" }}
+                      exit={{ opacity: 0, height: 0 }}
+                      transition={{ duration: 0.3 }}
+                      className="mt-4 pt-4 border-t border-white/20 space-y-4"
+                    >
+                      <p className="text-sm text-white/90 leading-relaxed font-normal">
+                        {category.description}
+                      </p>
+
+                      {/* Associated Solutions List */}
+                      <div className="space-y-2 pt-2">
+                        <span className="block text-[10px] font-mono font-bold text-white/80 uppercase tracking-wider">
+                          SOLUTIONS:
+                        </span>
+                        {category.solutions.map((sol) => (
+                          <Link
+                            key={sol.slug}
+                            href={`/solutions/${sol.slug}`}
+                            onClick={(e) => e.stopPropagation()}
+                            className="flex items-center justify-between p-3 rounded-xl bg-white text-[#242424] text-xs font-semibold shadow-sm"
+                          >
+                            <span>{sol.name}</span>
+                            <ArrowUpRight className="w-3.5 h-3.5 text-[#F47B20]" />
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+
+          {/* Mobile Right Information Card Stacks Below */}
+          <div className="rounded-2xl bg-white border border-[#D9D9D9] p-6 shadow-sm mt-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D9D9D9] mb-4">
+              <span className="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#F47B20]">
+                <span className="h-2 w-2 rounded-full bg-[#F47B20] animate-pulse" />
+                ACTIVE DEFENCE MESH
+              </span>
+              <span className="text-[10px] font-mono text-[#89919B]">
+                ENTERPRISE
+              </span>
+            </div>
+
+            <p className="text-xs text-[#626A75] leading-relaxed mb-4">
+              Explore our comprehensive cybersecurity portfolio tailored for enterprise resilience.
+            </p>
+
+            <Link
+              href="/solutions"
+              className="w-full inline-flex items-center justify-between px-5 py-3 rounded-xl bg-[#242424] text-white hover:bg-[#F47B20] transition-colors text-xs font-semibold shadow-sm"
+            >
+              <span>Explore All Solutions</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export default InteractiveSolutions;

@@ -1,47 +1,15 @@
 import { Hero56 } from "@/components/originkit/hero-56";
 import AboutVideoSection from "@/components/ui/about";
 import { OurSecurityEcosystem } from "@/components/sections/OurSecurityEcosystem";
+import { InteractiveSolutions } from "@/components/sections/InteractiveSolutions";
+import { IndustriesWeProtect } from "@/components/sections/IndustriesWeProtect";
+import { ClientTestimonials } from "@/components/sections/ClientTestimonials";
+import { PartnersSection } from "@/components/sections/PartnersSection";
 import { SectionReveal } from "@/components/animations/SectionReveal";
-import { HeadingReveal } from "@/components/animations/HeadingReveal";
-import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerCards";
-import { TiltCard } from "@/components/animations/TiltCard";
 import { ScrollStory } from "@/components/animations/ScrollStory";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { GlobalThreatIntelligence } from "@/components/sections/GlobalThreatIntelligence";
-import {
-  Sparkles,
-  Zap,
-  ShieldCheck,
-  Layers,
-  Code2,
-} from "lucide-react";
-
-const features = [
-  {
-    icon: Sparkles,
-    title: "Smooth Animations",
-    description:
-      "Powered by Motion and GSAP for fluid 60fps micro-interactions and scroll-driven timelines.",
-  },
-  {
-    icon: Zap,
-    title: "High Performance",
-    description:
-      "Engineered with Next.js App Router, image optimization, font optimization, and zero layout shift.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "Type Safety & Validation",
-    description:
-      "End-to-end TypeScript integration with Zod schemas and React Hook Form validation.",
-  },
-  {
-    icon: Layers,
-    title: "Lenis Smooth Scroll",
-    description:
-      "Silky smooth inertia scrolling harmonized with GSAP ScrollTrigger timelines.",
-  },
-];
+import { Code2 } from "lucide-react";
 
 export default function HomePage() {
   return (
@@ -65,42 +33,17 @@ export default function HomePage() {
       {/* Our Security Ecosystem - 3rd Scroll Section: Connected Defence Mesh */}
       <OurSecurityEcosystem />
 
-      {/* Features Grid - GSAP Scroll-Triggered Section with Interactive 3D Tilt Cards */}
-      <section className="px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
-        <SectionReveal className="text-center mb-12">
-          <HeadingReveal
-            text="Architected for Quality & Scale"
-            as="h2"
-            className="text-2xl sm:text-3xl font-bold tracking-tight mb-3"
-            highlightWords={["Quality", "Scale"]}
-          />
-          <p className="text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto">
-            Every library and utility has been deliberately chosen and configured to work
-            seamlessly together without bloat or duplication.
-          </p>
-        </SectionReveal>
+      {/* Netcradus Interactive Solutions - 4th Scroll Section: Premium Horizontal Accordion */}
+      <InteractiveSolutions />
 
-        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {features.map((feature, idx) => {
-            const Icon = feature.icon;
-            return (
-              <StaggerItem key={idx} interactive={false}>
-                <TiltCard className="p-6 rounded-xl border border-[#E3E7EC] bg-[#F7F8FA]/70 hover:border-[#FF7700]/40 transition-colors h-full flex flex-col justify-between group">
-                  <div>
-                    <div className="w-10 h-10 rounded-lg bg-[#FF7700]/10 text-[#FF7700] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="font-semibold text-lg mb-2 text-[#17191D]">{feature.title}</h3>
-                    <p className="text-sm text-[#626A75] leading-relaxed">
-                      {feature.description}
-                    </p>
-                  </div>
-                </TiltCard>
-              </StaggerItem>
-            );
-          })}
-        </StaggerContainer>
-      </section>
+      {/* Industries We Protect - 5th Scroll Section: Editorial Asymmetric Gallery */}
+      <IndustriesWeProtect />
+
+      {/* Client Testimonials - 6th Scroll Section: Dark Editorial Testimonials */}
+      <ClientTestimonials />
+
+      {/* Strategic Partners - 7th Scroll Section: Official Partner Logo Wall */}
+      <PartnersSection />
 
       {/* Advanced Scroll Storytelling - Coordinated Architecture Timeline */}
       <ScrollStory />
