@@ -1,4 +1,4 @@
-import { Hero56 } from "@/components/originkit/hero-56";
+import { ShaderHero } from "@/components/ui/hero";
 import AboutVideoSection from "@/components/ui/about";
 import { OurSecurityEcosystem } from "@/components/sections/OurSecurityEcosystem";
 import { InteractiveSolutions } from "@/components/sections/InteractiveSolutions";
@@ -14,16 +14,15 @@ import { Code2 } from "lucide-react";
 export default function HomePage() {
   return (
     <div className="flex flex-col gap-24">
-      {/* Hero Section - OriginKit Hero-56 with WebGL 3D Orange Metallic Helix */}
-      <Hero56
-        className="hero-56--home"
+      {/* Hero Section - Animated Shader Hero with Netcradus Brand Identity */}
+      <ShaderHero
+        className="-mb-16"
+        eyebrow="PRODUCT-FIRST CYBER DEFENSE"
         titleLine1="Cybersecurity"
-        serifPrefix="for the "
-        serifAccent="AI Era"
-        description="Stay Ahead of Threats Ã¢â‚¬â€ Real-Time, Every Time, with Netcradus."
-        tagline="Don't Just Defend. Evolve with ACIS."
-        badgeText="PRODUCT-FIRST CYBER DEFENSE"
-        primaryCtaText="Explore ACIS"
+        titlePrefix="for the "
+        titleAccent="AI Era"
+        subtitle="Stay Ahead of Threats — Real-Time, Every Time, with Netcradus."
+        primaryCtaText="EXPLORE ACIS"
         primaryCtaHref="/products/acis"
         secondaryCtaText="Discover Netcradus"
         secondaryCtaHref="/about"
@@ -74,4 +73,3 @@ export default function HomePage() {
     </div>
   );
 }
-
