@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ShieldCheck } from "lucide-react";
 import { XylophoneHelix } from "./ui/hero-56/xylophone-helix";
 import "./hero-56.css";
 
@@ -11,6 +11,8 @@ interface Hero56Props {
   serifPrefix?: string;
   serifAccent?: string;
   description?: string;
+  tagline?: string;
+  badgeText?: string;
   primaryCtaText?: string;
   primaryCtaHref?: string;
   secondaryCtaText?: string;
@@ -22,8 +24,10 @@ export function Hero56({
   titleLine1 = "Cybersecurity",
   serifPrefix = "for the ",
   serifAccent = "AI Era",
-  description = "Stay Ahead of Threats — Real-Time, Every Time, with Netcradus.",
-  primaryCtaText = "EXPLORE ACIS",
+  description = "Stay Ahead of Threats ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Real-Time, Every Time, with Netcradus.",
+  tagline = "Don't Just Defend. Evolve with ACIS.",
+  badgeText = "PRODUCT-FIRST CYBER DEFENSE",
+  primaryCtaText = "Explore ACIS",
   primaryCtaHref = "/products/acis",
   secondaryCtaText = "Discover Netcradus",
   secondaryCtaHref = "/about",
@@ -50,6 +54,17 @@ export function Hero56({
 
         {/* Subtle center radial gradient mask to ensure pristine readability over the 3D helix */}
         <div className="hero__backdrop-wash" aria-hidden="true" />
+
+        {/* Eyebrow Status Badge */}
+        {badgeText && (
+          <div className="hero__badge-container">
+            <div className="hero__badge">
+              <span className="hero__badge-dot" aria-hidden="true" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#ff7700]" />
+              <span>{badgeText}</span>
+            </div>
+          </div>
+        )}
 
         {/* Center-Aligned Cohesive Hero Content Composition */}
         <div className="hero__container">
