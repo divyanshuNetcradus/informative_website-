@@ -37,7 +37,7 @@ const INDUSTRIES: IndustryItem[] = [
       "Zero-latency transaction integrity, SWIFT messaging resilience, and quantum-ready encryption for high-frequency financial ecosystems.",
     image: "/images/industries/01-banking-finance.webp",
     gridClass: "lg:col-span-7 lg:row-span-2",
-    aspectClass: "min-h-[440px] sm:min-h-[520px] lg:min-h-[620px]",
+    aspectClass: "min-h-[340px] md:min-h-[300px] lg:min-h-[620px]",
     isFeatured: true,
   },
   {
@@ -48,7 +48,7 @@ const INDUSTRIES: IndustryItem[] = [
       "IoMT telemetry protection, HIPAA-compliant patient data shielding, and uninterrupted clinical device defense.",
     image: "/images/industries/02-healthcare.webp",
     gridClass: "lg:col-span-5",
-    aspectClass: "min-h-[280px] sm:min-h-[295px]",
+    aspectClass: "min-h-[280px] md:min-h-[300px] lg:min-h-[295px]",
   },
   {
     number: "03",
@@ -58,7 +58,7 @@ const INDUSTRIES: IndustryItem[] = [
       "OT/ICS air-gap monitoring, SCADA protocol inspection, and resilient shop-floor robotics containment against sabotage.",
     image: "/images/industries/03-manufacturing.webp",
     gridClass: "lg:col-span-5",
-    aspectClass: "min-h-[280px] sm:min-h-[295px]",
+    aspectClass: "min-h-[280px] md:min-h-[300px] lg:min-h-[295px]",
   },
   {
     number: "04",

@@ -1,402 +1,284 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { motion, useInView } from "motion/react";
+import { AnimatePresence, motion, useInView } from "motion/react";
+import { ArrowRight } from "lucide-react";
+import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
-import {
-  Activity,
-  ShieldCheck,
-  Crosshair,
-  Cpu,
-  Terminal,
-  Radio,
-  ArrowRight,
-  Shield,
-  ChevronRight,
-  Sparkles,
-} from "lucide-react";
-
-interface Pillar {
-  number: string;
-  title: string;
-  description: string;
-  icon: React.ComponentType<{ className?: string }>;
-  tag: string;
-}
-
-const PILLARS: Pillar[] = [
-  {
-    number: "01",
-    title: "SIEM & Security Intelligence",
-    description:
-      "Centralised security visibility, log analysis and intelligent event correlation.",
-    icon: Activity,
-    tag: "Visibility & Logs",
-  },
-  {
-    number: "02",
-    title: "Managed Security Operations",
-    description:
-      "Continuous security monitoring, threat investigation and incident management.",
-    icon: ShieldCheck,
-    tag: "24/7 Monitoring",
-  },
-  {
-    number: "03",
-    title: "XDR & Threat Detection",
-    description:
-      "Extended visibility across endpoints, networks and digital environments.",
-    icon: Crosshair,
-    tag: "Cross-Layer Telemetry",
-  },
-  {
-    number: "04",
-    title: "SOAR & Automated Response",
-    description:
-      "Intelligent security workflows that streamline incident handling and response coordination.",
-    icon: Cpu,
-    tag: "Autonomous Orchestration",
-  },
-  {
-    number: "05",
-    title: "VAPT & Red Teaming",
-    description:
-      "Proactive security assessments to discover vulnerabilities and strengthen defences.",
-    icon: Terminal,
-    tag: "Proactive Testing",
-  },
-  {
-    number: "06",
-    title: "Threat Intelligence",
-    description:
-      "Actionable threat insights to understand emerging risks and make informed security decisions.",
-    icon: Radio,
-    tag: "Global Feeds",
-  },
-];
+import { ECOSYSTEM_CAPABILITIES } from "./ecosystem/ecosystemData";
 
 export function OurSecurityEcosystem() {
-  const containerRef = useRef<HTMLElement>(null);
-  const isInView = useInView(containerRef, { once: true, margin: "-80px" });
-  const [activePillarIndex, setActivePillarIndex] = useState<number | null>(null);
+  const sectionRef = useRef<HTMLElement>(null);
+  const isInView = useInView(sectionRef, { once: true, margin: "-80px" });
+  const prefersReducedMotion = useReducedMotion();
+
+  const [activeId, setActiveId] = useState<string>(ECOSYSTEM_CAPABILITIES[0].id);
+  const activeCapability =
+    ECOSYSTEM_CAPABILITIES.find((c) => c.id === activeId) || ECOSYSTEM_CAPABILITIES[0];
 
   return (
     <section
-      ref={containerRef}
+      ref={sectionRef}
       id="security-ecosystem"
       aria-label="Our Security Ecosystem"
-      className="relative w-full bg-[#080B12] text-white py-16 sm:py-24 lg:py-32 overflow-hidden border-t border-b border-[#232833]"
+      className="w-full bg-[#F7F3EB] text-[#171717] py-20 sm:py-28 lg:py-36 border-t border-b border-[#E4DDD0]"
     >
-      {/* ── Background Atmospheric Gradients & Subtle Cybersecurity Grid ── */}
-      <div
-        className="pointer-events-none absolute inset-0 tech-grid-dark opacity-20"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 h-[450px] w-[800px] rounded-full bg-[#00E5FF]/5 blur-[150px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute top-1/3 left-0 h-[500px] w-[500px] rounded-full bg-[#FF7700]/5 blur-[160px]"
-        aria-hidden="true"
-      />
-      <div
-        className="pointer-events-none absolute bottom-10 right-0 h-[450px] w-[450px] rounded-full bg-[#00E5FF]/4 blur-[140px]"
-        aria-hidden="true"
-      />
-
-      {/* ── 1. Hero Content (Horizontally Centered) ── */}
-      <div className="relative mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16 text-center">
-        {/* Small Section Label */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, ease: "easeOut" }}
-          className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#FF7700]/10 border border-[#FF7700]/25 text-[#FF7700] text-xs font-semibold uppercase tracking-[0.22em] mb-5 shadow-[0_0_20px_rgba(255,119,0,0.12)]"
-        >
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#FF7700] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#FF7700]" />
-          </span>
-          <span>OUR SECURITY ECOSYSTEM</span>
-        </motion.div>
-
-        {/* Main Heading */}
-        <motion.h2
-          initial={{ opacity: 0, y: 20 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-          className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-[1.14]"
-        >
-          One Ecosystem.{" "}
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-[#F7F8FA] to-[#89919B]">
-            Every Layer of Defence.
-          </span>
-        </motion.h2>
-
-        {/* Divider Line */}
-        <motion.div
-          initial={{ scaleX: 0 }}
-          animate={isInView ? { scaleX: 1 } : {}}
-          transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-5 mx-auto h-[2px] w-20 bg-gradient-to-r from-transparent via-[#FF7700] to-transparent"
-        />
-
-        {/* Supporting Description */}
-        <motion.div
-          initial={{ opacity: 0, y: 18 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.7, delay: 0.2, ease: "easeOut" }}
-          className="mt-6 space-y-3 text-base sm:text-lg text-[#F7F8FA]/90 leading-relaxed font-normal max-w-3xl mx-auto"
-        >
-          <p className="font-medium text-white text-lg sm:text-xl">
-            Cyber threats don&apos;t operate in isolation. Your security shouldn&apos;t either.
-          </p>
-          <p className="text-[#89919B] text-sm sm:text-base leading-relaxed">
-            Netcradus brings together intelligent security operations, advanced threat
-            detection, proactive security testing and continuous monitoring into one connected
-            security ecosystem.
-          </p>
-          <p className="text-[#89919B] text-sm sm:text-base leading-relaxed">
-            From identifying vulnerabilities to detecting threats and responding to incidents, we
-            help organisations strengthen their security posture at every layer.
-          </p>
-        </motion.div>
-      </div>
-
-      {/* ── 2. Full Available Viewport Width Complete Ecosystem Poster ── */}
-      <div className="w-full mx-auto my-10 sm:my-14 lg:my-18">
-        {/* Top Architecture Header Bar */}
-        <div className="w-full bg-[#111318] border-y border-[#232833] px-4 sm:px-8 lg:px-12 py-3 flex items-center justify-between text-[11px] sm:text-xs font-mono text-[#89919B] select-none">
-          <div className="flex items-center gap-3">
-            <span className="flex h-2.5 w-2.5 rounded-full bg-[#FF7700] shadow-[0_0_8px_#FF7700]" />
-            <span className="tracking-wider uppercase text-white font-semibold">
-              NETCRADUS ARCHITECTURE &bull; FULL-SPECTRUM DEFENCE MESH
-            </span>
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="inline-flex items-center gap-1.5 text-[#00E5FF] bg-[#00E5FF]/10 px-2.5 py-1 rounded border border-[#00E5FF]/25 font-semibold">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#00E5FF] animate-pulse" />
-              LIVE TELEMETRY
-            </span>
-            <span className="hidden sm:inline-block text-[#FF7700] font-bold tracking-wider">
-              24/7/365 ZERO-GAP
-            </span>
-          </div>
-        </div>
-
-        {/* Centred Full-Width Poster Container - Shows the COMPLETE Image Without Cropping */}
-        <div className="w-full bg-[#01081A] flex items-center justify-center overflow-hidden">
-          <Image
-            src="/images/technology/ecosystem-poster-complete.webp"
-            alt="Netcradus Security Ecosystem Architecture - Complete Unified Defence Mesh"
-            width={2048}
-            height={1220}
-            priority
-            className="w-full h-auto object-contain block mx-auto select-none"
-            style={{
-              width: "100%",
-              height: "auto",
-              objectFit: "contain",
-              display: "block",
-            }}
-          />
-        </div>
-
-        {/* Bottom Information Bar */}
-        <div className="w-full bg-[#111318] border-y border-[#232833] px-4 sm:px-8 lg:px-12 py-3.5 flex flex-wrap items-center justify-between gap-3 text-[11px] sm:text-xs font-mono text-[#89919B] select-none">
-          <div className="flex items-center gap-2.5">
-            <Shield className="w-4 h-4 text-[#FF7700]" />
-            <span className="text-white font-medium">Continuous Multi-Vector Protection</span>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 text-[10px] sm:text-[11px] text-[#89919B]">
-            <span>ENDPOINT</span>
-            <span className="text-[#232833]">&bull;</span>
-            <span>NETWORK</span>
-            <span className="text-[#232833]">&bull;</span>
-            <span>CLOUD</span>
-            <span className="text-[#232833]">&bull;</span>
-            <span>IDENTITY</span>
-            <span className="text-[#232833]">&bull;</span>
-            <span className="text-[#00E5FF] font-semibold">SYNCHRONIZED MESH</span>
-          </div>
-        </div>
-      </div>
-
-      {/* ── 3. Six Security Ecosystem Pillars (Balanced Grid) ── */}
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 mb-20 sm:mb-24 lg:mb-28">
-        {/* Section Subtitle */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4 mb-8 pb-4 border-b border-[#232833]">
-          <div>
-            <span className="text-xs font-mono font-semibold text-[#FF7700] uppercase tracking-wider">
-              PILLARS OF RESILIENCE
-            </span>
-            <h3 className="text-xl sm:text-2xl font-bold text-white mt-1">
-              Unified Defence Across Every Dimension
-            </h3>
-          </div>
-          <p className="text-xs sm:text-sm text-[#89919B] max-w-md">
-            Each capability operates as a synchronized layer, sharing telemetry and intelligence in real time.
-          </p>
-        </div>
-
-        {/* 6 Interactive Pillar Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {PILLARS.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            const isActive = activePillarIndex === idx;
-
-            return (
-              <motion.div
-                key={pillar.number}
-                initial={{ opacity: 0, y: 22 }}
-                animate={isInView ? { opacity: 1, y: 0 } : {}}
-                transition={{
-                  duration: 0.55,
-                  delay: 0.08 * idx,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                onMouseEnter={() => setActivePillarIndex(idx)}
-                onMouseLeave={() => setActivePillarIndex(null)}
-                className={cn(
-                  "group relative rounded-2xl border transition-all duration-300 flex flex-col justify-between p-6 sm:p-7 overflow-hidden cursor-default",
-                  "bg-[#111318]/90 backdrop-blur-sm",
-                  isActive
-                    ? "border-[#FF7700]/70 bg-[#1B2027] shadow-[0_12px_36px_rgba(255,119,0,0.15)] -translate-y-1"
-                    : "border-[#232833] hover:border-[#333A47] hover:bg-[#161B23]"
-                )}
-              >
-                {/* Top Accent Line */}
-                <div
-                  className={cn(
-                    "absolute top-0 left-0 right-0 h-[2px] transition-all duration-300",
-                    isActive
-                      ? "bg-gradient-to-r from-[#FF7700] via-[#FFA24D] to-[#00E5FF]"
-                      : "bg-transparent group-hover:bg-[#232833]"
-                  )}
-                />
-
-                {/* Top Row: Icon + Number Index */}
-                <div>
-                  <div className="flex items-center justify-between mb-5">
-                    <div
-                      className={cn(
-                        "w-12 h-12 rounded-xl flex items-center justify-center transition-all duration-300 border",
-                        isActive
-                          ? "bg-[#FF7700] border-[#FF7700] text-white shadow-[0_0_20px_rgba(255,119,0,0.4)]"
-                          : "bg-[#1B2027] border-[#232833] text-[#FF7700] group-hover:border-[#FF7700]/50 group-hover:text-white group-hover:bg-[#FF7700]/20"
-                      )}
-                    >
-                      <Icon className="w-5 h-5 transition-transform duration-300 group-hover:scale-110" />
-                    </div>
-
-                    <span
-                      className={cn(
-                        "font-mono text-sm font-semibold tracking-wider transition-colors duration-200",
-                        isActive ? "text-[#FF7700]" : "text-[#89919B] group-hover:text-white"
-                      )}
-                    >
-                      {pillar.number}
-                    </span>
-                  </div>
-
-                  {/* Category Tag */}
-                  <span className="inline-block text-[10px] font-mono tracking-wider uppercase px-2 py-0.5 rounded bg-[#1B2027] text-[#89919B] border border-[#232833] mb-3">
-                    {pillar.tag}
-                  </span>
-
-                  {/* Card Heading */}
-                  <h4 className="text-lg font-semibold text-white tracking-tight mb-2.5 transition-colors duration-200 group-hover:text-white">
-                    {pillar.title}
-                  </h4>
-
-                  {/* Card Description */}
-                  <p className="text-sm text-[#89919B] leading-relaxed font-normal">
-                    {pillar.description}
-                  </p>
-                </div>
-
-                {/* Bottom Interactive Link Hint */}
-                <div className="mt-6 pt-4 border-t border-[#232833] flex items-center justify-between text-xs font-medium">
-                  <span
-                    className={cn(
-                      "transition-colors duration-200",
-                      isActive ? "text-[#FF7700]" : "text-[#89919B] group-hover:text-white"
-                    )}
-                  >
-                    Connected to Ecosystem
-                  </span>
-                  <ChevronRight
-                    className={cn(
-                      "w-4 h-4 transition-all duration-300",
-                      isActive
-                        ? "translate-x-1 text-[#FF7700]"
-                        : "text-[#626A75] group-hover:text-white"
-                    )}
-                  />
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* ── 4. Final CTA ── */}
-      <div className="relative mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.75, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="relative rounded-2xl sm:rounded-3xl border border-[#232833] bg-[#111318] p-8 sm:p-12 lg:p-16 text-center overflow-hidden shadow-[0_20px_60px_rgba(0,0,0,0.6)]"
-        >
-          {/* Ambient Lighting */}
-          <div
-            className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-[#FF7700]/10 blur-[90px]"
-            aria-hidden="true"
-          />
-          <div
-            className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 h-48 w-96 rounded-full bg-[#00E5FF]/10 blur-[90px]"
-            aria-hidden="true"
-          />
-
-          <div className="relative z-10 flex flex-col items-center">
-            {/* Small icon badge */}
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-[#FF7700]/15 border border-[#FF7700]/30 text-[#FF7700] mb-6">
-              <Sparkles className="w-5 h-5" />
-            </div>
-
-            {/* CTA Heading */}
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight text-white mb-4 leading-tight">
-              Security Is Stronger When Everything Connects.
-            </h3>
-
-            {/* CTA Description */}
-            <p className="text-sm sm:text-base text-[#F7F8FA]/90 max-w-2xl leading-relaxed mb-8">
-              Discover a unified approach to cybersecurity, built to help your organisation
-              anticipate, detect and respond to evolving threats.
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-24 sm:space-y-28 lg:space-y-32">
+        {/* ── 1. Main Asymmetric Split Composition ── */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 xl:gap-16 items-center">
+          {/* LEFT SIDE: Editorial Typography */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 space-y-6"
+          >
+            <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#6B655C]">
+              Our Security Ecosystem
             </p>
 
-            {/* CTA Action Buttons */}
-            <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[48px] xl:text-[54px] font-bold tracking-tight text-[#0F172A] leading-[1.08]">
+              One Ecosystem.{" "}
+              <span className="block mt-1">
+                Every Layer of{" "}
+                <span className="text-[#F47721]">Defence.</span>
+              </span>
+            </h2>
+
+            <div className="w-14 h-[2px] bg-[#F47721]" />
+
+            <p className="text-lg sm:text-xl font-medium text-[#171717] leading-snug">
+              Cyber threats don&apos;t operate in isolation. Your security
+              shouldn&apos;t either.
+            </p>
+
+            <p className="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-md">
+              Netcradus brings together security operations, behavioural telemetry,
+              proactive vulnerability testing, and automated response into a
+              single enterprise architecture.
+            </p>
+
+            <div className="pt-2 flex flex-wrap items-center gap-6">
               <Link
                 href="/solutions"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-xl bg-[#FF7700] text-white font-semibold text-sm sm:text-base shadow-[0_4px_20px_rgba(255,119,0,0.35)] hover:bg-[#E96800] hover:shadow-[0_6px_28px_rgba(255,119,0,0.5)] hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 select-none group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7700] focus-visible:ring-offset-2 focus-visible:ring-offset-[#111318]"
+                className="group inline-flex items-center gap-2.5 px-6 py-3 rounded-full bg-[#171717] text-white text-sm font-medium hover:bg-[#F47721] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F47721] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7F3EB]"
               >
-                <span>Explore Our Solutions</span>
-                <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1" />
+                <span>Explore Solutions</span>
+                <ArrowRight
+                  className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                  aria-hidden="true"
+                />
               </Link>
 
               <Link
-                href="/contact"
-                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1B2027] text-white font-medium text-sm sm:text-base border border-[#232833] hover:bg-[#222832] hover:border-[#333A47] hover:text-white transition-all duration-200 select-none focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400"
+                href="/products/acis"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#0F172A] hover:text-[#F47721] transition-colors duration-200"
               >
-                <span>Speak with an Architect</span>
+                <span>Discover ACIS™</span>
+                <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
               </Link>
             </div>
+          </motion.div>
+
+          {/* RIGHT SIDE: Realistic Enterprise SOC Photography */}
+          <motion.div
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.03 }}
+            animate={isInView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7"
+          >
+            <div className="group relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#E8E2D6] shadow-[0_24px_60px_rgba(15,23,42,0.10)]">
+              <Image
+                src="/images/technology/soc-enterprise-photo.jpg"
+                alt="Cybersecurity analysts monitoring enterprise systems inside a modern Netcradus Security Operations Centre"
+                fill
+                sizes="(max-width: 1024px) 100vw, 58vw"
+                priority
+                className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+              />
+            </div>
+          </motion.div>
+        </div>
+
+        {/* ── 2. Interactive Cybersecurity Capability Showcase (Asymmetric Two-Column Layout) ── */}
+        <div className="pt-16 sm:pt-20 border-t border-[#DED7C9]">
+          {/* Section Sub-Header */}
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 sm:mb-14">
+            <div className="space-y-2 max-w-2xl">
+              <p className="text-xs font-mono font-semibold uppercase tracking-[0.2em] text-[#6B655C]">
+                Security Capabilities
+              </p>
+              <h3 className="text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-[#0F172A]">
+                Seven Integrated{" "}
+                <span className="text-[#F47721]">Disciplines.</span>
+              </h3>
+            </div>
+
+            <div className="font-mono text-xs tracking-[0.18em] text-[#6B655C]">
+              <span className="text-[#0F172A] font-semibold">{activeCapability.number}</span>
+              <span> / 07</span>
+            </div>
           </div>
-        </motion.div>
+
+          {/* Asymmetric 2-Column Interactive Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-start">
+            {/* LEFT COLUMN: Selectable Capabilities (01 - 07) */}
+            <div
+              className="lg:col-span-5 order-2 lg:order-1 border-t border-b border-[#DED7C9] divide-y divide-[#E3DDD0]"
+              aria-label="Netcradus Security Capabilities"
+            >
+              {ECOSYSTEM_CAPABILITIES.map((cap) => {
+                const isActive = cap.id === activeId;
+
+                return (
+                  <button
+                    key={cap.id}
+                    type="button"
+                    aria-pressed={isActive}
+                    onClick={() => setActiveId(cap.id)}
+                    onMouseEnter={() => setActiveId(cap.id)}
+                    onFocus={() => setActiveId(cap.id)}
+                    className={cn(
+                      "group relative w-full text-left py-4 sm:py-5 px-4 sm:px-5 flex items-center justify-between gap-4 transition-colors duration-250 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#F47721]",
+                      isActive ? "bg-white/85" : "hover:bg-[#EFE9DC]/65"
+                    )}
+                  >
+                    {/* Subtle Orange Active Indicator */}
+                    {isActive && (
+                      <motion.span
+                        layoutId={prefersReducedMotion ? undefined : "capability-active-indicator"}
+                        transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+                        aria-hidden="true"
+                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-[#F47721]"
+                      />
+                    )}
+
+                    <div className="flex items-baseline gap-4 sm:gap-5 min-w-0">
+                      <span
+                        className={cn(
+                          "font-mono text-base sm:text-lg font-semibold tracking-tight shrink-0 transition-colors duration-200",
+                          isActive
+                            ? "text-[#F47721]"
+                            : "text-[#948E82] group-hover:text-[#0F172A]"
+                        )}
+                      >
+                        {cap.number}
+                      </span>
+
+                      <span
+                        className={cn(
+                          "text-base sm:text-[17px] leading-snug tracking-tight transition-all duration-200",
+                          isActive
+                            ? "font-semibold text-[#0F172A] translate-x-1"
+                            : "font-medium text-[#3F3D39] group-hover:text-[#0F172A] group-hover:translate-x-1"
+                        )}
+                      >
+                        {cap.title}
+                      </span>
+                    </div>
+
+                    <ArrowRight
+                      className={cn(
+                        "w-4 h-4 shrink-0 transition-all duration-200",
+                        isActive
+                          ? "text-[#F47721] opacity-100 translate-x-0"
+                          : "text-[#8A8479] opacity-0 -translate-x-1 group-hover:opacity-70 group-hover:translate-x-0"
+                      )}
+                      aria-hidden="true"
+                    />
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* RIGHT COLUMN: Dynamic Visual Showcase with Mix of Image Sizes & Negative Space */}
+            <div className="lg:col-span-7 order-1 lg:order-2 lg:sticky lg:top-28 space-y-6 sm:space-y-8">
+              {/* Primary Large Photographic Panel */}
+              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-2xl border border-[#DFD7C8] bg-[#E8E2D6] shadow-[0_24px_60px_rgba(15,23,42,0.10)]">
+                <AnimatePresence mode="wait">
+                  <motion.div
+                    key={activeCapability.id}
+                    initial={prefersReducedMotion ? false : { opacity: 0, scale: 1.02 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={prefersReducedMotion ? {} : { opacity: 0 }}
+                    transition={{ duration: 0.42, ease: [0.16, 1, 0.3, 1] }}
+                    className="relative w-full h-full"
+                  >
+                    <Image
+                      src={activeCapability.image}
+                      alt={activeCapability.imageAlt}
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 58vw"
+                      className="object-cover"
+                    />
+                  </motion.div>
+                </AnimatePresence>
+              </div>
+
+              {/* Asymmetric Editorial Detail Row: Active Copy + Secondary Cropped Detail Frame */}
+              <div className="grid grid-cols-1 sm:grid-cols-12 gap-6 sm:gap-8 items-start">
+                {/* Left Editorial Description with Generous Negative Space */}
+                <div className="sm:col-span-8 pt-1">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeCapability.id}
+                      initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReducedMotion ? {} : { opacity: 0, y: -6 }}
+                      transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+                      className="space-y-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="w-8 h-[2px] bg-[#F47721]" />
+                        <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F47721]">
+                          Capability {activeCapability.number}
+                        </span>
+                      </div>
+
+                      <h4 className="text-xl sm:text-2xl font-bold tracking-tight text-[#0F172A] leading-snug">
+                        {activeCapability.title}
+                      </h4>
+
+                      <p className="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-lg">
+                        {activeCapability.description}
+                      </p>
+                    </motion.div>
+                  </AnimatePresence>
+                </div>
+
+                {/* Right Smaller Secondary Architectural Detail Frame */}
+                <div className="hidden sm:block sm:col-span-4">
+                  <div className="relative aspect-[4/3] w-full overflow-hidden rounded-xl border border-[#DFD7C8] bg-[#E8E2D6] shadow-sm">
+                    <AnimatePresence mode="wait">
+                      <motion.div
+                        key={`detail-${activeCapability.id}`}
+                        initial={prefersReducedMotion ? false : { opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        exit={prefersReducedMotion ? {} : { opacity: 0 }}
+                        transition={{ duration: 0.35 }}
+                        className="relative w-full h-full"
+                      >
+                        <Image
+                          src={activeCapability.image}
+                          alt=""
+                          aria-hidden="true"
+                          fill
+                          sizes="220px"
+                          className={cn(
+                            "object-cover scale-150",
+                            activeCapability.detailPosition
+                          )}
+                        />
+                      </motion.div>
+                    </AnimatePresence>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

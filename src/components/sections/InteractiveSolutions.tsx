@@ -260,7 +260,7 @@ export function InteractiveSolutions() {
           </div>
 
           {/* Center Column: Four Horizontal Expandable Accordion Panels */}
-          <div className="flex-1 flex items-stretch gap-3">
+          <div className="flex-1 min-w-0 flex items-stretch gap-3">
             {CATEGORIES.map((category) => {
               const isExpanded = category.id === activeId;
               const Icon = category.icon;

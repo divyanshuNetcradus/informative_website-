@@ -33,6 +33,10 @@
   --border-dark: #232833;
 }
 
+html {
+  scroll-padding-top: 5.5rem;
+}
+
 body {
   background-color: var(--bg-primary);
   color: var(--text-primary);

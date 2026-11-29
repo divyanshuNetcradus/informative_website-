@@ -54,15 +54,15 @@ export function NewsletterForm() {
         </div>
       ) : (
         <form onSubmit={handleSubmit(onSubmit)} className="space-y-2">
-          <div className="flex gap-2">
+          <div className="flex flex-col sm:flex-row gap-2.5">
             <input
               type="email"
               {...register("email")}
               placeholder="Enter your corporate email"
-              className="flex-1 px-3.5 py-2 text-sm rounded-lg border border-[#E3E7EC] bg-white text-[#17191D] placeholder:text-[#89919B] focus:outline-none focus:ring-2 focus:ring-[#FF7700]/20 focus:border-[#FF7700] disabled:bg-[#F7F8FA] transition-colors"
+              className="flex-1 min-w-0 px-3.5 py-2.5 text-sm rounded-lg border border-[#E3E7EC] bg-white text-[#17191D] placeholder:text-[#89919B] focus:outline-none focus:ring-2 focus:ring-[#FF7700]/20 focus:border-[#FF7700] disabled:bg-[#F7F8FA] transition-colors"
               disabled={status === "loading"}
             />
-            <AnimatedButton type="submit" variant="primary" disabled={status === "loading"}>
+            <AnimatedButton type="submit" variant="primary" disabled={status === "loading"} className="shrink-0">
               {status === "loading" ? <Loader2 className="w-4 h-4 animate-spin" /> : "Subscribe"}
             </AnimatedButton>
           </div>

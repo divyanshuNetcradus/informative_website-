@@ -1,7 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
-import { isReducedMotion, isMobileViewport } from "@/lib/animations";
+import React, { useRef, useSyncExternalStore } from "react";
 import { cn } from "@/lib/utils";
 
 interface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -11,6 +10,31 @@ interface TiltCardProps extends React.HTMLAttributes<HTMLDivElement> {
   className?: string;
 }
 
+const subscribe = (cb: () => void) => {
+  if (typeof window === "undefined") return () => {};
+  const pointerMq = window.matchMedia("(pointer: fine)");
+  const motionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+  pointerMq.addEventListener("change", cb);
+  motionMq.addEventListener("change", cb);
+  window.addEventListener("resize", cb);
+  return () => {
+    pointerMq.removeEventListener("change", cb);
+    motionMq.removeEventListener("change", cb);
+    window.removeEventListener("resize", cb);
+  };
+};
+
+const getSnapshot = () => {
+  if (typeof window === "undefined") return false;
+  return (
+    window.matchMedia("(pointer: fine)").matches &&
+    !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    window.innerWidth >= 768
+  );
+};
+
+const getServerSnapshot = () => false;
+
 export function TiltCard({
   children,
   maxTilt = 7,
@@ -19,16 +43,12 @@ export function TiltCard({
   ...props
 }: TiltCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
-  const [style, setStyle] = useState<React.CSSProperties>({});
-  const [glareStyle, setGlareStyle] = useState<React.CSSProperties>({ opacity: 0 });
-  const [isInteractive, setIsInteractive] = useState(false);
-
-  useEffect(() => {
-    const hasFinePointer = window.matchMedia("(pointer: fine)").matches;
-    if (hasFinePointer && !isReducedMotion() && !isMobileViewport()) {
-      setIsInteractive(true);
-    }
-  }, []);
+  const glareRef = useRef<HTMLDivElement>(null);
+  const isInteractive = useSyncExternalStore(
+    subscribe,
+    getSnapshot,
+    getServerSnapshot
+  );
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!isInteractive || !cardRef.current) return;
@@ -43,33 +63,26 @@ export function TiltCard({
     const rotX = -yPct * maxTilt;
     const rotY = xPct * maxTilt;
 
-    setStyle({
-      transform: `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(6px)`,
-      transition: "transform 0.08s ease-out",
-    });
+    cardRef.current.style.transition = "transform 0.08s ease-out";
+    cardRef.current.style.transform = `perspective(1000px) rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg) translateZ(6px)`;
 
-    if (glare) {
-      setGlareStyle({
-        opacity: 1,
-        background: `radial-gradient(circle at ${x}px ${y}px, rgba(255, 119, 0, 0.09) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 70%)`,
-        transition: "opacity 0.2s ease-out",
-      });
+    if (glare && glareRef.current) {
+      glareRef.current.style.transition = "opacity 0.2s ease-out";
+      glareRef.current.style.opacity = "1";
+      glareRef.current.style.background = `radial-gradient(circle at ${x}px ${y}px, rgba(255, 119, 0, 0.09) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 70%)`;
     }
   };
 
   const handleMouseLeave = () => {
-    if (!isInteractive) return;
+    if (!isInteractive || !cardRef.current) return;
 
-    setStyle({
-      transform: "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)",
-      transition: "transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)",
-    });
+    cardRef.current.style.transition = "transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)";
+    cardRef.current.style.transform =
+      "perspective(1000px) rotateX(0deg) rotateY(0deg) translateZ(0px)";
 
-    if (glare) {
-      setGlareStyle({
-        opacity: 0,
-        transition: "opacity 0.35s ease-out",
-      });
+    if (glare && glareRef.current) {
+      glareRef.current.style.transition = "opacity 0.35s ease-out";
+      glareRef.current.style.opacity = "0";
     }
   };
 
@@ -78,15 +91,14 @@ export function TiltCard({
       ref={cardRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
-      style={style}
       className={cn("relative rounded-2xl will-change-transform transform-gpu", className)}
       {...props}
     >
-      {/* Specular Glare Overlay */}
       {glare && isInteractive && (
         <div
+          ref={glareRef}
+          style={{ opacity: 0 }}
           className="pointer-events-none absolute inset-0 z-10 rounded-2xl overflow-hidden will-change-[opacity,background]"
-          style={glareStyle}
           aria-hidden="true"
         />
       )}

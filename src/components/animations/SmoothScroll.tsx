@@ -1,18 +1,25 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useRef } from "react";
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+} from "react";
 import { usePathname } from "next/navigation";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface LenisContextValue {
-  lenis: Lenis | null;
-  scrollTo: (target: string | HTMLElement | number, options?: Record<string, unknown>) => void;
+  scrollTo: (
+    target: string | HTMLElement | number,
+    options?: Record<string, unknown>
+  ) => void;
 }
 
 const LenisContext = createContext<LenisContextValue>({
-  lenis: null,
   scrollTo: () => {},
 });
 
@@ -29,72 +36,144 @@ export default function SmoothScroll({
   const pathname = usePathname();
 
   useEffect(() => {
-    // Check for prefers-reduced-motion
+    if (typeof window === "undefined") return;
+
+    gsap.registerPlugin(ScrollTrigger);
+
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     if (mediaQuery.matches) {
       return;
     }
 
-    if (typeof window !== "undefined") {
-      gsap.registerPlugin(ScrollTrigger);
-    }
-
     const lenis = new Lenis({
-      duration: 1.15,
+      duration: 1.05,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       gestureOrientation: "vertical",
       smoothWheel: true,
       wheelMultiplier: 0.95,
-      touchMultiplier: 1.5,
+      syncTouch: false,
     });
     lenisRef.current = lenis;
 
-    // Connect Lenis scroll events to GSAP ScrollTrigger
+    // Synchronize Lenis scroll events with GSAP ScrollTrigger
     lenis.on("scroll", ScrollTrigger.update);
 
-    // Coordinate GSAP ticker with Lenis frame loop
     const updateTicker = (time: number) => {
       lenis.raf(time * 1000);
     };
-
     gsap.ticker.add(updateTicker);
     gsap.ticker.lagSmoothing(0);
 
-    // Handle viewport resize
-    const handleResize = () => {
-      ScrollTrigger.refresh();
+    // Smooth anchor navigation (#section and /#section) accounting for sticky Navbar
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest("a");
+      if (!target) return;
+      const href = target.getAttribute("href");
+      if (!href) return;
+
+      let hash = "";
+      if (href.startsWith("#") && href.length > 1) {
+        hash = href;
+      } else if (href.startsWith("/#") && window.location.pathname === "/") {
+        hash = href.slice(1);
+      }
+
+      if (!hash) return;
+      const el = document.querySelector(hash) as HTMLElement | null;
+      if (!el) return;
+
+      e.preventDefault();
+      lenis.scrollTo(el, { offset: -80, duration: 1.05 });
     };
-    window.addEventListener("resize", handleResize);
+
+    // Debounced ScrollTrigger refresh on layout or font changes
+    let refreshRaf = 0;
+    const scheduleRefresh = () => {
+      if (refreshRaf) cancelAnimationFrame(refreshRaf);
+      refreshRaf = requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    };
+
+    const resizeObserver =
+      typeof ResizeObserver !== "undefined"
+        ? new ResizeObserver(scheduleRefresh)
+        : null;
+    if (resizeObserver) {
+      resizeObserver.observe(document.body);
+    }
+
+    document.fonts?.ready.then(scheduleRefresh).catch(() => {});
+    document.addEventListener("click", handleAnchorClick);
+    window.addEventListener("resize", scheduleRefresh);
 
     return () => {
-      window.removeEventListener("resize", handleResize);
+      if (refreshRaf) cancelAnimationFrame(refreshRaf);
+      if (resizeObserver) resizeObserver.disconnect();
+      document.removeEventListener("click", handleAnchorClick);
+      window.removeEventListener("resize", scheduleRefresh);
       gsap.ticker.remove(updateTicker);
       lenis.destroy();
       lenisRef.current = null;
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
     };
   }, []);
 
-  // Synchronize ScrollTrigger and scroll position on route changes
+  // Synchronize scroll position, hash targets, and ScrollTrigger on route changes
   useEffect(() => {
+    const hash = typeof window !== "undefined" ? window.location.hash : "";
+    if (hash) {
+      const targetEl = document.querySelector(hash) as HTMLElement | null;
+      if (targetEl) {
+        const timer = setTimeout(() => {
+          if (lenisRef.current) {
+            lenisRef.current.scrollTo(targetEl, { offset: -80, duration: 0.9 });
+          } else {
+            targetEl.scrollIntoView({ behavior: "auto" });
+          }
+          ScrollTrigger.refresh();
+        }, 120);
+        return () => clearTimeout(timer);
+      }
+    }
+
     if (lenisRef.current) {
       lenisRef.current.scrollTo(0, { immediate: true });
+    } else if (typeof window !== "undefined") {
+      window.scrollTo(0, 0);
     }
+
     const timer = setTimeout(() => {
       ScrollTrigger.refresh();
-    }, 100);
+    }, 150);
     return () => clearTimeout(timer);
   }, [pathname]);
 
-  const scrollTo = (target: string | HTMLElement | number, options?: Record<string, unknown>) => {
-    if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, options);
-    }
-  };
+  const scrollTo = useCallback(
+    (
+      target: string | HTMLElement | number,
+      options?: Record<string, unknown>
+    ) => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(target, options);
+        return;
+      }
+
+      if (typeof window === "undefined") return;
+      if (typeof target === "number") {
+        window.scrollTo({ top: target, behavior: "smooth" });
+      } else if (typeof target === "string") {
+        const el = document.querySelector(target) as HTMLElement | null;
+        el?.scrollIntoView({ behavior: "smooth" });
+      } else {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    },
+    []
+  );
 
   return (
-    <LenisContext.Provider value={{ lenis: lenisRef.current, scrollTo }}>
+    <LenisContext.Provider value={{ scrollTo }}>
       {children}
     </LenisContext.Provider>
   );

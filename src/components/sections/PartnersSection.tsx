@@ -138,6 +138,27 @@ export function PartnersSection() {
           },
         }
       );
+
+      // Partner logo wall staggered reveal
+      const cards = containerRef.current?.querySelectorAll(".partner-card-reveal");
+      if (cards?.length) {
+        gsap.fromTo(
+          cards,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.6,
+            stagger: 0.04,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: cards[0],
+              start: "top 88%",
+              once: true,
+            },
+          }
+        );
+      }
     }, containerRef);
 
     return () => ctx.revert();
@@ -242,7 +263,7 @@ export function PartnersSection() {
           {gridPartners.map((partner) => (
             <div
               key={partner.id}
-              className="group relative rounded-xl sm:rounded-2xl bg-white border border-white/90 p-5 sm:p-7 h-28 sm:h-32 lg:h-36 flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.18)] transition-all duration-300 hover:shadow-[0_16px_36px_rgba(255,119,0,0.15)] hover:border-[#FF7700]/50 hover:-translate-y-1.5 cursor-pointer overflow-hidden"
+              className="partner-card-reveal group relative rounded-xl sm:rounded-2xl bg-white border border-white/90 p-5 sm:p-7 h-28 sm:h-32 lg:h-36 flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.18)] transition-all duration-300 hover:shadow-[0_16px_36px_rgba(255,119,0,0.15)] hover:border-[#FF7700]/50 hover:-translate-y-1.5 cursor-pointer overflow-hidden"
             >
               {/* Subtle Ambient Hover Glow */}
               <div
@@ -280,7 +301,7 @@ export function PartnersSection() {
               <div className="w-full sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(25%-21px)]">
                 <div
                   key={centeredPartner.id}
-                  className="group relative rounded-xl sm:rounded-2xl bg-white border border-white/90 p-5 sm:p-7 h-28 sm:h-32 lg:h-36 flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.18)] transition-all duration-300 hover:shadow-[0_16px_36px_rgba(255,119,0,0.15)] hover:border-[#FF7700]/50 hover:-translate-y-1.5 cursor-pointer overflow-hidden"
+                  className="partner-card-reveal group relative rounded-xl sm:rounded-2xl bg-white border border-white/90 p-5 sm:p-7 h-28 sm:h-32 lg:h-36 flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.18)] transition-all duration-300 hover:shadow-[0_16px_36px_rgba(255,119,0,0.15)] hover:border-[#FF7700]/50 hover:-translate-y-1.5 cursor-pointer overflow-hidden"
                 >
                   <div
                     className="absolute inset-0 bg-gradient-to-tr from-[#FF7700]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
