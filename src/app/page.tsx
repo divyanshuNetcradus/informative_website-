@@ -1,5 +1,5 @@
 import { CorporateVideoHero } from "@/components/sections/CorporateVideoHero";
-import AboutVideoSection from "@/components/ui/about";
+import { NetcradusBrandStory } from "@/components/sections/NetcradusBrandStory";
 import { OurSecurityEcosystem } from "@/components/sections/OurSecurityEcosystem";
 import { InteractiveSolutions } from "@/components/sections/InteractiveSolutions";
 import { IndustriesWeProtect } from "@/components/sections/IndustriesWeProtect";
@@ -16,10 +16,10 @@ export default function HomePage() {
       {/* Hero Section - Netcradus Corporate Brand Film */}
       <CorporateVideoHero />
 
-      {/* About Section - Editorial Dark Atmosphere 2-Column Section */}
-      <AboutVideoSection />
+      {/* Netcradus Perspective - 3 Compact Brand Story Cards */}
+      <NetcradusBrandStory />
 
-      {/* Our Security Ecosystem - 3rd Scroll Section: Connected Defence Mesh */}
+      {/* Our Security Ecosystem - Connected Defence Mesh */}
       <OurSecurityEcosystem />
 
       {/* Netcradus Interactive Solutions - 4th Scroll Section: Premium Horizontal Accordion */}

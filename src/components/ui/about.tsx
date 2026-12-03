@@ -5,8 +5,19 @@ import Link from "next/link";
 import { motion, useInView } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { cn } from "@/lib/utils";
 
-export default function AboutSection() {
+export interface AboutSectionProps {
+  ctaHref?: string;
+  ctaLabel?: string;
+  className?: string;
+}
+
+export default function AboutSection({
+  ctaHref = "/about",
+  ctaLabel = "Read more",
+  className,
+}: AboutSectionProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const videoContainerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -138,7 +149,10 @@ export default function AboutSection() {
     <section
       ref={sectionRef}
       id="about"
-      className="about-apps bg-white px-4 py-20 sm:px-6 sm:py-28 lg:py-32 lg:px-8"
+      className={cn(
+        "about-apps bg-white px-4 py-20 sm:px-6 sm:py-28 lg:py-32 lg:px-8",
+        className
+      )}
     >
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
@@ -195,10 +209,10 @@ export default function AboutSection() {
             practical protection and clear visibility to complex environments.
           </p>
           <Link
-            href="/about"
+            href={ctaHref}
             className="mt-7 inline-flex items-center gap-2 rounded-full bg-brand-orange px-7 py-3 font-medium text-white transition hover:-translate-y-0.5 hover:bg-brand-orange-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
           >
-            <span>Read more</span>
+            <span>{ctaLabel}</span>
             <ArrowRight className="size-4" aria-hidden="true" />
           </Link>
         </motion.div>

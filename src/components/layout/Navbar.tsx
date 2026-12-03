@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useSyncExternalStore } from "react";
 import { Menu, X, ArrowRight, ChevronDown } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { BrandLogo } from "@/components/common/BrandLogo";
@@ -11,53 +11,83 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 import { ProductsMegaMenu } from "./ProductsMegaMenu";
 import { ECOSYSTEM_PRODUCTS } from "./productsMenuData";
+import { SolutionsMegaMenu } from "./SolutionsMegaMenu";
+import {
+  CORE_SECURITY_SERVICES,
+  SPECIALIZED_SOLUTIONS,
+} from "./solutionsMenuData";
+import { Solution3DIcon } from "./Solution3DIcon";
 
 const navigationItems = [
-  { name: "Products", href: "/products", hasMegaMenu: true },
-  { name: "Solutions", href: "/solutions" },
+  { name: "Products", href: "/products", megaMenu: "products" as const },
+  { name: "Solutions", href: "/solutions", megaMenu: "solutions" as const },
   { name: "About", href: "/about" },
   { name: "Contact", href: "/contact" },
 ];
 
+const subscribeToScroll = (callback: () => void) => {
+  window.addEventListener("scroll", callback, { passive: true });
+  return () => window.removeEventListener("scroll", callback);
+};
+
+const getScrolledPastTop = () => window.scrollY > 36;
+const getServerScrolledPastTop = () => false;
+
 export function Navbar() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
-  const [productsOpen, setProductsOpen] = useState(false);
-  const [selectedProductId, setSelectedProductId] = useState("acis");
-  const [scrolledPastTop, setScrolledPastTop] = useState(false);
-  const shouldReduceMotion = useReducedMotion();
   const pathname = usePathname();
+  const [mobileOpenPath, setMobileOpenPath] = useState<string | null>(null);
+  const [mobileProductsOpen, setMobileProductsOpen] = useState(false);
+  const [mobileSolutionsOpen, setMobileSolutionsOpen] = useState(false);
+  const [openMegaMenu, setOpenMegaMenu] = useState<{
+    path: string;
+    menu: "products" | "solutions" | null;
+  }>({ path: pathname, menu: null });
+  const [selectedProductId, setSelectedProductId] = useState("acis");
+  const [selectedSolutionId, setSelectedSolutionId] = useState("cybersecurity");
+  const shouldReduceMotion = useReducedMotion();
   const isTransparentDarkHero = pathname === "/products/acis";
+  const scrolledPastTop = useSyncExternalStore(
+    subscribeToScroll,
+    getScrolledPastTop,
+    getServerScrolledPastTop
+  );
 
-  // Track scroll depth when transparent hero navbar is active
-  useEffect(() => {
-    if (!isTransparentDarkHero) {
-      setScrolledPastTop(false);
-      return;
-    }
-    const onScroll = () => setScrolledPastTop(window.scrollY > 36);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, [isTransparentDarkHero]);
+  const mobileMenuOpen = mobileOpenPath === pathname;
+  const productsOpen =
+    openMegaMenu.path === pathname && openMegaMenu.menu === "products";
+  const solutionsOpen =
+    openMegaMenu.path === pathname && openMegaMenu.menu === "solutions";
+  const anyMegaMenuOpen = productsOpen || solutionsOpen;
 
-  // Close menus on route navigation
-  useEffect(() => {
-    setProductsOpen(false);
-    setMobileMenuOpen(false);
-  }, [pathname]);
+  const setMobileMenuOpen = (open: boolean) => {
+    setMobileOpenPath(open ? pathname : null);
+  };
+
+  const setProductsOpen = (
+    next: boolean | ((prev: boolean) => boolean)
+  ) => {
+    const resolved = typeof next === "function" ? next(productsOpen) : next;
+    setOpenMegaMenu({ path: pathname, menu: resolved ? "products" : null });
+  };
+
+  const setSolutionsOpen = (
+    next: boolean | ((prev: boolean) => boolean)
+  ) => {
+    const resolved = typeof next === "function" ? next(solutionsOpen) : next;
+    setOpenMegaMenu({ path: pathname, menu: resolved ? "solutions" : null });
+  };
 
   // Close mega menu on Escape key
   useEffect(() => {
-    if (!productsOpen) return;
+    if (!anyMegaMenuOpen) return;
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setProductsOpen(false);
+        setOpenMegaMenu({ path: pathname, menu: null });
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
-  }, [productsOpen]);
+  }, [anyMegaMenuOpen, pathname]);
 
   return (
     <>
@@ -68,7 +98,7 @@ export function Navbar() {
         className={cn(
           "top-0 z-50 w-full transition-colors duration-300",
           isTransparentDarkHero ? "fixed inset-x-0" : "sticky",
-          isTransparentDarkHero && !productsOpen
+          isTransparentDarkHero && !anyMegaMenuOpen
             ? scrolledPastTop
               ? "border-b border-white/10 bg-[#040811]/90 backdrop-blur-md"
               : "border-b border-transparent bg-gradient-to-b from-[#040811]/75 via-[#040811]/30 to-transparent"
@@ -80,7 +110,7 @@ export function Navbar() {
             {/* Official Brand Logo with Transparent Background (No black box) */}
             <div className="flex-shrink-0 flex items-center">
               <BrandLogo
-                variant={isTransparentDarkHero && !productsOpen ? "bare" : "dark"}
+                variant={isTransparentDarkHero && !anyMegaMenuOpen ? "bare" : "dark"}
                 size="navbar"
               />
             </div>
@@ -88,19 +118,31 @@ export function Navbar() {
             {/* Desktop Navigation Links */}
             <nav className="hidden md:flex items-center gap-8" aria-label="Main Navigation">
               {navigationItems.map((item) => {
-                const useDarkHeaderLinks = isTransparentDarkHero && !productsOpen;
-                if (item.hasMegaMenu) {
+                const useDarkHeaderLinks = isTransparentDarkHero && !anyMegaMenuOpen;
+                if (item.megaMenu === "products" || item.megaMenu === "solutions") {
+                  const isMenuOpen =
+                    item.megaMenu === "products" ? productsOpen : solutionsOpen;
+                  const toggleMenu = () => {
+                    if (item.megaMenu === "products") {
+                      setProductsOpen((prev) => !prev);
+                      setSolutionsOpen(false);
+                    } else {
+                      setSolutionsOpen((prev) => !prev);
+                      setProductsOpen(false);
+                    }
+                  };
+
                   return (
                     <button
                       key={item.name}
                       type="button"
-                      onClick={() => setProductsOpen((prev) => !prev)}
-                      aria-expanded={productsOpen}
+                      onClick={toggleMenu}
+                      aria-expanded={isMenuOpen}
                       aria-haspopup="dialog"
                       className={cn(
                         "inline-flex items-center gap-1.5 text-[15px] transition-colors relative py-1 cursor-pointer focus:outline-none",
                         "after:h-[2px] after:bg-[#F47721] after:absolute after:-bottom-1 after:left-0 after:transition-all after:duration-200",
-                        productsOpen
+                        isMenuOpen
                           ? "font-semibold text-[#0F172A] after:w-full"
                           : useDarkHeaderLinks
                             ? "font-medium text-white/85 hover:text-white after:w-0 hover:after:w-full"
@@ -111,7 +153,7 @@ export function Navbar() {
                       <ChevronDown
                         className={cn(
                           "w-4 h-4 transition-transform duration-200",
-                          productsOpen
+                          isMenuOpen
                             ? "rotate-180 text-[#0F172A]"
                             : useDarkHeaderLinks
                               ? "text-white/75"
@@ -127,7 +169,10 @@ export function Navbar() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    onClick={() => setProductsOpen(false)}
+                    onClick={() => {
+                      setProductsOpen(false);
+                      setSolutionsOpen(false);
+                    }}
                     className={cn(
                       "text-[15px] font-medium transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[2px] after:bg-[#F47721] after:absolute after:-bottom-1 after:left-0 after:transition-all after:duration-200",
                       useDarkHeaderLinks
@@ -143,7 +188,13 @@ export function Navbar() {
 
             {/* Desktop Action CTA Button */}
             <div className="hidden md:flex items-center gap-3">
-              <Link href="/contact" onClick={() => setProductsOpen(false)}>
+              <Link
+                href="/contact"
+                onClick={() => {
+                  setProductsOpen(false);
+                  setSolutionsOpen(false);
+                }}
+              >
                 <Button
                   variant="primary"
                   size="sm"
@@ -162,7 +213,7 @@ export function Navbar() {
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
                 className={cn(
                   "p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#FF7700] transition-colors",
-                  isTransparentDarkHero && !productsOpen
+                  isTransparentDarkHero && !anyMegaMenuOpen
                     ? "text-white/85 hover:text-white hover:bg-white/10"
                     : "text-[#626A75] hover:text-[#17191D] hover:bg-[#F7F8FA]"
                 )}
@@ -197,11 +248,12 @@ export function Navbar() {
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: idx * 0.04, duration: 0.2 }}
                   >
-                    {item.hasMegaMenu ? (
+                    {item.megaMenu === "products" ? (
                       <div>
                         <button
                           type="button"
                           onClick={() => setMobileProductsOpen((prev) => !prev)}
+                          aria-expanded={mobileProductsOpen}
                           className="w-full flex items-center justify-between text-base font-medium text-[#17191D] py-2 px-2 rounded-md hover:bg-[#F7F8FA] transition-colors"
                         >
                           <span>{item.name}</span>
@@ -229,6 +281,78 @@ export function Navbar() {
                                 </div>
                               </Link>
                             ))}
+                          </div>
+                        )}
+                      </div>
+                    ) : item.megaMenu === "solutions" ? (
+                      <div>
+                        <button
+                          type="button"
+                          onClick={() => setMobileSolutionsOpen((prev) => !prev)}
+                          aria-expanded={mobileSolutionsOpen}
+                          className="w-full flex items-center justify-between text-base font-medium text-[#17191D] py-2 px-2 rounded-md hover:bg-[#F7F8FA] transition-colors"
+                        >
+                          <span>{item.name}</span>
+                          <ChevronDown
+                            className={cn(
+                              "w-4 h-4 text-[#626A75] transition-transform duration-200",
+                              mobileSolutionsOpen && "rotate-180 text-[#FF7700]"
+                            )}
+                          />
+                        </button>
+                        {mobileSolutionsOpen && (
+                          <div className="mt-1.5 mb-2 pl-3 space-y-3 border-l-2 border-[#FF7700]/40">
+                            <div>
+                              <div className="px-2 pb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#64748B]">
+                                CORE SECURITY SERVICES
+                              </div>
+                              <div className="space-y-1">
+                                {CORE_SECURITY_SERVICES.map((sol) => (
+                                  <Link
+                                    key={sol.id}
+                                    href={sol.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="flex items-center gap-2.5 py-1.5 px-2 rounded-md hover:bg-[#FFF5EC]"
+                                  >
+                                    <Solution3DIcon id={sol.id} size="sm" className="w-7 h-7 shrink-0" />
+                                    <div className="min-w-0">
+                                      <div className="text-sm font-semibold text-[#0F172A] truncate">
+                                        {sol.name}
+                                      </div>
+                                      <div className="text-xs text-[#64748B] truncate">
+                                        {sol.shortSubtitle}
+                                      </div>
+                                    </div>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+
+                            <div>
+                              <div className="px-2 pb-1 text-[10px] font-bold uppercase tracking-[0.16em] text-[#64748B]">
+                                SPECIALIZED SOLUTIONS
+                              </div>
+                              <div className="space-y-1">
+                                {SPECIALIZED_SOLUTIONS.map((sol) => (
+                                  <Link
+                                    key={sol.id}
+                                    href={sol.href}
+                                    onClick={() => setMobileMenuOpen(false)}
+                                    className="flex items-center gap-2.5 py-1.5 px-2 rounded-md hover:bg-[#FFF5EC]"
+                                  >
+                                    <Solution3DIcon id={sol.id} size="sm" className="w-7 h-7 shrink-0" />
+                                    <div className="min-w-0">
+                                      <div className="text-sm font-semibold text-[#0F172A] truncate">
+                                        {sol.name}
+                                      </div>
+                                      <div className="text-xs text-[#64748B] truncate">
+                                        {sol.shortSubtitle}
+                                      </div>
+                                    </div>
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
                           </div>
                         )}
                       </div>
@@ -266,6 +390,15 @@ export function Navbar() {
         selectedId={selectedProductId}
         onSelect={setSelectedProductId}
         onClose={() => setProductsOpen(false)}
+        reducedMotion={Boolean(shouldReduceMotion)}
+      />
+
+      {/* Desktop Solutions Mega Menu */}
+      <SolutionsMegaMenu
+        isOpen={solutionsOpen}
+        selectedId={selectedSolutionId}
+        onSelect={setSelectedSolutionId}
+        onClose={() => setSolutionsOpen(false)}
         reducedMotion={Boolean(shouldReduceMotion)}
       />
     </>
