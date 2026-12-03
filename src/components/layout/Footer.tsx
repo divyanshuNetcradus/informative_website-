@@ -131,7 +131,7 @@ function IndiaFlag({ className = "w-6 h-4" }: { className?: string }) {
 const productEcosystemLinks = [
   { name: "ACIS Platform", href: "/products/acis" },
   { name: "Net XDR", href: "/products/net-xdr" },
-  { name: "Net CRM", href: "/products/net-crm" },
+  { name: "Net CRM", href: "/products/crm" },
   { name: "Net VPN", href: "/products/net-vpn" },
   { name: "Netcradus Central", href: "/products/netcradus-central" },
   { name: "Netcrad Audit Tool", href: "/products/netcrad-audit-tool" },

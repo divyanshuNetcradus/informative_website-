@@ -25,6 +25,9 @@ export default async function ProductDetailPage({
   if (slug === "acis-platform" || slug === "acis") {
     redirect("/products/acis");
   }
+  if (slug === "net-crm" || slug === "crm") {
+    redirect("/products/crm");
+  }
   const title = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
   return (

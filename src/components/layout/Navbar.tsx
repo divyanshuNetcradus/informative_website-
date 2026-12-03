@@ -63,18 +63,15 @@ export function Navbar() {
     setMobileOpenPath(open ? pathname : null);
   };
 
-  const setProductsOpen = (
-    next: boolean | ((prev: boolean) => boolean)
-  ) => {
-    const resolved = typeof next === "function" ? next(productsOpen) : next;
-    setOpenMegaMenu({ path: pathname, menu: resolved ? "products" : null });
+  const toggleMegaMenu = (menu: "products" | "solutions") => {
+    setOpenMegaMenu((prev) => ({
+      path: pathname,
+      menu: prev.path === pathname && prev.menu === menu ? null : menu,
+    }));
   };
 
-  const setSolutionsOpen = (
-    next: boolean | ((prev: boolean) => boolean)
-  ) => {
-    const resolved = typeof next === "function" ? next(solutionsOpen) : next;
-    setOpenMegaMenu({ path: pathname, menu: resolved ? "solutions" : null });
+  const closeMegaMenus = () => {
+    setOpenMegaMenu({ path: pathname, menu: null });
   };
 
   // Close mega menu on Escape key
@@ -120,23 +117,15 @@ export function Navbar() {
               {navigationItems.map((item) => {
                 const useDarkHeaderLinks = isTransparentDarkHero && !anyMegaMenuOpen;
                 if (item.megaMenu === "products" || item.megaMenu === "solutions") {
+                  const menuType = item.megaMenu;
                   const isMenuOpen =
-                    item.megaMenu === "products" ? productsOpen : solutionsOpen;
-                  const toggleMenu = () => {
-                    if (item.megaMenu === "products") {
-                      setProductsOpen((prev) => !prev);
-                      setSolutionsOpen(false);
-                    } else {
-                      setSolutionsOpen((prev) => !prev);
-                      setProductsOpen(false);
-                    }
-                  };
+                    menuType === "products" ? productsOpen : solutionsOpen;
 
                   return (
                     <button
                       key={item.name}
                       type="button"
-                      onClick={toggleMenu}
+                      onClick={() => toggleMegaMenu(menuType)}
                       aria-expanded={isMenuOpen}
                       aria-haspopup="dialog"
                       className={cn(
@@ -169,10 +158,7 @@ export function Navbar() {
                   <Link
                     key={item.name}
                     href={item.href}
-                    onClick={() => {
-                      setProductsOpen(false);
-                      setSolutionsOpen(false);
-                    }}
+                    onClick={closeMegaMenus}
                     className={cn(
                       "text-[15px] font-medium transition-colors relative py-1 hover:after:w-full after:w-0 after:h-[2px] after:bg-[#F47721] after:absolute after:-bottom-1 after:left-0 after:transition-all after:duration-200",
                       useDarkHeaderLinks
@@ -188,13 +174,7 @@ export function Navbar() {
 
             {/* Desktop Action CTA Button */}
             <div className="hidden md:flex items-center gap-3">
-              <Link
-                href="/contact"
-                onClick={() => {
-                  setProductsOpen(false);
-                  setSolutionsOpen(false);
-                }}
-              >
+              <Link href="/contact" onClick={closeMegaMenus}>
                 <Button
                   variant="primary"
                   size="sm"
@@ -389,7 +369,7 @@ export function Navbar() {
         isOpen={productsOpen}
         selectedId={selectedProductId}
         onSelect={setSelectedProductId}
-        onClose={() => setProductsOpen(false)}
+        onClose={closeMegaMenus}
         reducedMotion={Boolean(shouldReduceMotion)}
       />
 
@@ -398,7 +378,7 @@ export function Navbar() {
         isOpen={solutionsOpen}
         selectedId={selectedSolutionId}
         onSelect={setSelectedSolutionId}
-        onClose={() => setSolutionsOpen(false)}
+        onClose={closeMegaMenus}
         reducedMotion={Boolean(shouldReduceMotion)}
       />
     </>
