@@ -15,10 +15,10 @@ export const ECOSYSTEM_CAPABILITIES: EcosystemCapability[] = [
     title: "Log Management",
     description:
       "Centralised telemetry ingestion, high-speed indexing, and forensic audit correlation across hybrid environments.",
-    image: "/images/technology/cap-01-log-management.jpg",
+    image: "/images/technology/cap-01-log-management-v2.jpg",
     imageAlt:
-      "Enterprise server blades and neatly routed fiber cabling inside a modern Netcradus data infrastructure facility",
-    detailPosition: "object-[35%_40%]",
+      "Security analyst reviewing centralised event logs and correlation telemetry across multi-monitor operations displays",
+    detailPosition: "object-[42%_54%]",
   },
   {
     id: "endpoint-security",
@@ -26,10 +26,10 @@ export const ECOSYSTEM_CAPABILITIES: EcosystemCapability[] = [
     title: "Endpoint Security",
     description:
       "Autonomous host protection, kernel-level threat isolation, and real-time containment of zero-day payloads.",
-    image: "/images/technology/cap-02-endpoint-security.jpg",
+    image: "/images/technology/cap-02-endpoint-security-v2.jpg",
     imageAlt:
-      "Protected enterprise laptop and mobile workstation on a warm oak and stone desk in a modern office",
-    detailPosition: "object-[48%_45%]",
+      "Endpoint Detection and Response console on an enterprise laptop showing autonomous host protection and blocked threat alerts",
+    detailPosition: "object-[65%_42%]",
   },
   {
     id: "ueba",
@@ -59,10 +59,10 @@ export const ECOSYSTEM_CAPABILITIES: EcosystemCapability[] = [
     title: "Security Asset Management",
     description:
       "Real-time asset discovery, configuration integrity verification, and complete infrastructure visibility.",
-    image: "/images/technology/cap-05-asset-management.jpg",
+    image: "/images/technology/cap-05-asset-management-v2.jpg",
     imageAlt:
-      "Clean architectural enterprise server corridor with brushed charcoal cabinets behind glass enclosures",
-    detailPosition: "object-[50%_50%]",
+      "Data centre engineer scanning and inventorying server hardware assets inside an enterprise infrastructure hall",
+    detailPosition: "object-[46%_45%]",
   },
   {
     id: "soar",
@@ -70,10 +70,10 @@ export const ECOSYSTEM_CAPABILITIES: EcosystemCapability[] = [
     title: "Security Orchestration, Automation and Response",
     description:
       "Coordinated response playbooks that automate incident triage, containment, and cross-team remediation.",
-    image: "/images/technology/cap-06-soar.jpg",
+    image: "/images/technology/cap-06-soar-v2.jpg",
     imageAlt:
-      "Security operations specialists coordinating incident response workflows around a glass conference table",
-    detailPosition: "object-[78%_36%]",
+      "Dual-monitor security engineering workstation displaying automated incident response playbooks and orchestration code",
+    detailPosition: "object-[56%_44%]",
   },
   {
     id: "grc",

@@ -50,8 +50,7 @@ export function OurSecurityEcosystem() {
             <div className="w-14 h-[2px] bg-[#F47721]" />
 
             <p className="text-lg sm:text-xl font-medium text-[#171717] leading-snug">
-              Cyber threats don&apos;t operate in isolation. Your security
-              shouldn&apos;t either.
+              One platform. Complete visibility. Stronger security.
             </p>
 
             <p className="text-sm sm:text-base text-[#57534E] leading-relaxed max-w-md">

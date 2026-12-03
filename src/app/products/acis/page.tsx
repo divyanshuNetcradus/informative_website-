@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AcisHero } from "@/components/sections/AcisHero";
+import { AcisDefenceInfrastructure } from "@/components/sections/AcisDefenceInfrastructure";
 import { AcisStorytellingSection } from "@/components/sections/AcisStorytellingSection";
 import { AcisFiveLayersSection } from "@/components/sections/AcisFiveLayersSection";
 
@@ -17,10 +18,13 @@ export default function AcisProductPage() {
       {/* ── 1. ACIS™ Cinematic Hero Section ── */}
       <AcisHero />
 
-      {/* ── 2. ACIS™ Scroll-Driven Pinned Storytelling Section ── */}
+      {/* ── 2. Interactive 3D Autonomous Cyber Defence Infrastructure ── */}
+      <AcisDefenceInfrastructure />
+
+      {/* ── 3. ACIS™ Scroll-Driven Pinned Storytelling Section ── */}
       <AcisStorytellingSection />
 
-      {/* ── 3. THE FIVE LAYERS OF ACIS™ Interactive Branching Architecture ── */}
+      {/* ── 4. THE FIVE LAYERS OF ACIS™ Interactive Branching Architecture ── */}
       <AcisFiveLayersSection />
 
       {/* ── 4. Editorial Next-Step Enterprise CTA Band ── */}

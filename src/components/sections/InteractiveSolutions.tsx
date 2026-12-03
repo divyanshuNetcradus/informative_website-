@@ -292,7 +292,7 @@ export function InteractiveSolutions({
 
             {/* Oversized Vertical Typography "SOLUTIONS" */}
             <div className="[writing-mode:vertical-rl] rotate-180 flex items-center justify-center">
-              <span className="font-black text-2xl tracking-[0.28em] text-[#242424]/25 uppercase">
+              <span className="font-extrabold text-[24px] leading-none tracking-[4.5px] text-[#252A35] uppercase">
                 SOLUTIONS
               </span>
             </div>
