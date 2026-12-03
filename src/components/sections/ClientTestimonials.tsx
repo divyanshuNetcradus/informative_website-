@@ -91,10 +91,10 @@ export function ClientTestimonials() {
 
           <h2 className="font-serif text-[22px] font-normal leading-[1.2] tracking-tight text-[#0a0a0a] sm:text-4xl sm:leading-[1.14] md:text-5xl lg:text-[50px]">
             <span className="headline-line block">
-              Trusted by security leaders who
+              Trusted by Industry Leaders
             </span>
             <span className="headline-line block text-[#171717]">
-              stay ahead of every threat
+              Worldwide
             </span>
           </h2>
         </div>

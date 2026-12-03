@@ -109,7 +109,49 @@ const PARTNERS: Partner[] = [
     category: "HealthTech & Enterprise Wellness",
     maxHeightClass: "max-h-12 sm:max-h-14",
   },
+  {
+    id: "openai",
+    name: "OpenAI",
+    logo: "/images/partners/openai.png",
+    category: "Frontier AI & Autonomous Reasoning",
+    maxHeightClass: "max-h-9 sm:max-h-10",
+    extraImgClass: "mix-blend-multiply",
+  },
 ];
+
+function PartnerCard({ partner }: { partner: Partner }) {
+  return (
+    <div className="partner-card-reveal group relative rounded-xl sm:rounded-2xl bg-white border border-white/90 p-5 sm:p-7 h-28 sm:h-32 lg:h-36 flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.18)] transition-all duration-300 hover:shadow-[0_16px_36px_rgba(255,119,0,0.15)] hover:border-[#FF7700]/50 hover:-translate-y-1.5 cursor-pointer overflow-hidden">
+      {/* Subtle Ambient Hover Glow */}
+      <div
+        className="absolute inset-0 bg-gradient-to-tr from-[#FF7700]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
+        aria-hidden="true"
+      />
+
+      {/* Logo Presentation Container */}
+      <div className="relative w-full h-full flex items-center justify-center p-1 sm:p-2">
+        <Image
+          src={partner.logo}
+          alt={`${partner.name} - Netcradus Strategic Partner`}
+          width={240}
+          height={80}
+          className={cn(
+            "w-auto object-contain transition-all duration-300 pointer-events-none",
+            partner.maxHeightClass || "max-h-10 sm:max-h-12",
+            "filter grayscale opacity-80 contrast-95 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105",
+            partner.extraImgClass
+          )}
+        />
+      </div>
+
+      {/* Micro Status Dot in Card Corner (Reveals on Hover) */}
+      <span
+        className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#FF7700] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
 
 export function PartnersSection() {
   const containerRef = useRef<HTMLElement>(null);
@@ -164,10 +206,10 @@ export function PartnersSection() {
     return () => ctx.revert();
   }, [prefersReducedMotion]);
 
-  // First 12 partners for the 3 complete rows of 4
+  // First 12 partners for the complete 4-column / 3-column grid rows
   const gridPartners = PARTNERS.slice(0, 12);
-  // 13th partner to center symmetrically in the final row
-  const centeredPartner = PARTNERS[12];
+  // Remaining partners centered symmetrically in the final row
+  const tailPartners = PARTNERS.slice(12);
 
   return (
     <section
@@ -230,8 +272,8 @@ export function PartnersSection() {
                       i % 4 === 0
                         ? "bg-[#FF7700]/70"
                         : i % 3 === 0
-                        ? "bg-[#8E99A8]/40"
-                        : "bg-[#252E38]"
+                          ? "bg-[#8E99A8]/40"
+                          : "bg-[#252E38]"
                     )}
                   />
                 ))}
@@ -256,73 +298,20 @@ export function PartnersSection() {
         {/* ── 2. Official Logo Wall (Crisp White Rectangular Cards) ── */}
         <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 lg:gap-7 items-stretch">
           {gridPartners.map((partner) => (
-            <div
-              key={partner.id}
-              className="partner-card-reveal group relative rounded-xl sm:rounded-2xl bg-white border border-white/90 p-5 sm:p-7 h-28 sm:h-32 lg:h-36 flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.18)] transition-all duration-300 hover:shadow-[0_16px_36px_rgba(255,119,0,0.15)] hover:border-[#FF7700]/50 hover:-translate-y-1.5 cursor-pointer overflow-hidden"
-            >
-              {/* Subtle Ambient Hover Glow */}
-              <div
-                className="absolute inset-0 bg-gradient-to-tr from-[#FF7700]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                aria-hidden="true"
-              />
-
-              {/* Logo Presentation Container */}
-              <div className="relative w-full h-full flex items-center justify-center p-1 sm:p-2">
-                <Image
-                  src={partner.logo}
-                  alt={`${partner.name} - Netcradus Strategic Partner`}
-                  width={240}
-                  height={80}
-                  className={cn(
-                    "w-auto object-contain transition-all duration-300 pointer-events-none",
-                    partner.maxHeightClass || "max-h-10 sm:max-h-12",
-                    "filter grayscale opacity-80 contrast-95 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105",
-                    partner.extraImgClass
-                  )}
-                />
-              </div>
-
-              {/* Micro Status Dot in Card Corner (Reveals on Hover) */}
-              <span
-                className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#FF7700] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                aria-hidden="true"
-              />
-            </div>
+            <PartnerCard key={partner.id} partner={partner} />
           ))}
 
-          {/* ── 3. Centered 13th Card (Balanced Symmetrical Composition) ── */}
-          {centeredPartner && (
-            <div className="col-span-2 sm:col-span-2 md:col-span-3 lg:col-span-4 flex justify-center pt-1">
-              <div className="w-full sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(25%-21px)]">
+          {/* ── 3. Symmetrically Centered Bottom Row Partners ── */}
+          {tailPartners.length > 0 && (
+            <div className="col-span-2 sm:col-span-2 md:col-span-3 lg:col-span-4 flex flex-wrap justify-center gap-4 sm:gap-6 lg:gap-7 pt-1">
+              {tailPartners.map((partner) => (
                 <div
-                  key={centeredPartner.id}
-                  className="partner-card-reveal group relative rounded-xl sm:rounded-2xl bg-white border border-white/90 p-5 sm:p-7 h-28 sm:h-32 lg:h-36 flex items-center justify-center shadow-[0_4px_20px_rgba(0,0,0,0.18)] transition-all duration-300 hover:shadow-[0_16px_36px_rgba(255,119,0,0.15)] hover:border-[#FF7700]/50 hover:-translate-y-1.5 cursor-pointer overflow-hidden"
+                  key={partner.id}
+                  className="w-[calc(50%-8px)] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] lg:w-[calc(25%-21px)]"
                 >
-                  <div
-                    className="absolute inset-0 bg-gradient-to-tr from-[#FF7700]/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                    aria-hidden="true"
-                  />
-
-                  <div className="relative w-full h-full flex items-center justify-center p-1 sm:p-2">
-                    <Image
-                      src={centeredPartner.logo}
-                      alt={`${centeredPartner.name} - Netcradus Strategic Partner`}
-                      width={240}
-                      height={80}
-                      className={cn(
-                        "w-auto object-contain transition-all duration-300 pointer-events-none",
-                        centeredPartner.maxHeightClass || "max-h-10 sm:max-h-12",
-                        "filter grayscale opacity-80 contrast-95 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-105"
-                      )}
-                    />
-                  </div>
-
-                  <span
-                    className="absolute top-2.5 right-2.5 w-1.5 h-1.5 rounded-full bg-[#FF7700] opacity-0 group-hover:opacity-100 transition-opacity duration-300"
-                    aria-hidden="true"
-                  />
+                  <PartnerCard partner={partner} />
                 </div>
-              </div>
+              ))}
             </div>
           )}
         </div>
