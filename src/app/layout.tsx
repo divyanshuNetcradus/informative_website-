@@ -37,7 +37,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${cormorant.variable} ${manrope.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${manrope.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-screen flex flex-col bg-white text-[#17191D] antialiased selection:bg-[#FF7700] selection:text-white">
         <SmoothScroll>
           <CustomCursor />

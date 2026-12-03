@@ -1,4 +1,4 @@
-import { ShaderHero } from "@/components/ui/hero";
+import { CorporateVideoHero } from "@/components/sections/CorporateVideoHero";
 import AboutVideoSection from "@/components/ui/about";
 import { OurSecurityEcosystem } from "@/components/sections/OurSecurityEcosystem";
 import { InteractiveSolutions } from "@/components/sections/InteractiveSolutions";
@@ -13,17 +13,8 @@ import { Code2 } from "lucide-react";
 export default function HomePage() {
   return (
     <div className="flex flex-col">
-      {/* Hero Section - Animated Shader Hero with Netcradus Brand Identity */}
-      <ShaderHero
-        titleLine1="Cybersecurity"
-        titlePrefix="for the "
-        titleAccent="AI Era"
-        subtitle="Stay Ahead of Threats — Real-Time, Every Time, with Netcradus."
-        primaryCtaText="EXPLORE ACIS"
-        primaryCtaHref="/products/acis"
-        secondaryCtaText="Discover Netcradus"
-        secondaryCtaHref="/about"
-      />
+      {/* Hero Section - Netcradus Corporate Brand Film */}
+      <CorporateVideoHero />
 
       {/* About Section - Editorial Dark Atmosphere 2-Column Section */}
       <AboutVideoSection />
