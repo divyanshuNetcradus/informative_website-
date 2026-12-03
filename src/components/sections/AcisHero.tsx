@@ -33,88 +33,92 @@ export function AcisHero() {
     <>
       <section
         aria-label="ACIS Autonomous Cyber Immune System Hero"
-        className="relative w-full min-h-[100dvh] flex items-center overflow-hidden bg-[#040811] text-white pt-24 pb-16 sm:pt-28 sm:pb-20 lg:py-0"
+        className="relative w-full min-h-[100dvh] flex items-center overflow-hidden bg-[#0B0C0E] text-white pt-24 pb-14 sm:pt-28 sm:pb-16 lg:py-0"
       >
-        {/* ── 1. Deep Midnight Navy Base & Subtle Electric-Blue Atmosphere ── */}
+        {/* ── 1. Clean Deep Charcoal Base with Subtle Warm Ivory / Restrained Slate Depth ── */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "radial-gradient(ellipse 65% 70% at 76% 48%, rgba(14, 116, 224, 0.24) 0%, rgba(10, 44, 96, 0.16) 42%, rgba(4, 8, 17, 0.98) 78%), linear-gradient(125deg, #03060E 0%, #050C1B 48%, #040811 100%)",
+              "radial-gradient(ellipse 52% 62% at 73% 52%, rgba(45, 78, 118, 0.14) 0%, rgba(18, 22, 28, 0.45) 48%, #0B0C0E 82%), radial-gradient(circle at 18% 45%, rgba(244, 119, 33, 0.045) 0%, transparent 48%), linear-gradient(135deg, #090A0C 0%, #0E1014 55%, #090A0C 100%)",
           }}
         />
 
-        {/* Soft Electric-Blue Ambient Breathing Glow Behind Robotic Globe */}
-        <motion.div
-          aria-hidden="true"
-          animate={
-            prefersReducedMotion
-              ? undefined
-              : { opacity: [0.45, 0.72, 0.45], scale: [1, 1.06, 1] }
-          }
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute right-[-6%] lg:right-[2%] top-[18%] lg:top-[14%] w-[420px] sm:w-[540px] lg:w-[640px] h-[420px] sm:h-[540px] lg:h-[640px] rounded-full bg-[#1D8CF8]/20 blur-[110px]"
-        />
-
-        {/* ── 2. Right-Side Blurred Robotic Hand Holding Glowing Digital Globe ── */}
+        {/* Subtle Atmospheric Framing Behind the Globe (No Harsh Neon Bloom) */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 overflow-hidden flex items-center justify-end"
+          className="pointer-events-none hidden lg:block absolute right-[8%] xl:right-[10%] top-[16%] w-[440px] h-[440px] rounded-full bg-[#3B6D9C]/[0.08] blur-[95px]"
+        />
+
+        {/* ── 2. Right-Side Crisp Robotic Hand & Restrained Digital Globe Visual ── */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-[76px] bottom-0 flex items-center justify-end lg:px-6 xl:px-10"
         >
-          {/* Mobile & Tablet subtle top-right / centered-right atmospheric image */}
           <motion.div
-            initial={
-              prefersReducedMotion ? false : { opacity: 0, scale: 1.04 }
-            }
+            initial={prefersReducedMotion ? false : { opacity: 0, scale: 0.985 }}
             animate={
               prefersReducedMotion
-                ? { opacity: 1 }
-                : { opacity: 1, scale: 1, y: [0, -8, 0] }
+                ? { opacity: 1, scale: 1 }
+                : { opacity: 1, scale: 1, y: [0, -6, 0] }
             }
             transition={{
-              opacity: { duration: 1.1, ease: [0.16, 1, 0.3, 1] },
-              scale: { duration: 1.2, ease: [0.16, 1, 0.3, 1] },
-              y: { duration: 9, repeat: Infinity, ease: "easeInOut" },
+              opacity: { duration: 0.95, ease: [0.16, 1, 0.3, 1] },
+              scale: { duration: 1.05, ease: [0.16, 1, 0.3, 1] },
+              y: { duration: 10, repeat: Infinity, ease: "easeInOut" },
             }}
-            className="relative w-full md:w-[78%] lg:w-[58%] xl:w-[54%] h-full min-h-[540px] flex items-center justify-end"
+            className="relative w-full md:w-[68%] lg:w-[49%] xl:w-[46%] h-[78dvh] sm:h-[82dvh] lg:h-[calc(100dvh-96px)] max-h-[820px] flex items-center justify-center lg:mr-[2%] xl:mr-[4%]"
             style={{
               WebkitMaskImage:
-                "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.92) 92%, transparent 100%)",
+                "radial-gradient(ellipse 68% 78% at 52% 49%, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 68%, rgba(0,0,0,0.22) 88%, transparent 100%)",
               maskImage:
-                "linear-gradient(to right, transparent 0%, rgba(0,0,0,0.45) 18%, rgba(0,0,0,1) 42%, rgba(0,0,0,0.92) 92%, transparent 100%)",
+                "radial-gradient(ellipse 68% 78% at 52% 49%, rgba(0,0,0,1) 44%, rgba(0,0,0,0.82) 68%, rgba(0,0,0,0.22) 88%, transparent 100%)",
             }}
           >
             <Image
               src="/images/products/acis-robotic-globe.jpg"
-              alt="Robotic hand holding a glowing electric-blue digital cybersecurity globe"
+              alt="Robotic hand holding a glowing digital cybersecurity intelligence globe"
               fill
               priority
-              sizes="(max-width: 768px) 100vw, 58vw"
-              className="object-cover object-[center_22%] md:object-center blur-[1.5px] sm:blur-[2px] brightness-[0.96] contrast-[1.08] mix-blend-screen opacity-55 md:opacity-85 lg:opacity-95"
+              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 60vw, 48vw"
+              className="object-contain object-center opacity-35 sm:opacity-45 md:opacity-75 lg:opacity-95 transition-[filter] duration-500"
+              style={{
+                filter:
+                  "saturate(0.56) contrast(1.13) brightness(0.93) sepia(0.06)",
+              }}
+            />
+
+            {/* Soft Edge Feathered Gradient for Seamless Perimeter Integration */}
+            <div
+              className="pointer-events-none absolute inset-0"
+              style={{
+                background:
+                  "linear-gradient(90deg, rgba(11,12,14,0.85) 0%, rgba(11,12,14,0.18) 22%, transparent 45%, transparent 82%, rgba(11,12,14,0.72) 100%), linear-gradient(180deg, rgba(11,12,14,0.55) 0%, transparent 14%, transparent 80%, #0B0C0E 100%)",
+              }}
             />
           </motion.div>
         </div>
 
-        {/* ── 3. Dark Midnight-Navy Readability Gradient Overlay Behind Left Text ── */}
+        {/* ── 3. Clean Left-Side Text Readability Gradient (Leaves Right Hand Bright & Sharp) ── */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
             background:
-              "linear-gradient(90deg, #040811 0%, rgba(4, 8, 17, 0.94) 34%, rgba(4, 8, 17, 0.65) 54%, rgba(4, 8, 17, 0.14) 76%, transparent 100%), linear-gradient(180deg, rgba(4, 8, 17, 0.55) 0%, transparent 18%, transparent 82%, #040811 100%)",
+              "linear-gradient(90deg, #0B0C0E 0%, rgba(11, 12, 14, 0.94) 36%, rgba(11, 12, 14, 0.55) 50%, transparent 66%)",
           }}
         />
 
-        {/* Subtle Dark Atmospheric Framing on Narrow Screens */}
+        {/* Narrow Viewport Readability Scrim */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#040811]/55 md:bg-transparent"
+          className="pointer-events-none absolute inset-0 bg-[#0B0C0E]/50 md:bg-transparent"
         />
 
         {/* ── 4. Left Editorial Hero Content ── */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 py-12 lg:py-24">
-          <div className="max-w-2xl lg:max-w-3xl">
+          <div className="max-w-xl lg:max-w-2xl">
             {/* Eyebrow */}
             <motion.div
               initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
@@ -124,14 +128,14 @@ export function AcisHero() {
             >
               <span
                 aria-hidden="true"
-                className="w-2 h-2 rounded-full bg-[#F47721] shadow-[0_0_10px_rgba(244,119,33,0.85)] shrink-0"
+                className="w-2 h-2 rounded-full bg-[#F47721] shadow-[0_0_8px_rgba(244,119,33,0.7)] shrink-0"
               />
-              <span className="font-manrope text-[10px] sm:text-xs font-medium tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#C7D0DC] leading-snug">
-                ACIS™ <span className="text-white/40 mx-1 sm:mx-1.5">|</span> AUTONOMOUS CYBER IMMUNE SYSTEM
+              <span className="font-manrope text-[10px] sm:text-xs font-medium tracking-[0.16em] sm:tracking-[0.22em] uppercase text-[#D6D0C6] leading-snug">
+                ACIS™ <span className="text-white/35 mx-1 sm:mx-1.5">|</span> AUTONOMOUS CYBER IMMUNE SYSTEM
               </span>
               <span
                 aria-hidden="true"
-                className="hidden md:block h-px w-24 lg:w-32 bg-gradient-to-r from-white/25 to-transparent shrink-0"
+                className="hidden md:block h-px w-20 lg:w-28 bg-gradient-to-r from-[#F4F0E8]/25 to-transparent shrink-0"
               />
             </motion.div>
 
@@ -149,12 +153,12 @@ export function AcisHero() {
 
               <h1
                 aria-label="Autonomous Cyber Immune System"
-                className="font-editorial font-normal tracking-[-0.02em] leading-[1.03] text-[clamp(2.55rem,4.55vw,4.55rem)] select-none"
+                className="font-editorial font-normal tracking-[-0.02em] leading-[1.03] text-[clamp(2.5rem,4.35vw,4.35rem)] select-none"
               >
-                <span className="block text-[#F5F7FA]">Autonomous</span>
-                <span className="block text-[#BFC8D6] md:whitespace-nowrap">
+                <span className="block text-[#FFFFFF]">Autonomous</span>
+                <span className="block text-[#DDD7CD] md:whitespace-nowrap">
                   Cyber Immune{" "}
-                  <em className="italic text-[#E5EBF3] font-normal">System</em>
+                  <em className="italic text-[#F4F0E8] font-normal">System</em>
                 </span>
               </h1>
             </motion.div>
@@ -164,7 +168,7 @@ export function AcisHero() {
               initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.72, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
-              className="font-manrope mt-7 sm:mt-8 text-sm sm:text-base lg:text-[17px] text-[#CBD5E1]/90 leading-[1.68] font-normal max-w-[460px]"
+              className="font-manrope mt-7 sm:mt-8 text-sm sm:text-base lg:text-[17px] text-[#CFCAC2] leading-[1.68] font-normal max-w-[460px]"
             >
               Self-defending. Self-healing. Always one step ahead.
               <br className="hidden sm:inline" /> ACIS™ ensures continuous protection in an evolving threat landscape.
@@ -182,8 +186,8 @@ export function AcisHero() {
                 onClick={scrollToArchitecture}
                 className={cn(
                   "group font-manrope inline-flex items-center gap-2.5 rounded-full px-7 py-3.5 text-sm font-medium text-white cursor-pointer",
-                  "border border-[#F47721]/85 bg-[#0A1120]/80 backdrop-blur-md",
-                  "shadow-[0_0_26px_rgba(244,119,33,0.22)] hover:shadow-[0_0_36px_rgba(244,119,33,0.42)]",
+                  "border border-[#F47721]/85 bg-[#141518]/85 backdrop-blur-md",
+                  "shadow-[0_0_22px_rgba(244,119,33,0.18)] hover:shadow-[0_0_30px_rgba(244,119,33,0.34)]",
                   "hover:bg-[#F47721]/15 hover:border-[#F47721] transition-all duration-300",
                   "focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F47721]"
                 )}

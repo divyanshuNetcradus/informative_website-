@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { AcisHero } from "@/components/sections/AcisHero";
 import { AcisStorytellingSection } from "@/components/sections/AcisStorytellingSection";
+import { AcisFiveLayersSection } from "@/components/sections/AcisFiveLayersSection";
 
 export const metadata: Metadata = {
   title: "ACIS™ — Autonomous Cyber Immune System",
@@ -19,7 +20,10 @@ export default function AcisProductPage() {
       {/* ── 2. ACIS™ Scroll-Driven Pinned Storytelling Section ── */}
       <AcisStorytellingSection />
 
-      {/* ── 3. Editorial Next-Step Enterprise CTA Band ── */}
+      {/* ── 3. THE FIVE LAYERS OF ACIS™ Interactive Branching Architecture ── */}
+      <AcisFiveLayersSection />
+
+      {/* ── 4. Editorial Next-Step Enterprise CTA Band ── */}
       <section
         aria-label="ACIS Enterprise Deployment"
         className="w-full bg-[#F4F0E8] border-t border-[#DED8CC] py-20 sm:py-24 px-5 sm:px-8 lg:px-12"
