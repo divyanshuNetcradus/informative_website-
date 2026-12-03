@@ -105,8 +105,8 @@ export const SCENES: SceneMetadata[] = [
   {
     id: 1,
     code: "01",
-    shortLabel: "Global",
-    eyebrow: "SCENE 01 · GLOBAL PRESENCE",
+    shortLabel: "Global Network",
+    eyebrow: "GLOBAL NETWORK",
     headlineLine1: "GLOBAL CYBERSECURITY PRESENCE.",
     headlineLine2: "CONNECTED ARCHITECTURE.",
     subcopy:
@@ -117,7 +117,7 @@ export const SCENES: SceneMetadata[] = [
     id: 2,
     code: "02",
     shortLabel: "UK Office",
-    eyebrow: "SCENE 02 · UNITED KINGDOM",
+    eyebrow: "UK OFFICE",
     headlineLine1: "STRATEGIC COMMAND IN ",
     headlineLine2: "LEICESTER, UK.",
     subcopy:
@@ -128,7 +128,7 @@ export const SCENES: SceneMetadata[] = [
     id: 3,
     code: "03",
     shortLabel: "UK → India",
-    eyebrow: "SCENE 03 · UK TO INDIA CORRIDOR",
+    eyebrow: "UK → INDIA CORRIDOR",
     headlineLine1: "CONNECTING UK OPERATIONS ",
     headlineLine2: "TO INDIA ENGINEERING.",
     subcopy:
@@ -139,7 +139,7 @@ export const SCENES: SceneMetadata[] = [
     id: 4,
     code: "04",
     shortLabel: "India Office",
-    eyebrow: "SCENE 04 · INDIA ARRIVAL",
+    eyebrow: "INDIA OFFICE",
     headlineLine1: "AUTONOMOUS DEFENSE AT ",
     headlineLine2: "SECTOR 63, NOIDA.",
     subcopy:
@@ -149,8 +149,8 @@ export const SCENES: SceneMetadata[] = [
   {
     id: 5,
     code: "05",
-    shortLabel: "USA Mesh",
-    eyebrow: "SCENE 05 · UNITED STATES CONNECTION",
+    shortLabel: "USA Network",
+    eyebrow: "USA NETWORK",
     headlineLine1: "TRANSATLANTIC TO INDO-PACIFIC. ",
     headlineLine2: "ONE UNIFIED NETWORK.",
     subcopy:
@@ -161,11 +161,12 @@ export const SCENES: SceneMetadata[] = [
     id: 6,
     code: "06",
     shortLabel: "Protection",
-    eyebrow: "SCENE 06 · GLOBAL PROTECTION",
+    eyebrow: "PROTECTION",
     headlineLine1: "THREATS MAY COME FROM ANYWHERE. ",
     headlineLine2: "PROTECTION STARTS HERE.",
-    subcopy: "Cybersecurity for the Digital Era.",
-    progressTarget: 0.96,
+    subcopy:
+      "Autonomous global defence uniting every regional SOC and intelligence node into one continuous shield.",
+    progressTarget: 0.94,
   },
 ];
 
@@ -492,61 +493,66 @@ export interface GlobeCameraState {
   revealOpacity: number;
 }
 
-export function evaluateGlobeCamera(rawProgress: number, isCompact: boolean): GlobeCameraState {
+export function evaluateGlobeCamera(
+  rawProgress: number,
+  isCompact: boolean,
+  aspect = 1.15
+): GlobeCameraState {
   const p = clamp01(rawProgress);
 
   const globalDir = latLonToVec3(36, 1.5, 1);
   const ukDir = latLonToVec3(NETCRADUS_OFFICES.uk.lat, NETCRADUS_OFFICES.uk.lon, 1);
   const indiaDir = latLonToVec3(NETCRADUS_OFFICES.india.lat, NETCRADUS_OFFICES.india.lon, 1);
-  const usaViewDir = latLonToVec3(35, -18, 1); // Tilted toward USA while keeping UK & India visible
+  const usaViewDir = latLonToVec3(36, -34, 1); // Highlights US network while preserving transatlantic & global mesh
 
-  // Distances tuned so Earth occupies ~55-65% of viewport height in global view
-  const globalDist = isCompact ? 4.15 : 3.42;
-  const ukDist = isCompact ? 2.55 : 2.12;
-  const midFlightDist = isCompact ? 2.85 : 2.48;
-  const indiaDist = isCompact ? 2.52 : 2.08;
-  const usaDist = isCompact ? 4.05 : 3.35;
+  // Contain the full 3D sphere + atmospheric halo (1.085) + orbital ring (1.139) with comfortable margin
+  const tanHalfFov = Math.tan((17 * Math.PI) / 180);
+  const safeAspect = Math.max(aspect, 0.45);
+  const fitHeightDist = 1.28 / tanHalfFov;
+  const fitWidthDist = 1.3 / (tanHalfFov * safeAspect);
+  const containDist = Math.max(fitHeightDist, fitWidthDist);
+
+  // Keep the complete spherical silhouette uncropped in every stage, allowing only a gentle focus pulse
+  const globalDist = Math.max(isCompact ? 4.35 : 4.28, containDist);
+  const ukDist = Math.max(isCompact ? 4.18 : 4.08, containDist * 0.96);
+  const midFlightDist = Math.max(isCompact ? 4.3 : 4.2, containDist);
+  const indiaDist = Math.max(isCompact ? 4.18 : 4.08, containDist * 0.96);
+  const usaDist = Math.max(isCompact ? 4.32 : 4.24, containDist);
 
   let targetDir = globalDir.clone();
   let distance = globalDist;
-  let screenBiasX = 0;
+  const screenBiasX = 0; // Globe stays anchored symmetrically in its dedicated column
 
   if (p < 0.14) {
-    // Scene 1: Global Presence
+    // Scene 1: Global Network
     targetDir = globalDir;
     distance = globalDist;
-    screenBiasX = 0;
   } else if (p < 0.30) {
     // Scene 2: Zoom to Leicester, United Kingdom
     const t = easeInOutCubic((p - 0.14) / 0.16);
     targetDir = slerpUnitVec3(globalDir, ukDir, t);
     distance = lerp(globalDist, ukDist, t);
-    screenBiasX = isCompact ? 0 : lerp(0, 0.22, t); // Nudge globe left so UK card sits cleanly on right
   } else if (p < 0.56) {
     // Scene 3: UK -> India 3D Aircraft Flight
     const t = easeInOutCubic((p - 0.30) / 0.26);
     targetDir = slerpUnitVec3(ukDir, indiaDir, t);
     const arcLift = Math.sin(t * Math.PI);
     distance = lerp(ukDist, indiaDist, t) + arcLift * (midFlightDist - ukDist);
-    screenBiasX = isCompact ? 0 : lerp(0.22, 0.08, arcLift) + (t > 0.5 ? (t - 0.5) * 0.28 : 0);
   } else if (p < 0.72) {
     // Scene 4: Arrive & zoom to Sector 63, Noida, India
     const t = easeInOutCubic((p - 0.56) / 0.16);
     targetDir = indiaDir;
     distance = lerp(indiaDist * 1.03, indiaDist, t);
-    screenBiasX = isCompact ? 0 : 0.22; // Nudge globe left so India/ACIS card sits cleanly on right
   } else if (p < 0.85) {
     // Scene 5: Pull back out to complete Earth highlighting Dover, USA + unified network
     const t = easeInOutCubic((p - 0.72) / 0.13);
     targetDir = slerpUnitVec3(indiaDir, usaViewDir, t);
     distance = lerp(indiaDist, usaDist, t);
-    screenBiasX = isCompact ? 0 : lerp(0.22, -0.22, t); // Nudge globe right so USA card sits cleanly on left
   } else {
-    // Scene 6: Global Protection -> Brand Reveal
+    // Scene 6: Protection -> Complete Global Network
     const t = easeInOutCubic((p - 0.85) / 0.08);
     targetDir = slerpUnitVec3(usaViewDir, globalDir, t);
     distance = lerp(usaDist, globalDist, t);
-    screenBiasX = isCompact ? 0 : lerp(-0.22, 0, t);
   }
 
   const flightProgress = easeInOutCubic(clamp01((p - 0.30) / 0.26));
@@ -560,10 +566,10 @@ export function evaluateGlobeCamera(rawProgress: number, isCompact: boolean): Gl
   const indiaPulse = clamp01((p - 0.54) / 0.06) * (1 - clamp01((p - 0.72) / 0.05));
   const usaPulse = clamp01((p - 0.74) / 0.06) * (1 - clamp01((p - 0.88) / 0.05));
   const networkStrength =
-    p < 0.14 ? 0.55 : p >= 0.72 ? lerp(0.55, 1, clamp01((p - 0.72) / 0.1)) : 0.35;
+    p < 0.14 ? 0.65 : p >= 0.72 ? lerp(0.65, 1, clamp01((p - 0.72) / 0.1)) : 0.45;
 
   const threatPhase = clamp01((p - 0.84) / 0.09);
-  const revealOpacity = easeInOutCubic(clamp01((p - 0.92) / 0.06));
+  const revealOpacity = 0; // Keep globe visible and anchored throughout Protection step
 
   return {
     targetDir,

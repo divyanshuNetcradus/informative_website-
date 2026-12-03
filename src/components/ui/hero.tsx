@@ -128,7 +128,7 @@ class ShaderErrorBoundary extends Component<
 }
 
 export function ShaderHero({
-  eyebrow = "PRODUCT-FIRST CYBER DEFENSE",
+  eyebrow,
   titleLine1 = "Cybersecurity",
   titlePrefix = "for the ",
   titleAccent = "AI Era",

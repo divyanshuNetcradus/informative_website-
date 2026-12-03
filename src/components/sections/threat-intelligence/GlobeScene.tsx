@@ -184,6 +184,7 @@ export function GlobeScene({
 }: GlobeSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const shadowRef = useRef<HTMLDivElement>(null);
   const labelRefs = useRef<Record<string, HTMLDivElement | null>>({});
 
   useEffect(() => {
@@ -581,8 +582,10 @@ export function GlobeScene({
       }
 
       const rawProgress = reducedMotion ? staticProgress : progressRef.current;
-      const isCompact = (container.clientWidth || 800) < 768;
-      const camState = evaluateGlobeCamera(rawProgress, isCompact);
+      const cw = container.clientWidth || 800;
+      const ch = container.clientHeight || 600;
+      const isCompact = cw < 500;
+      const camState = evaluateGlobeCamera(rawProgress, isCompact, cw / ch);
 
       // Subtle idle rotation in Scene 1 & Scene 5/6 so Earth feels alive even before scroll
       const idleFactor =
@@ -603,6 +606,12 @@ export function GlobeScene({
       camera.position.copy(camPos).add(lookTarget);
       camera.lookAt(lookTarget);
       camera.updateMatrixWorld();
+
+      if (shadowRef.current) {
+        const originProj = new THREE.Vector3(0, 0, 0).project(camera);
+        const shadowXPct = Math.max(15, Math.min(85, (originProj.x * 0.5 + 0.5) * 100));
+        shadowRef.current.style.left = `${shadowXPct.toFixed(2)}%`;
+      }
 
       // Subtle orbital ring drift
       orbitRing.rotation.z = elapsed * 0.06;
@@ -685,13 +694,19 @@ export function GlobeScene({
             const sx = (proj.x * 0.5 + 0.5) * w;
             const sy = (-proj.y * 0.5 + 0.5) * h;
 
-            // Offset cleanly away from center arcs
+            // Offset cleanly away from center arcs while keeping pills inside container bounds
             const dx = m.id === "usa" ? -12 : 12;
             const dy = m.id === "uk" ? -26 : -10;
             const tx = m.id === "usa" ? "-100%" : "0%";
+            const clampedX =
+              m.id === "usa"
+                ? Math.max(72, sx + dx)
+                : m.id === "india"
+                  ? Math.min(w - 78, sx + dx)
+                  : Math.max(12, Math.min(w - 130, sx + dx));
 
             labelEl.style.opacity = `${clamp01((dotCam - 0.14) / 0.18).toFixed(2)}`;
-            labelEl.style.transform = `translate3d(${(sx + dx).toFixed(1)}px, ${(sy + dy).toFixed(1)}px, 0) translateX(${tx})`;
+            labelEl.style.transform = `translate3d(${clampedX.toFixed(1)}px, ${(sy + dy).toFixed(1)}px, 0) translateX(${tx})`;
           } else {
             labelEl.style.opacity = "0";
           }
@@ -764,8 +779,9 @@ export function GlobeScene({
     <div ref={containerRef} className="relative w-full h-full">
       {/* Subtle Architectural Floor Shadow grounding the 3D Earth on Warm Cream */}
       <div
+        ref={shadowRef}
         aria-hidden="true"
-        className="pointer-events-none absolute left-1/2 bottom-[8%] -translate-x-1/2 w-[48%] max-w-[480px] h-10 rounded-full blur-2xl"
+        className="pointer-events-none absolute left-1/2 bottom-[5%] -translate-x-1/2 w-[44%] max-w-[420px] h-9 rounded-full blur-2xl"
         style={{
           background:
             "radial-gradient(ellipse at center, rgba(23,23,23,0.18) 0%, rgba(23,23,23,0) 72%)",

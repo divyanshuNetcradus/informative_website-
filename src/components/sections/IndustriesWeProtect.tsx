@@ -212,7 +212,7 @@ export function IndustriesWeProtect() {
           {/* Eyebrow */}
           <div className="headline-line inline-flex items-center gap-2.5 px-3.5 py-1 rounded-full bg-[#171717]/8 border border-[#171717]/15 text-[#171717] text-xs font-mono font-bold tracking-[0.22em] uppercase mb-5">
             <span className="h-1.5 w-1.5 rounded-full bg-[#F07832]" />
-            <span>05 / INDUSTRIES WE PROTECT</span>
+            <span>INDUSTRIES WE PROTECT</span>
           </div>
 
           {/* Main Headline */}
@@ -281,12 +281,9 @@ export function IndustriesWeProtect() {
 
               {/* Card Content Overlay */}
               <div className="relative z-10 h-full w-full p-6 sm:p-7 lg:p-8 flex flex-col justify-between text-white">
-                {/* Top Row: Number + Tag Badge */}
+                {/* Top Row: Tag Badge */}
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-xs sm:text-sm font-bold text-[#F07832]">
-                      {industry.number}
-                    </span>
                     <span className="text-[10px] sm:text-[11px] font-mono tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white/90">
                       {industry.tag}
                     </span>

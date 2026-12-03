@@ -115,11 +115,6 @@ export function OurSecurityEcosystem() {
                 <span className="text-[#F47721]">Disciplines.</span>
               </h3>
             </div>
-
-            <div className="font-mono text-xs tracking-[0.18em] text-[#6B655C]">
-              <span className="text-[#0F172A] font-semibold">{activeCapability.number}</span>
-              <span> / 07</span>
-            </div>
           </div>
 
           {/* Asymmetric 2-Column Interactive Grid */}
@@ -155,17 +150,16 @@ export function OurSecurityEcosystem() {
                       />
                     )}
 
-                    <div className="flex items-baseline gap-4 sm:gap-5 min-w-0">
+                    <div className="flex items-center gap-3.5 min-w-0">
                       <span
                         className={cn(
-                          "font-mono text-base sm:text-lg font-semibold tracking-tight shrink-0 transition-colors duration-200",
+                          "w-2 h-2 rounded-full shrink-0 transition-colors duration-200",
                           isActive
-                            ? "text-[#F47721]"
-                            : "text-[#948E82] group-hover:text-[#0F172A]"
+                            ? "bg-[#F47721]"
+                            : "bg-[#948E82]/50 group-hover:bg-[#0F172A]"
                         )}
-                      >
-                        {cap.number}
-                      </span>
+                        aria-hidden="true"
+                      />
 
                       <span
                         className={cn(
@@ -233,7 +227,7 @@ export function OurSecurityEcosystem() {
                       <div className="flex items-center gap-3">
                         <span className="w-8 h-[2px] bg-[#F47721]" />
                         <span className="font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#F47721]">
-                          Capability {activeCapability.number}
+                          Security Capability
                         </span>
                       </div>
 

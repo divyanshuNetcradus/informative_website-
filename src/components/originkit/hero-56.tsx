@@ -26,7 +26,7 @@ export function Hero56({
   serifAccent = "AI Era",
   description = "Stay Ahead of Threats ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â Real-Time, Every Time, with Netcradus.",
   tagline = "Don't Just Defend. Evolve with ACIS.",
-  badgeText = "PRODUCT-FIRST CYBER DEFENSE",
+  badgeText,
   primaryCtaText = "Explore ACIS",
   primaryCtaHref = "/products/acis",
   secondaryCtaText = "Discover Netcradus",

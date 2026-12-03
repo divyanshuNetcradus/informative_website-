@@ -203,14 +203,9 @@ export function PartnersSection() {
             {/* Left Title & Eyebrow */}
             <div className="max-w-2xl">
               {/* Badge Pill */}
-              <div className="gsap-reveal inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#181E25] border border-[#262F3A] mb-5 select-none">
-                <span className="w-5 h-5 rounded flex items-center justify-center bg-[#202832] text-[10.5px] font-mono font-bold text-white/90">
-                  N
-                </span>
-                <span className="w-5 h-5 rounded flex items-center justify-center bg-[#202832] text-[10.5px] font-mono font-bold text-[#FF7700]">
-                  07
-                </span>
-                <span className="text-xs font-sans text-[#8E99A8] tracking-normal pl-1 pr-1 font-medium">
+              <div className="gsap-reveal inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181E25] border border-[#262F3A] mb-5 select-none">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#FF7700]" />
+                <span className="text-xs font-sans text-[#8E99A8] tracking-wider uppercase font-semibold">
                   Strategic Partners
                 </span>
               </div>

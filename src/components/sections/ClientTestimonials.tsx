@@ -82,14 +82,9 @@ export function ClientTestimonials() {
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         {/* ── 1. Section Header ── */}
         <div ref={headlineRef} className="mb-10 max-w-3xl sm:mb-14">
-          <div className="headline-line mb-7 inline-flex select-none items-center gap-1.5 rounded-full border border-[#e3e7ec] bg-white px-2.5 py-1 shadow-xs">
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-[#f1f2f6] font-mono text-[10.5px] font-bold text-[#0a0a0a]">
-              S
-            </span>
-            <span className="flex h-5 w-5 items-center justify-center rounded bg-[#f1f2f6] font-mono text-[10.5px] font-bold text-[#00A6FB]">
-              6
-            </span>
-            <span className="pl-1 pr-1 font-sans text-xs font-medium tracking-normal text-[#454545]">
+          <div className="headline-line mb-7 inline-flex select-none items-center gap-2 rounded-full border border-[#e3e7ec] bg-white px-3.5 py-1.5 shadow-xs">
+            <span className="h-1.5 w-1.5 rounded-full bg-[#00A6FB]" />
+            <span className="font-sans text-xs font-semibold uppercase tracking-wider text-[#454545]">
               Testimonials
             </span>
           </div>

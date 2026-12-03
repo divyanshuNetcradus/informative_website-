@@ -15,7 +15,6 @@ export default function HomePage() {
     <div className="flex flex-col">
       {/* Hero Section - Animated Shader Hero with Netcradus Brand Identity */}
       <ShaderHero
-        eyebrow="PRODUCT-FIRST CYBER DEFENSE"
         titleLine1="Cybersecurity"
         titlePrefix="for the "
         titleAccent="AI Era"
