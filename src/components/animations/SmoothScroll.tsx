@@ -17,10 +17,14 @@ interface LenisContextValue {
     target: string | HTMLElement | number,
     options?: Record<string, unknown>
   ) => void;
+  stop: () => void;
+  start: () => void;
 }
 
 const LenisContext = createContext<LenisContextValue>({
   scrollTo: () => {},
+  stop: () => {},
+  start: () => {},
 });
 
 export function useLenis() {
@@ -172,8 +176,16 @@ export default function SmoothScroll({
     []
   );
 
+  const stop = useCallback(() => {
+    lenisRef.current?.stop();
+  }, []);
+
+  const start = useCallback(() => {
+    lenisRef.current?.start();
+  }, []);
+
   return (
-    <LenisContext.Provider value={{ scrollTo }}>
+    <LenisContext.Provider value={{ scrollTo, stop, start }}>
       {children}
     </LenisContext.Provider>
   );

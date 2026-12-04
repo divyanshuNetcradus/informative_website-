@@ -1,26 +1,19 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useRef } from "react";
 import Image from "next/image";
-import Link from "next/link";
-import { motion, AnimatePresence } from "motion/react";
-import { ArrowRight, Play, X, ShieldCheck } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowRight, Play } from "lucide-react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
+import {
+  AcisVideoModal,
+  type AcisVideoModalHandle,
+} from "@/components/sections/acis/AcisVideoModal";
 
 export function AcisHero() {
   const prefersReducedMotion = useReducedMotion();
-  const [overviewOpen, setOverviewOpen] = useState(false);
-
-  // Close overview modal on Escape key
-  useEffect(() => {
-    if (!overviewOpen) return;
-    const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOverviewOpen(false);
-    };
-    window.addEventListener("keydown", onKeyDown);
-    return () => window.removeEventListener("keydown", onKeyDown);
-  }, [overviewOpen]);
+  const videoModalRef = useRef<AcisVideoModalHandle>(null);
 
   const scrollToArchitecture = () => {
     const target = document.getElementById("acis-architecture");
@@ -201,7 +194,7 @@ export function AcisHero() {
 
               <button
                 type="button"
-                onClick={() => setOverviewOpen(true)}
+                onClick={() => videoModalRef.current?.open()}
                 className="group font-manrope inline-flex items-center gap-3 text-sm font-medium text-[#D6DFEA] hover:text-white transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 rounded-full pr-2"
               >
                 <span className="w-10 h-10 rounded-full border border-white/25 bg-white/[0.04] backdrop-blur-sm flex items-center justify-center group-hover:border-white/55 group-hover:bg-white/10 transition-all duration-250">
@@ -217,98 +210,12 @@ export function AcisHero() {
         </div>
       </section>
 
-      {/* ── Watch Overview Modal (Clean Enterprise Architecture Summary) ── */}
-      <AnimatePresence>
-        {overviewOpen && (
-          <motion.div
-            key="acis-overview-modal"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.2 }}
-            className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-6 bg-[#02050B]/80 backdrop-blur-md"
-            onClick={() => setOverviewOpen(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label="ACIS Architecture Overview"
-          >
-            <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12, scale: 0.98 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, y: 8, scale: 0.98 }}
-              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-2xl rounded-2xl border border-white/15 bg-[#080F1E] p-6 sm:p-8 text-white shadow-[0_32px_80px_rgba(0,0,0,0.65)]"
-            >
-              <button
-                type="button"
-                onClick={() => setOverviewOpen(false)}
-                aria-label="Close Overview"
-                className="absolute top-5 right-5 w-9 h-9 rounded-full border border-white/15 bg-white/[0.04] hover:bg-white/10 flex items-center justify-center text-white/75 hover:text-white transition-colors cursor-pointer"
-              >
-                <X className="w-4 h-4" />
-              </button>
-
-              <div className="space-y-4">
-                <div className="inline-flex items-center gap-2 text-[11px] font-mono tracking-[0.2em] uppercase text-[#7CB9FF]">
-                  <ShieldCheck className="w-4 h-4 text-[#F47721]" aria-hidden="true" />
-                  <span>ACIS™ PLATFORM OVERVIEW</span>
-                </div>
-
-                <h3 className="font-editorial text-3xl sm:text-4xl font-normal text-white">
-                  Autonomous Cyber Immune System
-                </h3>
-
-                <p className="font-manrope text-sm sm:text-[15px] text-[#B8C4D4] leading-relaxed">
-                  Modeled on adaptive biological immunity, ACIS™ continuously correlates endpoint, identity, and network telemetry to isolate anomalous behaviour and neutralise emerging threats before lateral spread occurs.
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                  {[
-                    {
-                      title: "Self-Defending",
-                      desc: "Behavioral baselining identifies deviations across distributed workloads.",
-                    },
-                    {
-                      title: "Self-Healing",
-                      desc: "Autonomous containment playbooks isolate compromised nodes safely.",
-                    },
-                    {
-                      title: "Continuous Shield",
-                      desc: "Unified visibility engineered for sovereign enterprise infrastructure.",
-                    },
-                  ].map((item) => (
-                    <div
-                      key={item.title}
-                      className="rounded-xl border border-white/10 bg-white/[0.03] p-4 space-y-1.5"
-                    >
-                      <div className="font-manrope text-xs font-semibold text-white">
-                        {item.title}
-                      </div>
-                      <p className="font-manrope text-xs text-[#94A3B8] leading-relaxed">
-                        {item.desc}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="pt-3 flex items-center justify-between gap-4 border-t border-white/10">
-                  <span className="font-manrope text-xs text-[#94A3B8]">
-                    Speak with Netcradus engineering for an enterprise walkthrough.
-                  </span>
-                  <Link
-                    href="/contact"
-                    className="inline-flex items-center gap-2 rounded-full bg-[#F47721] hover:bg-[#E06512] px-5 py-2.5 text-xs font-semibold text-white transition-colors shrink-0"
-                  >
-                    <span>Request Briefing</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </Link>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {/* ── ACIS Product Overview Video Lightbox Modal ── */}
+      <AcisVideoModal
+        ref={videoModalRef}
+        videoSrc="/videos/ACIS_Live_Network_Defense_Final.mp4"
+        title="ACIS Live Network Defense Overview Video"
+      />
     </>
   );
 }

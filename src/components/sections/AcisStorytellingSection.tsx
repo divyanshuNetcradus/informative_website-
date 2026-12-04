@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { AnimatePresence, motion } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -167,6 +168,25 @@ function StageGlassVisual({
   reducedMotion: boolean;
 }) {
   const isDark = stage.isDarkStage;
+
+  if (stageIndex === 0) {
+    return (
+      <motion.div
+        initial={reducedMotion ? false : { opacity: 0, scale: 0.98 }}
+        animate={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className="relative aspect-video w-full overflow-hidden rounded-3xl border border-[#1D2730] bg-[#05090D] shadow-[0_24px_70px_-18px_rgba(23,23,23,0.2)]"
+      >
+        <Image
+          src="/images/acis/continuous-architecture.png"
+          alt="ACIS continuous architecture: detect, analyze, respond, prevent, recover, and contain"
+          fill
+          sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 42vw, 520px"
+          className="object-contain"
+        />
+      </motion.div>
+    );
+  }
 
   return (
     <div
