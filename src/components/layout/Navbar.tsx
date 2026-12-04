@@ -45,7 +45,8 @@ export function Navbar() {
   const [selectedProductId, setSelectedProductId] = useState("acis");
   const [selectedSolutionId, setSelectedSolutionId] = useState("cybersecurity");
   const shouldReduceMotion = useReducedMotion();
-  const isTransparentDarkHero = pathname === "/products/acis";
+  const isTransparentDarkHero =
+    pathname === "/products/acis" || pathname === "/products/vpn";
   const scrolledPastTop = useSyncExternalStore(
     subscribeToScroll,
     getScrolledPastTop,
@@ -85,6 +86,11 @@ export function Navbar() {
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [anyMegaMenuOpen, pathname]);
+
+  // Dedicated full-bleed page that uses its own header/surface
+  if (pathname === "/login") {
+    return null;
+  }
 
   return (
     <>

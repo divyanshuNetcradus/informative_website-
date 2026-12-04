@@ -28,6 +28,9 @@ export default async function ProductDetailPage({
   if (slug === "net-crm" || slug === "crm") {
     redirect("/products/crm");
   }
+  if (slug === "net-vpn" || slug === "vpn") {
+    redirect("/products/vpn");
+  }
   const title = slug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 
   return (

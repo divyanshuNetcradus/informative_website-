@@ -250,27 +250,6 @@ export function AcisDefenceInfrastructure() {
           reducedMotion={prefersReducedMotion}
         />
 
-        {/* Legend & Orbit Hint (Top Left Overlay inside canvas) */}
-        <div className="pointer-events-none absolute left-3 top-3 z-10 hidden flex-col gap-1.5 rounded-xl border border-white/10 bg-[#080D18]/75 px-3 py-2.5 backdrop-blur-md sm:flex">
-          <div className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.12em] text-slate-300">
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-red-500" /> Threat
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-cyan-400" /> Telemetry
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-[#F47721]" /> Autonomous Response
-            </span>
-            <span className="inline-flex items-center gap-1.5">
-              <span className="h-2 w-2 rounded-full bg-emerald-400" /> Verified State
-            </span>
-          </div>
-          <p className="font-mono text-[10px] text-slate-400">
-            Drag to orbit · Click any subsystem label or timeline step to inspect
-          </p>
-        </div>
-
         {/* Selected Subsystem Floating Inspector Card */}
         {selectedSubsystemInfo && (
           <aside

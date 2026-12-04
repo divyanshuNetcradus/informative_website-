@@ -132,7 +132,7 @@ const productEcosystemLinks = [
   { name: "ACIS Platform", href: "/products/acis" },
   { name: "Net XDR", href: "/products/net-xdr" },
   { name: "Net CRM", href: "/products/crm" },
-  { name: "Net VPN", href: "/products/net-vpn" },
+  { name: "Net VPN", href: "/products/vpn" },
   { name: "Netcradus Central", href: "/products/netcradus-central" },
   { name: "Netcrad Audit Tool", href: "/products/netcrad-audit-tool" },
 ];

@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { XdrHero } from "@/components/sections/XdrHero";
 import { XdrConsoleShowcase } from "@/components/sections/XdrConsoleShowcase";
+import { XdrArchitectureSection } from "@/components/sections/xdr/XdrArchitectureSection";
+import { XdrDashboardShowcaseSection } from "@/components/sections/xdr/XdrDashboardShowcaseSection";
 
 export const metadata: Metadata = {
   title: "NET XDR — Extended Detection & Response",
@@ -19,7 +21,13 @@ export default function XdrProductPage() {
       {/* 2. Animated 3D NET XDR Console Showcase */}
       <XdrConsoleShowcase />
 
-      {/* 3. Enterprise Deployment CTA Band */}
+      {/* 3. Enterprise NET XDR Architecture Diagram */}
+      <XdrArchitectureSection />
+
+      {/* 4. Dark Enterprise NET XDR Dashboard Showcase */}
+      <XdrDashboardShowcaseSection />
+
+      {/* 5. Enterprise Deployment CTA Band */}
       <section
         aria-label="NET XDR Enterprise Deployment"
         className="w-full border-t border-[#E3E7EC] bg-[#F7F8FA] py-16 sm:py-20 px-5 sm:px-8 lg:px-12"

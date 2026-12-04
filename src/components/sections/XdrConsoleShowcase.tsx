@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useRef } from "react";
-import Image from "next/image";
 import {
   motion,
   useMotionTemplate,
@@ -11,6 +10,7 @@ import {
   useTransform,
 } from "motion/react";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
+import { NetXdrLoginExperience } from "@/components/auth/NetXdrLoginExperience";
 
 export function XdrConsoleShowcase() {
   const stageRef = useRef<HTMLElement>(null);
@@ -201,16 +201,9 @@ export function XdrConsoleShowcase() {
                 </span>
               </div>
 
-              {/* Clean Full-Frame Login Portal Visual */}
-              <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl border border-white/12 bg-white shadow-inner">
-                <Image
-                  src="/images/products/net-xdr-login.jpg"
-                  alt="NET XDR enterprise security console login interface"
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 1024px"
-                  className="object-cover object-center"
-                />
+              {/* Interactive Light/Dark NET XDR Login Experience */}
+              <div className="relative w-full overflow-hidden rounded-xl border border-white/12 shadow-inner">
+                <NetXdrLoginExperience mode="showcase" defaultTheme="light" />
               </div>
             </div>
           </motion.div>
