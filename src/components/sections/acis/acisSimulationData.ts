@@ -192,6 +192,8 @@ export const SIMULATION_STEPS: SimulationStep[] = [
 
 // Key 3D spatial anchor coordinates (Isometric infrastructure deck)
 export const ANCHORS = {
+  externalAttacker: [-6.6, 0.12, -0.35] as [number, number, number],
+  attackerLabelPos: [-6.65, 1.58, 0.1] as [number, number, number],
   externalNet: [-5.1, 0.35, -0.35] as [number, number, number],
   gateway: [-3.55, 0.28, -0.25] as [number, number, number],
   endpointCluster: [-1.45, 0.25, 2.35] as [number, number, number], // target endpoint cluster (where anomaly & isolation occur)

@@ -18,6 +18,7 @@ interface AcisInfrastructureSceneProps {
   activeStepNumber: number;
   resetViewNonce: number;
   reducedMotion?: boolean;
+  isPlaying?: boolean;
 }
 
 function createStudioEnv(renderer: THREE.WebGLRenderer): THREE.Texture {
@@ -228,6 +229,118 @@ function createSubsystemRack(
   return { group, collarMat, coreMat };
 }
 
+/**
+ * Builds a clean, stylized 3D external attacker silhouette at a cyber terminal
+ * sitting outside the protected infrastructure perimeter.
+ */
+function createAttackerUnit(chassisMat: THREE.Material, metalMat: THREE.Material) {
+  const group = new THREE.Group();
+
+  // Floating octagonal dark plinth outside the perimeter edge
+  const plinth = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.56, 0.66, 0.14, 8),
+    chassisMat
+  );
+  plinth.position.y = 0.07;
+  plinth.receiveShadow = true;
+  plinth.castShadow = true;
+  group.add(plinth);
+
+  const ringMat = new THREE.MeshStandardMaterial({
+    color: 0xf47721,
+    emissive: new THREE.Color(0xf47721),
+    emissiveIntensity: 0.75,
+    roughness: 0.3,
+  });
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.02, 10, 32), ringMat);
+  ring.rotation.x = Math.PI / 2;
+  ring.position.y = 0.15;
+  group.add(ring);
+
+  const cloakMat = new THREE.MeshStandardMaterial({
+    color: 0x10141f,
+    metalness: 0.45,
+    roughness: 0.62,
+  });
+
+  // Tapered angular torso silhouette
+  const torso = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.16, 0.3, 0.46, 6),
+    cloakMat
+  );
+  torso.position.set(-0.08, 0.38, 0);
+  torso.castShadow = true;
+  group.add(torso);
+
+  // Broad shoulder silhouette
+  const shoulders = new THREE.Mesh(
+    new THREE.BoxGeometry(0.24, 0.13, 0.48),
+    cloakMat
+  );
+  shoulders.position.set(-0.06, 0.56, 0);
+  shoulders.castShadow = true;
+  group.add(shoulders);
+
+  // Stylized faceted hood head facing +X toward enterprise gateway
+  const headCore = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 12), cloakMat);
+  headCore.position.set(-0.03, 0.74, 0);
+  headCore.castShadow = true;
+  group.add(headCore);
+
+  const hoodShell = new THREE.Mesh(
+    new THREE.ConeGeometry(0.2, 0.34, 6),
+    cloakMat
+  );
+  hoodShell.position.set(-0.07, 0.81, 0);
+  hoodShell.rotation.z = 0.32;
+  hoodShell.castShadow = true;
+  group.add(hoodShell);
+
+  // Clean glowing orange cyber-visor slit (distinguishes threat actor visually)
+  const visorMat = new THREE.MeshStandardMaterial({
+    color: 0xf47721,
+    emissive: new THREE.Color(0xf47721),
+    emissiveIntensity: 1.2,
+    roughness: 0.2,
+  });
+  const visor = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.038, 0.16), visorMat);
+  visor.position.set(0.08, 0.74, 0);
+  group.add(visor);
+
+  // Compact angled hacker terminal facing the silhouette
+  const consoleStand = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.035, 0.05, 0.32, 8),
+    metalMat
+  );
+  consoleStand.position.set(0.26, 0.3, 0);
+  group.add(consoleStand);
+
+  const terminalFrame = new THREE.Mesh(
+    new THREE.BoxGeometry(0.04, 0.24, 0.42),
+    chassisMat
+  );
+  terminalFrame.position.set(0.26, 0.48, 0);
+  terminalFrame.rotation.z = 0.35;
+  terminalFrame.castShadow = true;
+  group.add(terminalFrame);
+
+  const screenMat = new THREE.MeshStandardMaterial({
+    color: 0xf47721,
+    emissive: new THREE.Color(0xf47721),
+    emissiveIntensity: 0.85,
+    roughness: 0.25,
+  });
+  const screenGlow = new THREE.Mesh(
+    new THREE.BoxGeometry(0.046, 0.18, 0.36),
+    screenMat
+  );
+  screenGlow.position.set(0.256, 0.48, 0);
+  screenGlow.rotation.z = 0.35;
+  group.add(screenGlow);
+
+  return { group, ringMat, visorMat, screenMat };
+}
+
 export function AcisInfrastructureScene({
   simProgressRef,
   isInViewRef,
@@ -236,9 +349,11 @@ export function AcisInfrastructureScene({
   activeStepNumber,
   resetViewNonce,
   reducedMotion = false,
+  isPlaying = true,
 }: AcisInfrastructureSceneProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const attackerLabelRef = useRef<HTMLDivElement | null>(null);
   const labelRefs = useRef<Record<AcisSubsystemId, HTMLButtonElement | null>>({
     siem: null,
     "threat-intel": null,
@@ -249,7 +364,12 @@ export function AcisInfrastructureScene({
 
   const selectedRef = useRef<AcisSubsystemId | null>(selectedSubsystem);
   const activeStepRef = useRef<number>(activeStepNumber);
+  const isPlayingRef = useRef<boolean>(isPlaying);
   const orbitTargetRef = useRef({ yaw: 0, pitch: 0 });
+
+  useEffect(() => {
+    isPlayingRef.current = isPlaying;
+  }, [isPlaying]);
 
   useEffect(() => {
     selectedRef.current = selectedSubsystem;
@@ -506,6 +626,26 @@ export function AcisInfrastructureScene({
     isolationWall.position.y = 0.14;
     endpointGroup.add(isolationWall);
 
+    // Target Asset Impact Highlight Halo (illuminates when attacker payload hits endpoint cluster)
+    const targetHitMat = new THREE.MeshBasicMaterial({
+      color: 0xf47721,
+      transparent: true,
+      opacity: 0,
+      side: THREE.DoubleSide,
+    });
+    const targetHitRing = new THREE.Mesh(
+      new THREE.RingGeometry(0.84, 1.02, 48),
+      targetHitMat
+    );
+    targetHitRing.rotation.x = -Math.PI / 2;
+    targetHitRing.position.set(0, -0.15, 0);
+    endpointGroup.add(targetHitRing);
+
+    // --- 6b. External Attacker Silhouette Outside Perimeter ---
+    const attackerUnit = createAttackerUnit(chassisMat, metalMat);
+    attackerUnit.group.position.set(...ANCHORS.externalAttacker);
+    worldGroup.add(attackerUnit.group);
+
     // External Network Node & Edge Gateway Firewall
     const extNode = new THREE.Group();
     extNode.position.set(...ANCHORS.externalNet);
@@ -596,6 +736,15 @@ export function AcisInfrastructureScene({
     };
 
     const yTrack = 0.07;
+    const cAttackerPath = makeConduit(
+      [
+        [ANCHORS.externalAttacker[0] + 0.35, 0.24, ANCHORS.externalAttacker[2]],
+        [-5.85, 0.22, -0.35],
+        [ANCHORS.externalNet[0], yTrack + 0.02, ANCHORS.externalNet[2]],
+      ],
+      0xf47721,
+      0.026
+    );
     const cAttackIngress = makeConduit(
       [
         [ANCHORS.externalNet[0], yTrack, ANCHORS.externalNet[2]],
@@ -701,6 +850,7 @@ export function AcisInfrastructureScene({
     );
 
     const allConduits = [
+      cAttackerPath,
       cAttackIngress,
       cAttackLateral,
       cSiemLogs,
@@ -732,8 +882,9 @@ export function AcisInfrastructureScene({
       return { conduit, mat, items, speed };
     };
 
-    const pAttackIn = createPackets(cAttackIngress, 0xef4444, 4, 0.65);
-    const pAttackLat = createPackets(cAttackLateral, 0xef4444, 5, 0.45);
+    const pAttackerIn = createPackets(cAttackerPath, 0xf47721, 3, 0.75);
+    const pAttackIn = createPackets(cAttackIngress, 0xf47721, 4, 0.65);
+    const pAttackLat = createPackets(cAttackLateral, 0xf47721, 5, 0.45);
     const pSiem = createPackets(cSiemLogs, 0x38bdf8, 4, 0.55);
     const pSiemTI = createPackets(cSiemToTI, 0x38bdf8, 3, 0.55);
     const pTISwarm = createPackets(cTIToSwarm, 0xf47721, 3, 0.6);
@@ -745,6 +896,7 @@ export function AcisInfrastructureScene({
     const pLearn = createPackets(cLearningLoop, 0x10b981, 5, 0.45);
 
     const allPacketGroups = [
+      pAttackerIn,
       pAttackIn,
       pAttackLat,
       pSiem,
@@ -820,7 +972,7 @@ export function AcisInfrastructureScene({
     const renderFrame = (now: number) => {
       const dt = Math.min(0.05, (now - lastTs) / 1000);
       lastTs = now;
-      if (!reducedMotion && isInViewRef.current) {
+      if (!reducedMotion && isInViewRef.current && isPlayingRef.current) {
         elapsed += dt;
       }
 
@@ -833,7 +985,7 @@ export function AcisInfrastructureScene({
       curYaw += (orbitTargetRef.current.yaw - curYaw) * 0.08;
       curPitch += (orbitTargetRef.current.pitch - curPitch) * 0.08;
 
-      const baseDist = isCompact ? 17.8 : 13.8;
+      const baseDist = isCompact ? 18.8 : 14.5;
       const isoAzimuth = Math.PI * 0.25 + curYaw + (reducedMotion ? 0 : Math.sin(elapsed * 0.25) * 0.03);
       const isoElev = 0.62 + curPitch;
       camera.position.set(
@@ -872,6 +1024,7 @@ export function AcisInfrastructureScene({
         });
       };
 
+      updatePacketGroup(pAttackerIn, attackActive, 1.15);
       updatePacketGroup(pAttackIn, attackActive, 1.1);
       updatePacketGroup(pAttackLat, lateralActive, 1.1);
       updatePacketGroup(pSiem, siemActive, 0.9);
@@ -883,6 +1036,23 @@ export function AcisInfrastructureScene({
       updatePacketGroup(pRedGw, redTeamActive, 1.0);
       updatePacketGroup(pRedEp, redTeamActive, 1.0);
       updatePacketGroup(pLearn, learningActive, 1.1);
+
+      // Attacker unit & Target asset impact pulse
+      attackerUnit.ringMat.emissiveIntensity = attackActive ? 1.15 : 0.25;
+      attackerUnit.visorMat.emissiveIntensity = attackActive ? 1.45 : 0.35;
+      attackerUnit.screenMat.emissiveIntensity = attackActive ? 1.05 : 0.2;
+      if (!reducedMotion) {
+        attackerUnit.group.position.y =
+          ANCHORS.externalAttacker[1] + Math.sin(elapsed * 2.1) * 0.025;
+      }
+
+      const targetImpactActive = p >= 0.07 && p < 0.72;
+      const targetPulse = !reducedMotion ? 0.5 + 0.5 * Math.sin(elapsed * 4.5) : 0.7;
+      targetHitMat.opacity +=
+        ((targetImpactActive ? 0.32 + targetPulse * 0.32 : 0) - targetHitMat.opacity) * 0.14;
+      targetHitRing.scale.setScalar(
+        targetImpactActive ? 0.95 + targetPulse * 0.18 : 0.95
+      );
 
       // Update infrastructure status LEDs (Red alert -> Amber isolation -> Green verified)
       const targetInfraColor = protectedActive
@@ -961,7 +1131,21 @@ export function AcisInfrastructureScene({
         rack.coreMat.emissiveIntensity = isSelected || isStepActive ? 1.35 : 0.65;
       });
 
-      // Project 5 subtle interactive labels onto screen coordinates
+      // Project Attacker label & 5 subtle interactive subsystem labels onto screen coordinates
+      if (attackerLabelRef.current) {
+        tempVec.set(
+          ANCHORS.attackerLabelPos[0],
+          isCompact ? 2.05 : 1.42,
+          ANCHORS.attackerLabelPos[2]
+        );
+        tempVec.project(camera);
+        const rawAx = (tempVec.x * 0.5 + 0.5) * w - (isCompact ? 28 : 0);
+        const rawAy = (-tempVec.y * 0.5 + 0.5) * h - (isCompact ? 12 : 0);
+        const ax = Math.max(52, Math.min(w - 58, rawAx));
+        const ay = Math.max(36, Math.min(h - 38, rawAy));
+        attackerLabelRef.current.style.transform = `translate3d(${ax.toFixed(1)}px, ${ay.toFixed(1)}px, 0) translate(-50%, -100%)`;
+      }
+
       SUBSYSTEM_LIST.forEach((sub) => {
         const el = labelRefs.current[sub.id];
         if (!el) return;
@@ -1010,8 +1194,24 @@ export function AcisInfrastructureScene({
         aria-label="Interactive 3D ACIS Autonomous Cyber Defence Infrastructure showing SIEM, Threat Intelligence, Swarm Intelligence, SOAR, and Red Teaming"
       />
 
-      {/* Subtle Interactive Subsystem Labels */}
+      {/* Subtle Interactive Subsystem & External Attacker Labels */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div
+          ref={attackerLabelRef}
+          className={`pointer-events-none absolute top-0 left-0 will-change-transform rounded-lg border px-2 sm:px-2.5 py-0.5 sm:py-1 text-[9px] sm:text-[10px] font-mono font-semibold uppercase tracking-[0.14em] backdrop-blur-md flex items-center gap-1.5 shadow-lg transition-colors duration-200 ${
+            activeStepNumber <= 7
+              ? "bg-[#1A0E0C]/92 border-[#F47721]/70 text-[#FDBA74]"
+              : "bg-[#0B1220]/80 border-white/15 text-slate-400"
+          }`}
+        >
+          <span
+            className={`w-1.5 h-1.5 rounded-full ${
+              activeStepNumber <= 7 ? "bg-[#F47721]" : "bg-slate-500"
+            }`}
+          />
+          <span className="whitespace-nowrap">ATTACKER</span>
+        </div>
+
         {SUBSYSTEM_LIST.map((sub) => {
           const isStepActive = sub.activeSteps.includes(activeStepNumber);
           const isSelected = selectedSubsystem === sub.id;

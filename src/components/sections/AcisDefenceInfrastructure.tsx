@@ -248,6 +248,7 @@ export function AcisDefenceInfrastructure() {
           activeStepNumber={activeStepNumber}
           resetViewNonce={resetViewNonce}
           reducedMotion={prefersReducedMotion}
+          isPlaying={effectivelyPlaying}
         />
 
         {/* Selected Subsystem Floating Inspector Card */}
