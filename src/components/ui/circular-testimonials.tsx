@@ -13,9 +13,10 @@ import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
 
 export interface Testimonial {
+  headline?: string;
   quote: string;
   name: string;
-  designation: string;
+  designation?: string;
   src: string;
 }
 
@@ -326,22 +327,35 @@ export const CircularTestimonials = ({
               }}
             >
               <h3
-                className="mb-1 font-bold"
+                className={cn(
+                  "font-bold",
+                  activeTestimonial.designation ? "mb-1" : "mb-3 sm:mb-4"
+                )}
                 style={{ color: colorName, fontSize: fontSizeName }}
               >
                 {activeTestimonial.name}
               </h3>
-              <p
-                className="mb-6 sm:mb-8"
-                style={{
-                  color: colorDesignation,
-                  fontSize: fontSizeDesignation,
-                }}
-              >
-                {activeTestimonial.designation}
-              </p>
+              {activeTestimonial.designation && (
+                <p
+                  className="mb-3 sm:mb-4"
+                  style={{
+                    color: colorDesignation,
+                    fontSize: fontSizeDesignation,
+                  }}
+                >
+                  {activeTestimonial.designation}
+                </p>
+              )}
+              {activeTestimonial.headline && (
+                <p
+                  className="mb-3 font-semibold leading-snug"
+                  style={{ color: colorName, fontSize: "clamp(1.05rem, 1.4vw, 1.25rem)" }}
+                >
+                  {activeTestimonial.headline}
+                </p>
+              )}
               <motion.p
-                className="leading-[1.75]"
+                className="leading-[1.6] sm:leading-[1.65]"
                 style={{ color: colorTestimony, fontSize: fontSizeQuote }}
               >
                 {words.map((word, i) =>

@@ -12,10 +12,10 @@ import {
 const TESTIMONIALS: Testimonial[] = [
   {
     quote:
-      "Netcradus has transformed the way we manage cybersecurity. Their proactive SIEM monitoring, robust cloud security, and rapid incident response give us the confidence to protect our customer data and keep our business running securely.",
-    name: "Online Pantry",
-    designation: "Founder, Online Pantry",
-    src: "/images/testimonials/online-pantry.jpg",
+      "Working with Netcradus has given us greater confidence in our digital security. Their team has been supportive, quick to address our concerns, and proactive in helping us protect our systems and business data.",
+    name: "Vastraalane",
+    designation: "Founder, Vastraalane",
+    src: "/images/testimonials/vastraalane.jpg",
   },
   {
     quote:
@@ -24,21 +24,12 @@ const TESTIMONIALS: Testimonial[] = [
     designation: "Founder, CyberHaxs",
     src: "/images/testimonials/cyberhaxs.jpg",
   },
-  // Editable placeholder — replace with verified Sawariya Dairy testimonial when available
   {
     quote:
-      "Client testimonial description for Sawariya Dairy will be updated here once confirmed by the partner team.",
-    name: "Sawariya Dairy",
-    designation: "Client / Business Partner",
-    src: "/images/testimonials/sawariya-dairy.jpg",
-  },
-  // Editable placeholder — replace with verified Richik Ayurveda testimonial when available
-  {
-    quote:
-      "Client testimonial description for Richik Ayurveda will be updated here once confirmed by the partner team.",
-    name: "Richik Ayurveda",
-    designation: "Client / Business Partner",
-    src: "/images/testimonials/richik-ayurveda.jpg",
+      "Netcradus has transformed the way we manage cybersecurity. Their proactive SIEM monitoring, robust cloud security, and rapid incident response give us the confidence to protect our customer data and keep our business running securely.",
+    name: "Online Pantry",
+    designation: "Founder, Online Pantry",
+    src: "/images/testimonials/online-pantry.jpg",
   },
   {
     quote:
@@ -49,24 +40,15 @@ const TESTIMONIALS: Testimonial[] = [
   },
   {
     quote:
-      "Netcradus has been a reliable technology and cybersecurity partner for Well Ayurveda. Their proactive security solutions, expert guidance, and responsive support have helped us strengthen our digital infrastructure and operate with greater confidence.",
-    name: "Well Ayurveda",
-    designation: "Founder, Well Ayurveda",
-    src: "/images/testimonials/well-ayurveda.jpg",
-  },
-  {
-    quote:
-      "Working with Netcradus has given us greater confidence in our digital security. Their team has been supportive, quick to address our concerns, and proactive in helping us protect our systems and business data.",
-    name: "Vastraalane",
-    designation: "Founder, Vastraalane",
-    src: "/images/testimonials/vastraalane.jpg",
-  },
-  {
-    quote:
-      "As our operations grew online, keeping customer orders and daily records safe became a real priority. The Netcradus team stepped in like an extension of our own—clear, approachable, and always watching out for our systems so we can focus on serving our customers.",
+      "Working with Netcradus has been a great experience. Their professional approach, technical expertise and commitment to understanding our business requirements have made a positive difference. We appreciate their support and dedication towards delivering reliable digital solutions.",
     name: "Sawariya Dairy",
-    designation: "Founder, Sawariya Dairy",
-    src: "/images/testimonials/sawariya.jpg",
+    src: "/images/testimonials/sawariya-dairy.jpg",
+  },
+  {
+    quote:
+      "Our association with Netcradus has been a positive experience. Their team demonstrates a strong understanding of technology, professionalism and attention to detail. We value their collaborative approach and commitment to helping businesses build a stronger digital presence.",
+    name: "Richik Ayurveda",
+    src: "/images/testimonials/richik-ayurveda.jpg",
   },
 ];
 

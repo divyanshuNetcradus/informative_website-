@@ -1,33 +1,34 @@
 import type { Metadata } from "next";
+import { NetcradThemeProvider } from "@/components/sections/netcrad/NetcradThemeContext";
 import { NetcradHero } from "@/components/sections/netcrad/NetcradHero";
-import { NetcradAboutAndWorkflow } from "@/components/sections/netcrad/NetcradAboutAndWorkflow";
-import { NetcradVulnerabilityShowcase } from "@/components/sections/netcrad/NetcradVulnerabilityShowcase";
-import { NetcradRiskAndReports } from "@/components/sections/netcrad/NetcradRiskAndReports";
-import { NetcradCapabilitiesAndCta } from "@/components/sections/netcrad/NetcradCapabilitiesAndCta";
+import { NetcradAboutSection } from "@/components/sections/netcrad/NetcradAboutSection";
+import { NetcradThreatDiagram } from "@/components/sections/netcrad/NetcradThreatDiagram";
+import { NetcradVulnerabilityIntel } from "@/components/sections/netcrad/NetcradVulnerabilityIntel";
+import { NetcradReportingAndCta } from "@/components/sections/netcrad/NetcradReportingAndCta";
 
 export const metadata: Metadata = {
   title: "NETCRAD | Intelligent Security Audit — Netcradus",
   description:
-    "Identify vulnerabilities, uncover security gaps and strengthen your digital assets with intelligent security auditing.",
+    "NETCRAD continuously discovers vulnerabilities, analyzes security risks, and helps organizations strengthen their digital infrastructure.",
 };
 
 export default function NetcradProductPage() {
   return (
-    <div className="flex flex-col bg-black text-white">
-      {/* 1. Cinematic Hero */}
+    <NetcradThemeProvider>
+      {/* A. Hero + 3D Cybersecurity Infrastructure Visualization */}
       <NetcradHero />
 
-      {/* 2. About NETCRAD & 3. How NETCRAD Works */}
-      <NetcradAboutAndWorkflow />
+      {/* B. About NETCRAD & C. How NETCRAD Works (Discover -> Scan -> Analyze -> Report -> Resolve) */}
+      <NetcradAboutSection />
 
-      {/* 4. Interactive Vulnerability Detection Showcase */}
-      <NetcradVulnerabilityShowcase />
+      {/* D. Interactive Live Threat Visualization (Simulated Demo Workflow) */}
+      <NetcradThreatDiagram />
 
-      {/* 5. Vulnerability Severity & Risk Assessment & 6. Audit Reports & Remediation */}
-      <NetcradRiskAndReports />
+      {/* E. Vulnerability Intelligence & F. Security Capabilities */}
+      <NetcradVulnerabilityIntel />
 
-      {/* 7. Key Product Capabilities & 8. Final Call to Action */}
-      <NetcradCapabilitiesAndCta />
-    </div>
+      {/* G. Reporting and Remediation & H. Final CTA */}
+      <NetcradReportingAndCta />
+    </NetcradThemeProvider>
   );
 }
