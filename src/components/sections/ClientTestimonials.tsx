@@ -38,6 +38,20 @@ const TESTIMONIALS: Testimonial[] = [
     designation: "Founder, Well Ayurveda",
     src: "/images/testimonials/well-ayurveda.jpg",
   },
+  {
+    quote:
+      "Working with Netcradus has given us greater confidence in our digital security. Their team has been supportive, quick to address our concerns, and proactive in helping us protect our systems and business data.",
+    name: "Vastraalane",
+    designation: "Founder, Vastraalane",
+    src: "/images/testimonials/vastraalane.jpg",
+  },
+  {
+    quote:
+      "As our operations grew online, keeping customer orders and daily records safe became a real priority. The Netcradus team stepped in like an extension of our own—clear, approachable, and always watching out for our systems so we can focus on serving our customers.",
+    name: "Sawariya Dairy",
+    designation: "Founder, Sawariya Dairy",
+    src: "/images/testimonials/sawariya.jpg",
+  },
 ];
 
 export function ClientTestimonials() {

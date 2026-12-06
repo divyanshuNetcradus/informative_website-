@@ -117,6 +117,13 @@ const PARTNERS: Partner[] = [
     maxHeightClass: "max-h-9 sm:max-h-10",
     extraImgClass: "mix-blend-multiply",
   },
+  {
+    id: "whizhack",
+    name: "WhizHack",
+    logo: "/images/partners/whizhack.png",
+    category: "Cybersecurity & Threat Defense",
+    maxHeightClass: "max-h-14 sm:max-h-16",
+  },
 ];
 
 function PartnerCard({ partner }: { partner: Partner }) {
