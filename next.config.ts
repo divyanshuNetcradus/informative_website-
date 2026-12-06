@@ -13,6 +13,8 @@ const nextConfig: NextConfig = {
     cpus: 1,
     workerThreads: false,
     staticGenerationMaxConcurrency: 1,
+    turbopackFileSystemCacheForDev: false,
+    turbopackMemoryEviction: false,
   },
   async rewrites() {
     return [

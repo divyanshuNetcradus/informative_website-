@@ -24,6 +24,22 @@ const TESTIMONIALS: Testimonial[] = [
     designation: "Founder, CyberHaxs",
     src: "/images/testimonials/cyberhaxs.jpg",
   },
+  // Editable placeholder — replace with verified Sawariya Dairy testimonial when available
+  {
+    quote:
+      "Client testimonial description for Sawariya Dairy will be updated here once confirmed by the partner team.",
+    name: "Sawariya Dairy",
+    designation: "Client / Business Partner",
+    src: "/images/testimonials/sawariya-dairy.jpg",
+  },
+  // Editable placeholder — replace with verified Richik Ayurveda testimonial when available
+  {
+    quote:
+      "Client testimonial description for Richik Ayurveda will be updated here once confirmed by the partner team.",
+    name: "Richik Ayurveda",
+    designation: "Client / Business Partner",
+    src: "/images/testimonials/richik-ayurveda.jpg",
+  },
   {
     quote:
       "Netcradus strengthened our cybersecurity with 24/7 SOC monitoring, proactive threat detection, and continuous vulnerability management. Their expert team delivers reliable, enterprise-grade protection with exceptional responsiveness.",
