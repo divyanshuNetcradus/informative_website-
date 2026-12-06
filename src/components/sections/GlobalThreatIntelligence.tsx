@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { MapPin, Plane, ShieldCheck, Globe2, Activity } from "lucide-react";
+import { CountryFlag } from "@/components/common/CountryFlag";
 import { useLenis } from "@/components/animations/SmoothScroll";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { registerGsapPlugins } from "@/lib/animations";
@@ -51,7 +52,7 @@ function OfficeInfoPanel({
   footerNote?: string;
 }) {
   return (
-    <div className="rounded-2xl border border-[#D4CDBE] bg-[#FFFFFF]/95 p-3.5 sm:p-4 lg:p-5 shadow-[0_12px_32px_rgba(23,23,23,0.06)] space-y-2.5 sm:space-y-3 w-full max-w-[400px]">
+    <div className="rounded-2xl border border-[#D4CDBE] bg-[#FFFFFF]/95 p-3.5 sm:p-4 lg:p-[18px] shadow-[0_12px_32px_rgba(23,23,23,0.06)] space-y-2 sm:space-y-2.5 w-full max-w-[400px]">
       <div className="flex items-center justify-between gap-2 flex-wrap">
         <div className="inline-flex items-center gap-2 text-[10px] font-mono font-semibold tracking-[0.16em] uppercase text-[#F47721]">
           <span className="w-2 h-2 rounded-full bg-[#F47721]" />
@@ -70,22 +71,29 @@ function OfficeInfoPanel({
           </span>
         </div>
 
-        <div className="flex items-start gap-2 text-xs text-[#4E4A45] leading-snug pt-0.5">
-          <MapPin className="w-3.5 h-3.5 text-[#F47721] shrink-0 mt-0.5" aria-hidden="true" />
-          <address className="not-italic">
-            {office.addressLines.map((line, i) => (
-              <span key={i} className="block">
-                {line}
-              </span>
-            ))}
-          </address>
+        <div className="flex items-center justify-between gap-3 pt-0.5">
+          <div className="flex items-start gap-2 text-xs text-[#4E4A45] leading-snug">
+            <MapPin className="w-3.5 h-3.5 text-[#F47721] shrink-0 mt-0.5" aria-hidden="true" />
+            <address className="not-italic">
+              {office.addressLines.map((line, i) => (
+                <span key={i} className="block">
+                  {line}
+                </span>
+              ))}
+            </address>
+          </div>
+
+          <CountryFlag
+            country={office.id}
+            className="w-[72px] h-[48px] sm:w-[80px] sm:h-[53px] rounded-md border border-[#D4CDBE] shadow-[0_4px_12px_rgba(23,23,23,0.08)] shrink-0"
+          />
         </div>
       </div>
 
       {office.highlightProduct && (
-        <div className="px-3 py-1.5 sm:py-2 rounded-lg bg-[#F5F1E8] border border-[#E0D9CB] flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-[#F47721] shrink-0" aria-hidden="true" />
-          <span className="text-[11px] sm:text-xs font-semibold text-[#171717]">
+        <div className="px-2.5 py-1.5 rounded-lg bg-[#F5F1E8] border border-[#E0D9CB] flex items-center gap-2">
+          <ShieldCheck className="w-3.5 h-3.5 text-[#F47721] shrink-0" aria-hidden="true" />
+          <span className="text-[11px] sm:text-xs font-semibold text-[#171717] leading-tight">
             {office.highlightProduct}
           </span>
         </div>
@@ -341,7 +349,7 @@ export function GlobalThreatIntelligence() {
         {/* ── Main Two-Column Grid (Desktop/Tablet: Left Text + Right Globe; Mobile: Globe Top + Text Bottom) ── */}
         <div className="flex-1 min-h-0 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 md:gap-8 lg:gap-10 items-center py-2">
           {/* ── LEFT COLUMN: Scroll-Synchronized Editorial Content & Location Card ── */}
-          <div className="order-2 md:order-1 md:col-span-5 flex flex-col justify-center min-w-0 z-20">
+          <div className="order-2 md:order-1 md:col-span-5 flex flex-col justify-center min-w-0 max-h-full overflow-y-auto no-scrollbar z-20 py-1">
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentScene.id}
@@ -349,7 +357,7 @@ export function GlobalThreatIntelligence() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -12 }}
                 transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
-                className="space-y-2.5 sm:space-y-4 lg:space-y-5"
+                className="space-y-2 sm:space-y-2.5 lg:space-y-3"
               >
                 {/* Eyebrow */}
                 <div className="inline-flex items-center gap-2 text-[10px] sm:text-[11px] font-mono tracking-[0.22em] uppercase text-[#6B665E]">
@@ -358,18 +366,18 @@ export function GlobalThreatIntelligence() {
                 </div>
 
                 {/* Heading */}
-                <h2 className="text-lg sm:text-2xl lg:text-[32px] xl:text-[36px] font-bold tracking-tight text-[#171717] leading-[1.08]">
+                <h2 className="text-lg sm:text-2xl lg:text-[28px] xl:text-[32px] font-bold tracking-tight text-[#171717] leading-[1.08]">
                   <span className="block">{currentScene.headlineLine1}</span>
                   <span className="block text-[#F47721]">{currentScene.headlineLine2}</span>
                 </h2>
 
                 {/* Description */}
-                <p className="text-xs sm:text-sm lg:text-[15px] text-[#5C5852] leading-relaxed max-w-md">
+                <p className="text-xs sm:text-sm lg:text-[14.5px] text-[#5C5852] leading-relaxed max-w-md">
                   {currentScene.subcopy}
                 </p>
 
                 {/* Step-Specific Location / Telemetry Card */}
-                <div className="pt-0.5 sm:pt-1">
+                <div className="pt-0.5">
                   {activeSceneIndex === 0 && <GlobalMeshSummaryCard />}
                   {activeSceneIndex === 1 && (
                     <OfficeInfoPanel
@@ -390,7 +398,6 @@ export function GlobalThreatIntelligence() {
                     <OfficeInfoPanel
                       office={NETCRADUS_OFFICES.usa}
                       badgeText="United States"
-                      footerNote="Unified Mesh: USA · UK · India"
                     />
                   )}
                   {activeSceneIndex === 5 && <ProtectionSummaryPanel />}
@@ -422,7 +429,7 @@ export function GlobalThreatIntelligence() {
         </div>
 
         {/* ── Bottom Horizontal Scene Timeline / Step Navigation ── */}
-        <div className="relative z-20 shrink-0 px-4 sm:px-8 lg:px-12 pt-1">
+        <div className="relative z-30 shrink-0 bg-[#F5F1E8] px-4 sm:px-8 lg:px-12 pt-1">
           <div className="max-w-7xl mx-auto w-full space-y-2">
             <div className="w-full h-[1px] bg-[#D8D1C3] relative overflow-hidden">
               <div

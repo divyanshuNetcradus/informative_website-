@@ -6,14 +6,21 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const validatedData = contactFormSchema.parse(body);
 
+    const fullPhone = validatedData.phone.startsWith("+")
+      ? validatedData.phone
+      : `${validatedData.countryCode} ${validatedData.phone}`;
+
     // In production, integrate email service (SendGrid, Resend, Nodemailer) or CRM here.
     return NextResponse.json(
       {
         success: true,
         message: "Message received successfully.",
         data: {
-          name: validatedData.name,
+          name: `${validatedData.firstName} ${validatedData.lastName}`,
           email: validatedData.email,
+          phone: fullPhone,
+          company: validatedData.company,
+          enquiryType: validatedData.enquiryType,
         },
       },
       { status: 200 }
