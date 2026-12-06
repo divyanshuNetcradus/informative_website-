@@ -4,6 +4,7 @@ import { HeadingReveal } from "@/components/animations/HeadingReveal";
 import { StaggerContainer, StaggerItem } from "@/components/animations/StaggerCards";
 import { Shield, Cpu, Lock } from "lucide-react";
 import { AboutScrollHero } from "@/components/sections/AboutScrollHero";
+import { AboutMissionVision } from "@/components/sections/AboutMissionVision";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -38,7 +39,10 @@ export default function AboutPage() {
       {/* 1. Scroll-Minimizing Video Hero */}
       <AboutScrollHero />
 
-      {/* 2. Core Engineering Pillars */}
+      {/* 2. Mission & Vision */}
+      <AboutMissionVision />
+
+      {/* 3. Core Engineering Pillars */}
       <div
         id="about-pillars"
         className="border-t border-[#E3E7EC] bg-white"
