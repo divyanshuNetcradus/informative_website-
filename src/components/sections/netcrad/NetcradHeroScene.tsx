@@ -387,18 +387,23 @@ export function NetcradHeroScene({
     });
     ro.observe(container);
 
-    const clock = new THREE.Clock();
     let rafId = 0;
+    let lastTime = performance.now();
+    let elapsed = 0;
 
     // Render initial static frame immediately (covers reduced-motion users cleanly)
     renderer.render(scene, camera);
 
-    const tick = () => {
+    const tick = (now: number) => {
       rafId = requestAnimationFrame(tick);
-      if (reducedMotion || !isInView) return;
+      if (reducedMotion || !isInView) {
+        lastTime = now;
+        return;
+      }
 
-      const dt = Math.min(clock.getDelta(), 0.05);
-      const elapsed = clock.elapsedTime;
+      const dt = Math.min(Math.max(0, (now - lastTime) / 1000), 0.05);
+      lastTime = now;
+      elapsed += dt;
 
       // Gentle cinematic camera drift + subtle pointer parallax
       ptr.x += (ptr.tx - ptr.x) * 0.045;

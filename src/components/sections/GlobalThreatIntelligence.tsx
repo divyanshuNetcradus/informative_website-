@@ -265,6 +265,36 @@ export function GlobalThreatIntelligence() {
 
   const [activeSceneIndex, setActiveSceneIndex] = useState(0);
   const [flightPct, setFlightPct] = useState(0);
+  const [shouldMountGlobe, setShouldMountGlobe] = useState(false);
+
+  // Defer WebGL globe initialization until section approaches viewport
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || shouldMountGlobe) return;
+
+    if (typeof window !== "undefined" && window.location.hash === "#global-threat-intelligence") {
+      const raf = requestAnimationFrame(() => setShouldMountGlobe(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    if (typeof IntersectionObserver === "undefined") {
+      const raf = requestAnimationFrame(() => setShouldMountGlobe(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    const preMountObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldMountGlobe(true);
+          preMountObserver.disconnect();
+        }
+      },
+      { rootMargin: "900px 0px" }
+    );
+    preMountObserver.observe(el);
+
+    return () => preMountObserver.disconnect();
+  }, [shouldMountGlobe]);
 
   // GSAP + ScrollTrigger synchronization with clean teardown
   useEffect(() => {
@@ -276,11 +306,11 @@ export function GlobalThreatIntelligence() {
     const observer =
       typeof IntersectionObserver !== "undefined"
         ? new IntersectionObserver(
-            ([entry]) => {
-              isInViewRef.current = entry.isIntersecting;
-            },
-            { threshold: 0.02 }
-          )
+          ([entry]) => {
+            isInViewRef.current = entry.isIntersecting;
+          },
+          { threshold: 0.02 }
+        )
         : null;
     if (observer) observer.observe(triggerEl);
 
@@ -307,10 +337,19 @@ export function GlobalThreatIntelligence() {
       });
     }, containerRef);
 
-    const handleResize = () => ScrollTrigger.refresh();
+    let resizeTimer: ReturnType<typeof setTimeout> | null = null;
+    const handleResize = () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        if (ScrollTrigger.getAll().length > 0) {
+          ScrollTrigger.refresh();
+        }
+      }, 160);
+    };
     window.addEventListener("resize", handleResize);
 
     return () => {
+      if (resizeTimer) clearTimeout(resizeTimer);
       window.removeEventListener("resize", handleResize);
       if (observer) observer.disconnect();
       ctx.revert();
@@ -319,6 +358,7 @@ export function GlobalThreatIntelligence() {
 
   const handleJumpToScene = (progressTarget: number) => {
     if (!containerRef.current) return;
+    setShouldMountGlobe(true);
     const rect = containerRef.current.getBoundingClientRect();
     const docTop = window.scrollY + rect.top;
     const scrollable = containerRef.current.offsetHeight - window.innerHeight;
@@ -423,7 +463,13 @@ export function GlobalThreatIntelligence() {
             </div>
 
             <div className="w-full h-full">
-              <GlobeScene progressRef={progressRef} isInViewRef={isInViewRef} />
+              {shouldMountGlobe ? (
+                <GlobeScene progressRef={progressRef} isInViewRef={isInViewRef} />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center">
+                  <div className="w-56 h-56 sm:w-72 sm:h-72 rounded-full bg-[#17191D]/10 border border-[#D4CDBE] animate-pulse" />
+                </div>
+              )}
             </div>
           </div>
         </div>

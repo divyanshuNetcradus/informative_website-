@@ -88,6 +88,9 @@ export function CustomCursor() {
         isHovered = nextHovered;
       }
       updateRingVisual();
+      if (!rafId) {
+        rafId = requestAnimationFrame(render);
+      }
     };
 
     const onMouseDown = () => {
@@ -105,8 +108,19 @@ export function CustomCursor() {
 
     const render = () => {
       const ease = 0.18;
-      ringX += (mouseX - ringX) * ease;
-      ringY += (mouseY - ringY) * ease;
+      const dx = mouseX - ringX;
+      const dy = mouseY - ringY;
+      if (Math.abs(dx) < 0.05 && Math.abs(dy) < 0.05) {
+        ringX = mouseX;
+        ringY = mouseY;
+        if (ringRef.current) {
+          ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+        }
+        rafId = 0;
+        return;
+      }
+      ringX += dx * ease;
+      ringY += dy * ease;
       if (ringRef.current) {
         ringRef.current.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
       }

@@ -77,9 +77,33 @@ export function AcisDefenceInfrastructure() {
   const [activeStepNumber, setActiveStepNumber] = useState<number>(1);
   const [selectedSubsystem, setSelectedSubsystem] = useState<AcisSubsystemId | null>(null);
   const [resetViewNonce, setResetViewNonce] = useState<number>(0);
+  const [shouldMountScene, setShouldMountScene] = useState<boolean>(false);
 
   // Sync reduced motion preference cleanly
   const effectivelyPlaying = isPlaying && !prefersReducedMotion;
+
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el || shouldMountScene) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      const raf = requestAnimationFrame(() => setShouldMountScene(true));
+      return () => cancelAnimationFrame(raf);
+    }
+
+    const mountObserver = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setShouldMountScene(true);
+          mountObserver.disconnect();
+        }
+      },
+      { rootMargin: "100px 0px" }
+    );
+    mountObserver.observe(el);
+
+    return () => mountObserver.disconnect();
+  }, [shouldMountScene]);
 
   useEffect(() => {
     const el = containerRef.current;
@@ -240,16 +264,22 @@ export function AcisDefenceInfrastructure() {
 
       {/* ── Center 3D Viewport ── */}
       <div className="relative min-h-[360px] flex-1">
-        <AcisInfrastructureScene
-          simProgressRef={simProgressRef}
-          isInViewRef={isInViewRef}
-          selectedSubsystem={selectedSubsystem}
-          onSelectSubsystem={setSelectedSubsystem}
-          activeStepNumber={activeStepNumber}
-          resetViewNonce={resetViewNonce}
-          reducedMotion={prefersReducedMotion}
-          isPlaying={effectivelyPlaying}
-        />
+        {shouldMountScene ? (
+          <AcisInfrastructureScene
+            simProgressRef={simProgressRef}
+            isInViewRef={isInViewRef}
+            selectedSubsystem={selectedSubsystem}
+            onSelectSubsystem={setSelectedSubsystem}
+            activeStepNumber={activeStepNumber}
+            resetViewNonce={resetViewNonce}
+            reducedMotion={prefersReducedMotion}
+            isPlaying={effectivelyPlaying}
+          />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center bg-[#080D18]">
+            <div className="h-12 w-12 rounded-full border-2 border-[#F47721]/30 border-t-[#F47721] animate-spin" />
+          </div>
+        )}
 
         {/* Selected Subsystem Floating Inspector Card */}
         {selectedSubsystemInfo && (

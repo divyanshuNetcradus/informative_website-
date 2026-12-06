@@ -94,7 +94,6 @@ export function OurSecurityEcosystem() {
                 alt="Cybersecurity analysts monitoring enterprise systems inside a modern Netcradus Security Operations Centre"
                 fill
                 sizes="(max-width: 1024px) 100vw, 58vw"
-                priority
                 className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
               />
             </div>

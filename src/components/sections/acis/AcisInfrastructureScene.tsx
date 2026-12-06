@@ -969,9 +969,18 @@ export function AcisInfrastructureScene({
     const colOrange = new THREE.Color(0xf47721);
     const colGreen = new THREE.Color(0x10b981);
 
+    let hasRenderedInitial = false;
+
     const renderFrame = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTs) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (now - lastTs) / 1000));
       lastTs = now;
+
+      if (hasRenderedInitial && !isInViewRef.current && !dragging) {
+        rafId = requestAnimationFrame(renderFrame);
+        return;
+      }
+      hasRenderedInitial = true;
+
       if (!reducedMotion && isInViewRef.current && isPlayingRef.current) {
         elapsed += dt;
       }

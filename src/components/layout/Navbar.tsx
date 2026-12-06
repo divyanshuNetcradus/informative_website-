@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useSyncExternalStore } from "react";
@@ -9,14 +10,21 @@ import { BrandLogo } from "@/components/common/BrandLogo";
 import { Button } from "@/components/common/Button";
 import { useReducedMotion } from "@/hooks/useReducedMotion";
 import { cn } from "@/lib/utils";
-import { ProductsMegaMenu } from "./ProductsMegaMenu";
 import { ECOSYSTEM_PRODUCTS } from "./productsMenuData";
-import { SolutionsMegaMenu } from "./SolutionsMegaMenu";
 import {
   CORE_SECURITY_SERVICES,
   SPECIALIZED_SOLUTIONS,
 } from "./solutionsMenuData";
 import { Solution3DIcon } from "./Solution3DIcon";
+
+const ProductsMegaMenu = dynamic(
+  () => import("./ProductsMegaMenu").then((m) => m.ProductsMegaMenu),
+  { ssr: false }
+);
+const SolutionsMegaMenu = dynamic(
+  () => import("./SolutionsMegaMenu").then((m) => m.SolutionsMegaMenu),
+  { ssr: false }
+);
 
 const navigationItems = [
   { name: "Products", href: "/products", megaMenu: "products" as const },
@@ -42,6 +50,8 @@ export function Navbar() {
     path: string;
     menu: "products" | "solutions" | null;
   }>({ path: pathname, menu: null });
+  const [productsMenuLoaded, setProductsMenuLoaded] = useState(false);
+  const [solutionsMenuLoaded, setSolutionsMenuLoaded] = useState(false);
   const [selectedProductId, setSelectedProductId] = useState("acis");
   const [selectedSolutionId, setSelectedSolutionId] = useState("cybersecurity");
   const shouldReduceMotion = useReducedMotion();
@@ -64,7 +74,20 @@ export function Navbar() {
     setMobileOpenPath(open ? pathname : null);
   };
 
+  const preloadMegaMenu = (menu: "products" | "solutions") => {
+    if (menu === "products") {
+      if (!productsMenuLoaded) {
+        void import("./ProductsMegaMenu");
+        setProductsMenuLoaded(true);
+      }
+    } else if (!solutionsMenuLoaded) {
+      void import("./SolutionsMegaMenu");
+      setSolutionsMenuLoaded(true);
+    }
+  };
+
   const toggleMegaMenu = (menu: "products" | "solutions") => {
+    preloadMegaMenu(menu);
     setOpenMegaMenu((prev) => ({
       path: pathname,
       menu: prev.path === pathname && prev.menu === menu ? null : menu,
@@ -131,6 +154,8 @@ export function Navbar() {
                     <button
                       key={item.name}
                       type="button"
+                      onMouseEnter={() => preloadMegaMenu(menuType)}
+                      onFocus={() => preloadMegaMenu(menuType)}
                       onClick={() => toggleMegaMenu(menuType)}
                       aria-expanded={isMenuOpen}
                       aria-haspopup="dialog"
@@ -371,22 +396,26 @@ export function Navbar() {
       </motion.header>
 
       {/* Desktop Products Mega Menu */}
-      <ProductsMegaMenu
-        isOpen={productsOpen}
-        selectedId={selectedProductId}
-        onSelect={setSelectedProductId}
-        onClose={closeMegaMenus}
-        reducedMotion={Boolean(shouldReduceMotion)}
-      />
+      {(productsMenuLoaded || productsOpen) && (
+        <ProductsMegaMenu
+          isOpen={productsOpen}
+          selectedId={selectedProductId}
+          onSelect={setSelectedProductId}
+          onClose={closeMegaMenus}
+          reducedMotion={Boolean(shouldReduceMotion)}
+        />
+      )}
 
       {/* Desktop Solutions Mega Menu */}
-      <SolutionsMegaMenu
-        isOpen={solutionsOpen}
-        selectedId={selectedSolutionId}
-        onSelect={setSelectedSolutionId}
-        onClose={closeMegaMenus}
-        reducedMotion={Boolean(shouldReduceMotion)}
-      />
+      {(solutionsMenuLoaded || solutionsOpen) && (
+        <SolutionsMegaMenu
+          isOpen={solutionsOpen}
+          selectedId={selectedSolutionId}
+          onSelect={setSelectedSolutionId}
+          onClose={closeMegaMenus}
+          reducedMotion={Boolean(shouldReduceMotion)}
+        />
+      )}
     </>
   );
 }

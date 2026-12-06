@@ -572,10 +572,17 @@ export function GlobeScene({
     let lastTime = performance.now();
     let elapsed = 0;
     const upVec = new THREE.Vector3(0, 1, 0);
+    let hasRenderedInitial = false;
 
     const renderFrame = (now: number) => {
-      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      const dt = Math.max(0, Math.min(0.05, (now - lastTime) / 1000));
       lastTime = now;
+
+      if (hasRenderedInitial && !isInViewRef.current) {
+        rafId = requestAnimationFrame(renderFrame);
+        return;
+      }
+      hasRenderedInitial = true;
 
       if (!reducedMotion && isInViewRef.current) {
         elapsed += dt;

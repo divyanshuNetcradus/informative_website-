@@ -92,28 +92,42 @@ export default function SmoothScroll({
     };
 
     // Debounced ScrollTrigger refresh on layout or font changes
-    let refreshRaf = 0;
+    let refreshTimer: ReturnType<typeof setTimeout> | null = null;
+    let lastBodyHeight = document.body.scrollHeight;
     const scheduleRefresh = () => {
-      if (refreshRaf) cancelAnimationFrame(refreshRaf);
-      refreshRaf = requestAnimationFrame(() => {
-        ScrollTrigger.refresh();
-      });
+      if (refreshTimer) clearTimeout(refreshTimer);
+      refreshTimer = setTimeout(() => {
+        refreshTimer = null;
+        if (ScrollTrigger.getAll().length > 0) {
+          ScrollTrigger.refresh();
+        }
+      }, 180);
     };
 
     const resizeObserver =
       typeof ResizeObserver !== "undefined"
-        ? new ResizeObserver(scheduleRefresh)
+        ? new ResizeObserver(() => {
+            if (ScrollTrigger.getAll().length === 0) return;
+            const nextHeight = document.body.scrollHeight;
+            if (Math.abs(nextHeight - lastBodyHeight) < 4) return;
+            lastBodyHeight = nextHeight;
+            scheduleRefresh();
+          })
         : null;
     if (resizeObserver) {
       resizeObserver.observe(document.body);
     }
 
-    document.fonts?.ready.then(scheduleRefresh).catch(() => {});
+    document.fonts?.ready
+      .then(() => {
+        if (ScrollTrigger.getAll().length > 0) scheduleRefresh();
+      })
+      .catch(() => {});
     document.addEventListener("click", handleAnchorClick);
     window.addEventListener("resize", scheduleRefresh);
 
     return () => {
-      if (refreshRaf) cancelAnimationFrame(refreshRaf);
+      if (refreshTimer) clearTimeout(refreshTimer);
       if (resizeObserver) resizeObserver.disconnect();
       document.removeEventListener("click", handleAnchorClick);
       window.removeEventListener("resize", scheduleRefresh);
@@ -148,8 +162,10 @@ export default function SmoothScroll({
     }
 
     const timer = setTimeout(() => {
-      ScrollTrigger.refresh();
-    }, 150);
+      if (ScrollTrigger.getAll().length > 0) {
+        ScrollTrigger.refresh();
+      }
+    }, 180);
     return () => clearTimeout(timer);
   }, [pathname]);
 
