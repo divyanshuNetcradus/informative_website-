@@ -385,7 +385,7 @@ export function GlobalThreatIntelligence() {
       className="relative w-full h-[500vh] md:h-[600vh] bg-[#F5F1E8] border-t border-[#E0D9CB]"
     >
       {/* Sticky Full-Viewport 2-Column Storytelling Stage */}
-      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#F5F1E8] text-[#171717] flex flex-col justify-between pt-20 pb-3 sm:pb-4">
+      <div className="sticky top-0 h-[100dvh] w-full overflow-hidden bg-[#F5F1E8] text-[#171717] flex flex-col justify-between pt-20 pb-12 sm:pb-14">
         {/* ── Main Two-Column Grid (Desktop/Tablet: Left Text + Right Globe; Mobile: Globe Top + Text Bottom) ── */}
         <div className="flex-1 min-h-0 max-w-7xl mx-auto w-full px-4 sm:px-8 lg:px-12 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 md:gap-8 lg:gap-10 items-center py-2">
           {/* ── LEFT COLUMN: Scroll-Synchronized Editorial Content & Location Card ── */}

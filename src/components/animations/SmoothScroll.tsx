@@ -156,12 +156,18 @@ export default function SmoothScroll({
     }
 
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(0, { immediate: true });
-    } else if (typeof window !== "undefined") {
-      window.scrollTo(0, 0);
+      lenisRef.current.stop();
+      lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      lenisRef.current.start();
+    }
+    if (typeof window !== "undefined") {
+      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
     }
 
     const timer = setTimeout(() => {
+      if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      }
       if (ScrollTrigger.getAll().length > 0) {
         ScrollTrigger.refresh();
       }

@@ -26,17 +26,20 @@ function SolutionNavCard({
   item,
   isActive,
   onSelect,
+  onClose,
 }: {
   item: SolutionMenuItem;
   isActive: boolean;
   onSelect: (id: string) => void;
+  onClose: () => void;
 }) {
   return (
-    <button
-      type="button"
+    <Link
+      href={item.href}
+      onMouseEnter={() => onSelect(item.id)}
       onFocus={() => onSelect(item.id)}
-      onClick={() => onSelect(item.id)}
-      aria-pressed={isActive}
+      onClick={onClose}
+      aria-current={isActive ? "true" : undefined}
       className={cn(
         "group relative w-full rounded-xl px-3.5 py-3 text-left flex items-center justify-between gap-3 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7700]",
         isActive
@@ -83,7 +86,7 @@ function SolutionNavCard({
         )}
         aria-hidden="true"
       />
-    </button>
+    </Link>
   );
 }
 
@@ -177,6 +180,7 @@ export function SolutionsMegaMenu({
                           item={item}
                           isActive={item.id === activeSolution.id}
                           onSelect={onSelect}
+                          onClose={onClose}
                         />
                       ))}
                     </div>
@@ -194,6 +198,7 @@ export function SolutionsMegaMenu({
                           item={item}
                           isActive={item.id === activeSolution.id}
                           onSelect={onSelect}
+                          onClose={onClose}
                         />
                       ))}
                     </div>

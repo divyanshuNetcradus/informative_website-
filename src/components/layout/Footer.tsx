@@ -7,11 +7,11 @@ import { MapPin } from "lucide-react";
 
 const productEcosystemLinks = [
   { name: "ACIS Platform", href: "/products/acis" },
-  { name: "Net XDR", href: "/products/net-xdr" },
+  { name: "Net XDR", href: "/products/xdr" },
   { name: "Net CRM", href: "/products/crm" },
   { name: "Net VPN", href: "/products/vpn" },
   { name: "Netcradus Central", href: "/products/netcradus-central" },
-  { name: "Netcrad Audit Tool", href: "/products/netcrad-audit-tool" },
+  { name: "Netcrad Audit Tool", href: "/products/netcrad" },
 ];
 
 const solutionsLinks = [
@@ -21,22 +21,22 @@ const solutionsLinks = [
   { name: "Network Security", href: "/solutions/network-security" },
   { name: "AI Security", href: "/solutions/ai-security" },
   { name: "Enterprise Security", href: "/solutions/enterprise-security" },
-  { name: "VAPT Services", href: "/solutions/vapt" },
+  { name: "VAPT Services", href: "/solutions/vapt-services" },
 ];
 
 const resourcesLinks = [
   { name: "Blogs", href: "/blog" },
-  { name: "White Papers", href: "/white-papers" },
-  { name: "Case Studies", href: "/case-studies" },
-  { name: "Threat Report", href: "/threat-report" },
-  { name: "Compliance Guides", href: "/compliance-guides" },
+  { name: "White Papers", href: "/resources/whitepapers" },
+  { name: "Case Studies", href: "/resources/case-studies" },
+  { name: "Threat Report", href: "/blog" },
+  { name: "Compliance Guides", href: "/resources" },
 ];
 
 const companyLinks = [
   { name: "About Us", href: "/about" },
   { name: "Industries", href: "/industries" },
   { name: "Careers", href: "/careers" },
-  { name: "Partners", href: "/partners" },
+  { name: "Partners", href: "/contact" },
   { name: "Contact", href: "/contact" },
 ];
 
@@ -92,10 +92,7 @@ const socialLinks = [
 
 export function Footer() {
   return (
-    <footer className="relative w-full bg-[#08090C] text-white border-t border-[#1F242E] pt-16 sm:pt-20 pb-12 overflow-hidden">
-      {/* Subtle technical background grid */}
-      <div className="absolute inset-0 tech-grid-dark opacity-20 pointer-events-none" aria-hidden="true" />
-
+    <footer className="relative z-20 -mt-6 sm:-mt-8 w-full rounded-t-[28px] sm:rounded-t-[40px] lg:rounded-t-[48px] bg-[#000000] text-white border-t border-white/15 pt-16 sm:pt-20 pb-12 overflow-hidden shadow-[0_-16px_48px_rgba(0,0,0,0.45)]">
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
         {/* ========================================================= */}
         {/* 1. Main Navigation Grid (Five Columns on Desktop)         */}
@@ -108,7 +105,7 @@ export function Footer() {
             </div>
 
             {/* Company Description */}
-            <p className="text-sm text-[#89919B] leading-relaxed max-w-[360px] mt-3.5">
+            <p className="text-sm text-white/90 leading-relaxed max-w-[360px] mt-3.5">
               Netcradus engineers the future of cyber defense. Through our ACIS platform, we
               combine AI-driven threat detection, automated response, and enterprise-grade resilience
               to protect what matters most &mdash; before threats even strike.
@@ -123,7 +120,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={social.name}
-                  className="w-9 h-9 rounded-lg bg-[#111318] border border-[#232833] flex items-center justify-center text-[#89919B] hover:text-[#FF7700] hover:border-[#FF7700]/60 hover:bg-[#1B2027] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7700]"
+                  className="w-9 h-9 rounded-lg bg-[#0C0C0E] border border-white/15 flex items-center justify-center text-white hover:text-[#FF7700] hover:border-[#FF7700]/70 hover:bg-[#141418] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF7700]"
                 >
                   {social.icon}
                 </a>
@@ -137,7 +134,7 @@ export function Footer() {
               Product Ecosystem
             </h3>
             <div className="w-7 h-[2px] bg-[#FF7700] rounded-full mt-2 mb-4" />
-            <ul className="space-y-2.5 text-sm text-[#89919B]">
+            <ul className="space-y-2.5 text-sm text-white/90">
               {productEcosystemLinks.map((item) => (
                 <li key={item.name}>
                   <Link
@@ -157,7 +154,7 @@ export function Footer() {
               Solutions
             </h3>
             <div className="w-7 h-[2px] bg-[#FF7700] rounded-full mt-2 mb-4" />
-            <ul className="space-y-2.5 text-sm text-[#89919B]">
+            <ul className="space-y-2.5 text-sm text-white/90">
               {solutionsLinks.map((item) => (
                 <li key={item.name}>
                   <Link
@@ -177,7 +174,7 @@ export function Footer() {
               Resources
             </h3>
             <div className="w-7 h-[2px] bg-[#FF7700] rounded-full mt-2 mb-4" />
-            <ul className="space-y-2.5 text-sm text-[#89919B]">
+            <ul className="space-y-2.5 text-sm text-white/90">
               {resourcesLinks.map((item) => (
                 <li key={item.name}>
                   <Link
@@ -197,7 +194,7 @@ export function Footer() {
               Company
             </h3>
             <div className="w-7 h-[2px] bg-[#FF7700] rounded-full mt-2 mb-4" />
-            <ul className="space-y-2.5 text-sm text-[#89919B]">
+            <ul className="space-y-2.5 text-sm text-white/90">
               {companyLinks.map((item) => (
                 <li key={item.name}>
                   <Link
@@ -215,17 +212,17 @@ export function Footer() {
         {/* ========================================================= */}
         {/* 2. International Headquarters Section                     */}
         {/* ========================================================= */}
-        <div className="pt-10 border-t border-[#1F242E]">
+        <div className="pt-10 border-t border-white/15">
           <div className="grid grid-cols-1 md:grid-cols-[repeat(3,minmax(0,1fr))] gap-8 md:gap-0">
             {/* Office 1 — United Kingdom */}
-            <div className="md:pr-8 lg:pr-10 md:border-r md:border-[#1F242E] space-y-3">
+            <div className="md:pr-8 lg:pr-10 md:border-r md:border-white/15 space-y-3">
               <div className="flex items-center gap-2.5">
-                <UkFlag className="w-6 h-4 rounded-[2px] shadow-sm shrink-0 border border-white/10" />
+                <UkFlag className="w-6 h-4 rounded-[2px] shadow-sm shrink-0 border border-white/20" />
                 <h4 className="text-xs sm:text-sm font-bold tracking-wider text-white uppercase font-mono sm:font-sans">
                   UK HEADQUARTERS
                 </h4>
               </div>
-              <div className="flex items-start gap-2.5 text-xs sm:text-sm text-[#89919B] leading-relaxed">
+              <div className="flex items-start gap-2.5 text-xs sm:text-sm text-white/90 leading-relaxed">
                 <MapPin className="w-4 h-4 text-[#FF7700] shrink-0 mt-0.5" aria-hidden="true" />
                 <address className="not-italic">
                   104 A London Road, Leicester,<br />
@@ -235,14 +232,14 @@ export function Footer() {
             </div>
 
             {/* Office 2 — United States */}
-            <div className="md:px-8 lg:px-10 md:border-r md:border-[#1F242E] space-y-3">
+            <div className="md:px-8 lg:px-10 md:border-r md:border-white/15 space-y-3">
               <div className="flex items-center gap-2.5">
-                <UsaFlag className="w-6 h-4 rounded-[2px] shadow-sm shrink-0 border border-white/10" />
+                <UsaFlag className="w-6 h-4 rounded-[2px] shadow-sm shrink-0 border border-white/20" />
                 <h4 className="text-xs sm:text-sm font-bold tracking-wider text-white uppercase font-mono sm:font-sans">
                   UNITED STATES
                 </h4>
               </div>
-              <div className="flex items-start gap-2.5 text-xs sm:text-sm text-[#89919B] leading-relaxed">
+              <div className="flex items-start gap-2.5 text-xs sm:text-sm text-white/90 leading-relaxed">
                 <MapPin className="w-4 h-4 text-[#FF7700] shrink-0 mt-0.5" aria-hidden="true" />
                 <address className="not-italic">
                   8 The Green, Suite B,<br />
@@ -254,12 +251,12 @@ export function Footer() {
             {/* Office 3 — India */}
             <div className="md:pl-8 lg:pl-10 space-y-3">
               <div className="flex items-center gap-2.5">
-                <IndiaFlag className="w-6 h-4 rounded-[2px] shadow-sm shrink-0 border border-white/10" />
+                <IndiaFlag className="w-6 h-4 rounded-[2px] shadow-sm shrink-0 border border-white/20" />
                 <h4 className="text-xs sm:text-sm font-bold tracking-wider text-white uppercase font-mono sm:font-sans">
                   INDIA
                 </h4>
               </div>
-              <div className="flex items-start gap-2.5 text-xs sm:text-sm text-[#89919B] leading-relaxed">
+              <div className="flex items-start gap-2.5 text-xs sm:text-sm text-white/90 leading-relaxed">
                 <MapPin className="w-4 h-4 text-[#FF7700] shrink-0 mt-0.5" aria-hidden="true" />
                 <address className="not-italic">
                   G-260 Sector 63, Noida,<br />
@@ -273,7 +270,7 @@ export function Footer() {
         {/* ========================================================= */}
         {/* 3. Bottom Legal Section                                   */}
         {/* ========================================================= */}
-        <div className="pt-8 border-t border-[#1F242E] flex flex-col md:flex-row items-center justify-between text-xs sm:text-sm text-[#89919B] gap-4">
+        <div className="pt-8 border-t border-white/15 flex flex-col md:flex-row items-center justify-between text-xs sm:text-sm text-white/85 gap-4">
           <p className="order-2 md:order-1 text-center md:text-left">
             &copy; 2026 Netcradus Limited. All rights reserved.
           </p>
@@ -288,7 +285,7 @@ export function Footer() {
             >
               Privacy Policy
             </Link>
-            <span className="text-[#2D333F] select-none" aria-hidden="true">
+            <span className="text-white/25 select-none" aria-hidden="true">
               |
             </span>
             <Link
@@ -297,20 +294,20 @@ export function Footer() {
             >
               Terms &amp; Conditions
             </Link>
-            <span className="text-[#2D333F] select-none" aria-hidden="true">
+            <span className="text-white/25 select-none" aria-hidden="true">
               |
             </span>
             <Link
-              href="/cookies"
+              href="/privacy-policy"
               className="hover:text-[#FF7700] transition-colors"
             >
               Cookies
             </Link>
-            <span className="text-[#2D333F] select-none" aria-hidden="true">
+            <span className="text-white/25 select-none" aria-hidden="true">
               |
             </span>
             <Link
-              href="/sitemap"
+              href="/sitemap.xml"
               className="hover:text-[#FF7700] transition-colors"
             >
               Sitemap

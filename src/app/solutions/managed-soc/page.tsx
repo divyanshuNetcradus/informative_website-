@@ -360,7 +360,7 @@ export default function ManagedSocSolutionPage() {
       {/* ── 4. Enterprise Deployment CTA Band ── */}
       <section
         aria-label="Managed SOC Enterprise Deployment"
-        className="w-full border-t border-[#E3E7EC] bg-[#F7F9FC] py-16 sm:py-20 px-4 sm:px-6 lg:px-8"
+        className="w-full border-t border-[#E3E7EC] bg-[#F7F9FC] pt-16 sm:pt-20 pb-20 sm:pb-24 px-4 sm:px-6 lg:px-8"
       >
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 rounded-2xl border border-[#E3E7EC] bg-white p-8 shadow-[0_14px_38px_-22px_rgba(15,23,42,0.12)] sm:p-12 md:flex-row md:items-center">
           <div className="max-w-xl space-y-2.5">

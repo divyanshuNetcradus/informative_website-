@@ -246,11 +246,13 @@ export function ProductsMegaMenu({
                     const isActive = product.id === activeProduct.id;
 
                     return (
-                      <button
+                      <Link
                         key={product.id}
-                        type="button"
-                        onClick={() => onSelect(product.id)}
-                        aria-pressed={isActive}
+                        href={product.href}
+                        onMouseEnter={() => onSelect(product.id)}
+                        onFocus={() => onSelect(product.id)}
+                        onClick={onClose}
+                        aria-current={isActive ? "true" : undefined}
                         className={cn(
                           "group relative w-full h-full text-left rounded-xl px-4 py-4.5 flex items-center justify-between gap-3 transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F47721]",
                           isActive
@@ -290,7 +292,7 @@ export function ProductsMegaMenu({
                           )}
                           aria-hidden="true"
                         />
-                      </button>
+                      </Link>
                     );
                   })}
                 </div>

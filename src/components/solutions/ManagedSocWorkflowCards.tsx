@@ -20,7 +20,7 @@ interface ManagedSocWorkflowCardsProps {
 }
 
 const subscribeFinePointer = (cb: () => void) => {
-  if (typeof window === "undefined") return () => {};
+  if (typeof window === "undefined") return () => { };
   const mq = window.matchMedia("(hover: hover) and (pointer: fine)");
   mq.addEventListener("change", cb);
   return () => mq.removeEventListener("change", cb);
@@ -37,16 +37,15 @@ function StageAnimatedIcon({
   id,
   hovered,
   reducedMotion,
-  theme,
+  theme = "soc",
 }: {
   id: SocStageData["id"];
   hovered: boolean;
   reducedMotion: boolean;
-  theme: "soc" | "network";
+  theme?: "soc" | "network";
 }) {
   const animate = !reducedMotion;
   const isCorrelation = id === "correlation";
-  const accent = theme === "network" ? "#0E7490" : "#FF7700";
 
   return (
     <div
@@ -70,7 +69,7 @@ function StageAnimatedIcon({
               initial={{ scale: 0.75, opacity: 0.55 }}
               animate={{ scale: 1.55, opacity: 0 }}
               transition={{ duration: 1.15, repeat: Infinity, ease: "easeOut" }}
-              className={`pointer-events-none absolute inset-1.5 rounded-lg border ${theme === "network" ? "border-[#0E7490]/50" : "border-[#FF7700]/50"}`}
+              className="pointer-events-none absolute inset-1.5 rounded-lg border border-[#FF7700]/50"
             />
           )}
           <svg
@@ -113,7 +112,7 @@ function StageAnimatedIcon({
               initial={{ y: -14, opacity: 0 }}
               animate={{ y: [-14, 14, -14], opacity: [0.15, 0.85, 0.15] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-              className={`pointer-events-none absolute inset-x-2 h-[1.5px] bg-gradient-to-r from-transparent ${theme === "network" ? "via-[#0E7490]" : "via-[#FF7700]"} to-transparent`}
+              className="pointer-events-none absolute inset-x-2 h-[1.5px] bg-gradient-to-r from-transparent via-[#FF7700] to-transparent"
             />
           )}
           <svg
@@ -156,7 +155,7 @@ function StageAnimatedIcon({
             <motion.path
               d="M11 12 L24 8 L37 13 M11 36 L24 40 L37 35"
               fill="none"
-              stroke={accent}
+              stroke="#FF7700"
               strokeWidth={0.9}
               strokeDasharray="2 2"
               animate={{ opacity: hovered ? 0.55 : 0.18 }}
@@ -166,7 +165,7 @@ function StageAnimatedIcon({
               cx="11"
               cy="12"
               r="1.4"
-              fill={accent}
+              fill="#FF7700"
               animate={{ opacity: hovered ? [0.4, 1, 0.4] : 0.28 }}
               transition={{ duration: 1.3, repeat: hovered ? Infinity : 0 }}
             />
@@ -174,7 +173,7 @@ function StageAnimatedIcon({
               cx="37"
               cy="35"
               r="1.4"
-              fill={accent}
+              fill="#FF7700"
               animate={{ opacity: hovered ? [1, 0.4, 1] : 0.28 }}
               transition={{ duration: 1.3, repeat: hovered ? Infinity : 0 }}
             />
@@ -209,7 +208,7 @@ function StageAnimatedIcon({
               initial={{ scale: 0.7, opacity: 0.55 }}
               animate={{ scale: 1.5, opacity: 0 }}
               transition={{ duration: 1.25, repeat: Infinity, ease: "easeOut" }}
-              className={`pointer-events-none absolute inset-1.5 rounded-full border ${theme === "network" ? "border-[#0E7490]/45" : "border-[#FF7700]/45"}`}
+              className="pointer-events-none absolute inset-1.5 rounded-full border border-[#FF7700]/45"
             />
           )}
           <motion.svg
@@ -246,14 +245,14 @@ function WorkflowStageCard({
   inView,
   canHover,
   reducedMotion,
-  theme,
+  theme = "soc",
 }: {
   stage: SocStageData;
   index: number;
   inView: boolean;
   canHover: boolean;
   reducedMotion: boolean;
-  theme: "soc" | "network";
+  theme?: "soc" | "network";
 }) {
   const [hovered, setHovered] = useState(false);
   const [tilt, setTilt] = useState<{ rx: number; ry: number }>({ rx: 0, ry: 0 });
@@ -299,10 +298,10 @@ function WorkflowStageCard({
         animate={
           canHover && !reducedMotion
             ? {
-                y: hovered ? -7 : 0,
-                rotateX: hovered ? tilt.rx : 0,
-                rotateY: hovered ? tilt.ry : 0,
-              }
+              y: hovered ? -7 : 0,
+              rotateX: hovered ? tilt.rx : 0,
+              rotateY: hovered ? tilt.ry : 0,
+            }
             : { y: 0, rotateX: 0, rotateY: 0 }
         }
         transition={{ type: "spring", stiffness: 280, damping: 24, mass: 0.7 }}
@@ -342,7 +341,7 @@ function WorkflowStageCard({
         }}
         className="group relative flex w-full flex-col justify-between overflow-hidden rounded-2xl border p-6 sm:p-7 transition-[border-color,box-shadow,background-color] duration-300"
       >
-        {/* Top Specular Glass Rim + Theme Accent */}
+        {/* Top Specular Glass Rim + Precision Orange Accent */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-[1.5px] bg-gradient-to-r from-white/95 via-white/55 to-transparent"
@@ -387,7 +386,9 @@ function WorkflowStageCard({
               >
                 STAGE {stage.step}
               </span>
-              <span className={`rounded-full border border-white/80 bg-white/70 px-2.5 py-0.5 font-manrope text-[10.5px] font-semibold text-[#1E293B] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-sm transition-colors duration-250 ${networkTheme ? "group-hover:border-[#A5F3FC] group-hover:bg-[#ECFEFF] group-hover:text-[#0E7490]" : "group-hover:border-[#FFD8B4] group-hover:bg-[#FFF7EF] group-hover:text-[#B85200]"}`}>
+              <span
+                className={`rounded-full border border-white/80 bg-white/70 px-2.5 py-0.5 font-manrope text-[10.5px] font-semibold text-[#1E293B] shadow-[inset_0_1px_0_rgba(255,255,255,0.85)] backdrop-blur-sm transition-colors duration-250 ${networkTheme ? "group-hover:border-[#A5F3FC] group-hover:bg-[#ECFEFF] group-hover:text-[#0E7490]" : "group-hover:border-[#FFD8B4] group-hover:bg-[#FFF7EF] group-hover:text-[#B85200]"}`}
+              >
                 {stage.tag}
               </span>
             </div>
@@ -402,7 +403,9 @@ function WorkflowStageCard({
           </p>
         </div>
 
-        <div className={`relative z-10 mt-6 flex items-center gap-2 border-t border-slate-900/15 pt-4 text-xs font-semibold text-[#0F172A] transition-colors duration-250 ${networkTheme ? "group-hover:border-[#22D3EE]/30" : "group-hover:border-[#FF7700]/30"} group-hover:text-[#050910]`}>
+        <div
+          className={`relative z-10 mt-6 flex items-center gap-2 border-t border-slate-900/15 pt-4 text-xs font-semibold text-[#0F172A] transition-colors duration-250 ${networkTheme ? "group-hover:border-[#22D3EE]/30" : "group-hover:border-[#FF7700]/30"} group-hover:text-[#050910]`}
+        >
           <CheckCircle2
             className={`h-3.5 w-3.5 shrink-0 ${networkTheme ? "text-[#0E7490]" : "text-[#FF7700]"} transition-transform duration-250 group-hover:scale-110`}
             aria-hidden="true"
