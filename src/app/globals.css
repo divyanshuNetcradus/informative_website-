@@ -3,6 +3,7 @@
 @theme {
   --font-editorial: var(--font-cormorant), "Cormorant Garamond", Georgia, serif;
   --font-manrope: var(--font-manrope), "Manrope", system-ui, sans-serif;
+  --font-inter: var(--font-inter), "Inter", system-ui, sans-serif;
   --color-background: #ffffff;
   --color-background-secondary: #f7f8fa;
   --color-background-tertiary: #eef1f4;
