@@ -90,9 +90,9 @@ export const SPECIALIZED_SOLUTIONS: SolutionMenuItem[] = [
     category: "specialized",
     categoryLabel: "Specialized Solutions",
     href: "/solutions/ai-security",
-    image: "/images/solutions/ai-security-hero.jpg",
+    image: "/images/solutions/netcradus-ai-security-robot-cutout.png",
     imageAlt:
-      "Holographic AI security operations interface displaying threat intelligence, anomaly detection, and automated response analytics",
+      "White futuristic Netcradus AI security robot with glowing amber eyes",
   },
   {
     id: "enterprise-security",

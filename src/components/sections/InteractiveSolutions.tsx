@@ -314,7 +314,7 @@ export function InteractiveSolutions({
                   key={category.id}
                   onClick={() => setActiveId(category.id)}
                   className={cn(
-                    "relative rounded-2xl transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] cursor-pointer overflow-hidden flex flex-col justify-between border select-none",
+                    "@container relative min-w-0 rounded-2xl transition-all duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] cursor-pointer overflow-hidden flex flex-col justify-between border select-none",
                     isExpanded
                       ? "flex-[3.5] bg-[#F47721] border-[#F47721] shadow-xl text-white p-8 lg:p-10 cursor-default"
                       : "flex-1 bg-gradient-to-b from-[#F2F2F2] via-[#E8E8E8] to-[#DFDFDF] border-[#D4D4D4] hover:border-[#F47721]/50 hover:from-[#F6F6F6] hover:to-[#E5E5E5] text-[#242424] p-6 items-center shadow-xs"
@@ -344,10 +344,10 @@ export function InteractiveSolutions({
                       {/* Middle: Oversized Editorial Typography */}
                       <div className="my-auto py-6">
                         <div className="space-y-0.5 mb-4">
-                          <h3 className="text-4xl lg:text-5xl font-black text-white uppercase tracking-tight leading-[0.95]">
+                          <h3 className="max-w-full text-[clamp(1rem,14cqi,3rem)] font-black text-white uppercase tracking-tight leading-[0.95]">
                             {category.headlineWord1}
                           </h3>
-                          <h3 className="text-4xl lg:text-5xl font-black text-white/90 uppercase tracking-tight leading-[0.95]">
+                          <h3 className="max-w-full text-[clamp(1rem,14cqi,3rem)] font-black text-white/90 uppercase tracking-tight leading-[0.95]">
                             {category.headlineWord2}
                           </h3>
                         </div>
