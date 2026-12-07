@@ -8,6 +8,8 @@ export interface SolutionMenuItem {
   category: SolutionCategoryKey;
   categoryLabel: string;
   href: string;
+  image?: string;
+  imageAlt?: string;
 }
 
 export const CORE_SECURITY_SERVICES: SolutionMenuItem[] = [
@@ -20,6 +22,9 @@ export const CORE_SECURITY_SERVICES: SolutionMenuItem[] = [
     category: "core",
     categoryLabel: "Core Security Services",
     href: "/solutions/cybersecurity",
+    image: "/images/solutions/cybersecurity-hero.jpg",
+    imageAlt:
+      "Cybersecurity operations analyst monitoring global threat telemetry and holographic defense shield displays",
   },
   {
     id: "managed-soc",
@@ -30,6 +35,9 @@ export const CORE_SECURITY_SERVICES: SolutionMenuItem[] = [
     category: "core",
     categoryLabel: "Core Security Services",
     href: "/solutions/managed-soc",
+    image: "/images/solutions/managed-soc-hero.jpg",
+    imageAlt:
+      "Security analyst monitoring critical infrastructure in a 24/7 Managed SOC environment",
   },
   {
     id: "identity-access-management",
@@ -40,6 +48,9 @@ export const CORE_SECURITY_SERVICES: SolutionMenuItem[] = [
     category: "core",
     categoryLabel: "Core Security Services",
     href: "/solutions/identity-access-management",
+    image: "/images/solutions/identity-access-management-hero.jpg",
+    imageAlt:
+      "Netcradus smart access badge authenticating against a biometric access control terminal with Access Granted confirmation",
   },
   {
     id: "network-security",
@@ -50,6 +61,9 @@ export const CORE_SECURITY_SERVICES: SolutionMenuItem[] = [
     category: "core",
     categoryLabel: "Core Security Services",
     href: "/solutions/network-security",
+    image: "/images/solutions/network-security-hero.jpg",
+    imageAlt:
+      "Enterprise network switch hardware and high-speed patched fiber and ethernet connections",
   },
 ];
 
@@ -63,6 +77,9 @@ export const SPECIALIZED_SOLUTIONS: SolutionMenuItem[] = [
     category: "specialized",
     categoryLabel: "Specialized Solutions",
     href: "/solutions/cloud-security",
+    image: "/images/solutions/cloud-security-hero.jpg",
+    imageAlt:
+      "Holographic cloud security shield protecting distributed servers, databases, and enterprise workloads",
   },
   {
     id: "ai-security",
@@ -73,6 +90,9 @@ export const SPECIALIZED_SOLUTIONS: SolutionMenuItem[] = [
     category: "specialized",
     categoryLabel: "Specialized Solutions",
     href: "/solutions/ai-security",
+    image: "/images/solutions/ai-security-hero.jpg",
+    imageAlt:
+      "Holographic AI security operations interface displaying threat intelligence, anomaly detection, and automated response analytics",
   },
   {
     id: "enterprise-security",
@@ -83,6 +103,9 @@ export const SPECIALIZED_SOLUTIONS: SolutionMenuItem[] = [
     category: "specialized",
     categoryLabel: "Specialized Solutions",
     href: "/solutions/enterprise-security",
+    image: "/images/solutions/enterprise-security-hero.jpg",
+    imageAlt:
+      "Executive cybersecurity governance hub with holographic enterprise shield, global compliance controls, and infrastructure monitoring",
   },
   {
     id: "vapt-services",
@@ -93,6 +116,9 @@ export const SPECIALIZED_SOLUTIONS: SolutionMenuItem[] = [
     category: "specialized",
     categoryLabel: "Specialized Solutions",
     href: "/solutions/vapt-services",
+    image: "/images/solutions/vapt-services-hero.jpg",
+    imageAlt:
+      "Security engineer running continuous vulnerability scanning and penetration testing on a holographic attack-surface radar",
   },
 ];
 
